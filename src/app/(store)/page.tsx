@@ -1,0 +1,245 @@
+import Image from 'next/image';
+import Link from 'next/link';
+
+import CategoryCard from '@/components/CategoryCard';
+import EmptyState from '@/components/EmptyState';
+import Hero from '@/components/Hero';
+import ProductCard from '@/components/ProductCard';
+import SectionHeading from '@/components/SectionHeading';
+import { prisma, safeQuery } from '@/lib/db';
+import {
+  getActiveBanners,
+  getFeaturedCategories,
+  getFeaturedProducts,
+  getNewArrivals,
+} from '@/lib/queries';
+import { getSettings } from '@/lib/settings';
+import { whatsappLink } from '@/lib/utils';
+
+export const dynamic = 'force-dynamic';
+
+const VALUE_PROPS = [
+  {
+    title: 'Curated Selection',
+    text: 'Every piece is hand-picked for fit, fabric and finish — no filler.',
+    icon: 'M12 3l2.4 5.6L20 10l-4.4 3.8L16.8 20 12 17l-4.8 3 1.2-6.2L4 10l5.6-1.4L12 3Z',
+  },
+  {
+    title: 'Premium Fabrics',
+    text: 'Breathable cottons, structured wools and finishes that hold their shape.',
+    icon: 'M4 7l8-4 8 4v10l-8 4-8-4V7Z',
+  },
+  {
+    title: 'Order on WhatsApp',
+    text: 'No checkout, no account. Send us a message and we handle the rest.',
+    icon: 'M21 15a4 4 0 0 1-4 4H8l-5 3V6a3 3 0 0 1 3-3h11a4 4 0 0 1 4 4v8Z',
+  },
+  {
+    title: 'Nationwide Delivery',
+    text: 'Fast, tracked shipping straight to your door, wherever you are.',
+    icon: 'M3 7h11v8H3V7Zm11 3h4l3 3v2h-7v-5Z',
+  },
+];
+
+export default async function HomePage() {
+  const [settings, featuredCategories, featuredProducts, newArrivals, banners, counts] =
+    await Promise.all([
+      getSettings(),
+      getFeaturedCategories(6),
+      getFeaturedProducts(8),
+      getNewArrivals(8),
+      getActiveBanners(),
+      safeQuery(
+        async () => ({
+          products: await prisma.product.count(),
+          categories: await prisma.category.count(),
+        }),
+        { products: 0, categories: 0 },
+      ),
+    ]);
+
+  // Fall back to the newest arrivals when nothing has been marked as featured.
+  const showcase = featuredProducts.length > 0 ? featuredProducts : newArrivals;
+  const mostViewed = [...newArrivals].sort((a, b) => b.views - a.views).slice(0, 4);
+  const isEmpty = counts.products === 0 && counts.categories === 0;
+
+  return (
+    <>
+      <Hero settings={settings} stats={counts} />
+
+      {/* Value props */}
+      <section className="border-b border-silver-300 bg-white">
+        <div className="container-page grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4">
+          {VALUE_PROPS.map((prop) => (
+            <div key={prop.title} className="flex gap-4">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-forest-200 bg-forest-50 text-forest-700">
+                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6">
+                  <path d={prop.icon} strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </div>
+              <div>
+                <h3 className="font-display text-sm uppercase tracking-[0.14em]">{prop.title}</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-gunmetal-600">{prop.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {isEmpty ? (
+        <section className="container-page py-20">
+          <EmptyState
+            title="Your catalogue is empty"
+            description="Sign in to the admin dashboard to add your first categories and products — they will appear here instantly."
+            actionHref="/admin"
+            actionLabel="Open admin dashboard"
+          />
+        </section>
+      ) : null}
+
+      {/* Categories */}
+      {featuredCategories.length > 0 ? (
+        <section className="container-page py-20">
+          <SectionHeading
+            eyebrow="Shop by category"
+            title="The Collections"
+            description="From sharp tailoring to relaxed everyday essentials — find your lane."
+            href="/categories"
+            linkLabel="All categories"
+          />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredCategories.map((category, index) => (
+              <CategoryCard
+                key={category.id}
+                name={category.name}
+                slug={category.slug}
+                image={category.image}
+                description={category.description}
+                count={category._count.products}
+                priority={index < 3}
+              />
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {/* Featured products */}
+      {showcase.length > 0 ? (
+        <section className="border-y border-silver-300 bg-white">
+          <div className="container-page py-20">
+            <SectionHeading
+              eyebrow={featuredProducts.length > 0 ? 'Handpicked' : 'Just landed'}
+              title={featuredProducts.length > 0 ? 'Featured Pieces' : 'New Arrivals'}
+              description="Ask about any piece on WhatsApp — sizes, colours and availability."
+              href="/products"
+            />
+            <div className="grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
+              {showcase.slice(0, 8).map((product, index) => (
+                <ProductCard key={product.id} product={product} priority={index < 4} />
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {/* Promo banners */}
+      {banners.length > 0 ? (
+        <section className="container-page py-20">
+          <div className="grid gap-5 lg:grid-cols-2">
+            {banners.slice(0, 2).map((banner) => (
+              <Link
+                key={banner.id}
+                href={banner.link || '/products'}
+                className="group relative block aspect-[16/9] overflow-hidden bg-gunmetal-900"
+              >
+                <Image
+                  src={banner.image}
+                  alt={banner.title}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-gunmetal-950/85 via-gunmetal-950/40 to-transparent" />
+                <div className="absolute inset-y-0 left-0 flex max-w-sm flex-col justify-center p-8">
+                  <h3 className="font-display text-2xl font-bold uppercase text-silver-50 sm:text-3xl">
+                    {banner.title}
+                  </h3>
+                  {banner.subtitle ? (
+                    <p className="mt-3 text-sm text-silver-300">{banner.subtitle}</p>
+                  ) : null}
+                  <span className="mt-6 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-forest-200">
+                    Discover
+                    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {/* Trending / most viewed */}
+      {mostViewed.length > 0 && mostViewed[0].views > 0 ? (
+        <section className="container-page pb-20">
+          <SectionHeading
+            eyebrow="What everyone is looking at"
+            title="Trending Now"
+            href="/products?sort=popular"
+            linkLabel="See ranking"
+          />
+          <div className="grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
+            {mostViewed.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {/* About + WhatsApp CTA */}
+      <section className="bg-forest-deep">
+        <div className="container-page grid gap-12 py-20 lg:grid-cols-2 lg:items-center">
+          <div>
+            <SectionHeading
+              eyebrow="About ATREES"
+              title={settings.aboutTitle}
+              invert
+              className="mb-6"
+            />
+            <p className="max-w-xl text-sm leading-relaxed text-silver-400 sm:text-base">
+              {settings.aboutText}
+            </p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <Link href="/products" className="btn-primary">
+                Browse the catalogue
+              </Link>
+              <Link href="/about" className="btn-ghost-light">
+                Our story
+              </Link>
+            </div>
+          </div>
+
+          <div className="border border-white/12 bg-white/[0.04] p-8 backdrop-blur sm:p-10">
+            <p className="eyebrow text-forest-200">Need help choosing?</p>
+            <h3 className="mt-3 font-display text-2xl font-bold uppercase text-silver-50 sm:text-3xl">
+              Talk to us on WhatsApp
+            </h3>
+            <p className="mt-4 text-sm leading-relaxed text-silver-400">
+              Send us the piece you like and we will confirm your size, colour and delivery — no
+              account, no checkout, just a quick chat.
+            </p>
+            <a
+              href={whatsappLink(settings.whatsappNumber, settings.whatsappMsg)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-whatsapp mt-8 w-full sm:w-auto"
+            >
+              Start a chat · +{settings.whatsappNumber}
+            </a>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

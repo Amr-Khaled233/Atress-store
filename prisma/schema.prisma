@@ -1,0 +1,124 @@
+// ATREES - Men's Fashion & More
+// Prisma schema — PostgreSQL (Vercel Postgres / Neon)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model AdminUser {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String   @default("Admin")
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("admin_users")
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String
+  nameAr      String?
+  slug        String    @unique
+  description String?
+  image       String?
+  featured    Boolean   @default(false)
+  sortOrder   Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  products    Product[]
+
+  @@index([slug])
+  @@map("categories")
+}
+
+model Product {
+  id          String        @id @default(cuid())
+  name        String
+  nameAr      String?
+  slug        String        @unique
+  description String?
+  price       Decimal       @db.Decimal(10, 2)
+  oldPrice    Decimal?      @db.Decimal(10, 2)
+  currency    String        @default("EGP")
+  images      String[]      @default([])
+  sizes       String[]      @default([])
+  colors      String[]      @default([])
+  inStock     Boolean       @default(true)
+  featured    Boolean       @default(false)
+  isNew       Boolean       @default(false)
+  views       Int           @default(0)
+  sortOrder   Int           @default(0)
+  categoryId  String
+  category    Category      @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  viewLogs    ProductView[]
+
+  @@index([categoryId])
+  @@index([slug])
+  @@index([views])
+  @@map("products")
+}
+
+/// One row per product page visit — powers the analytics time series.
+model ProductView {
+  id        String   @id @default(cuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  ip        String?
+  userAgent String?
+  referrer  String?
+  createdAt DateTime @default(now())
+
+  @@index([productId])
+  @@index([createdAt])
+  @@map("product_views")
+}
+
+/// Singleton row (id = "settings") holding site-wide configuration.
+model Settings {
+  id             String   @id @default("settings")
+  storeName      String   @default("ATREES")
+  tagline        String   @default("Men's Fashion & More")
+  whatsappNumber String   @default("201000000000")
+  whatsappMsg    String   @default("Hello ATREES 👋 I would like to ask about a product.")
+  phone          String?
+  email          String?
+  address        String?
+  facebook       String?
+  instagram      String?
+  tiktok         String?
+  heroTitle      String   @default("Elevate Your Everyday Style")
+  heroSubtitle   String   @default("Premium menswear, curated for the modern gentleman.")
+  heroImage      String?
+  heroCtaText    String   @default("Shop the Collection")
+  heroCtaLink    String   @default("/products")
+  aboutTitle     String   @default("Crafted for the Modern Man")
+  aboutText      String   @default("ATREES brings together timeless tailoring and contemporary streetwear.")
+  currency       String   @default("EGP")
+  updatedAt      DateTime @updatedAt
+
+  @@map("settings")
+}
+
+/// Homepage promotional banners.
+model Banner {
+  id        String   @id @default(cuid())
+  title     String
+  subtitle  String?
+  image     String
+  link      String?
+  active    Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@map("banners")
+}
