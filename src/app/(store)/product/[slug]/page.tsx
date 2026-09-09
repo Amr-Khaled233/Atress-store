@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: product.name,
     description:
       product.description?.slice(0, 160) ??
-      `${product.name} — available now at ATREES. Ask about it on WhatsApp.`,
+      `${product.name} is available now at ATREES. Ask about it on WhatsApp.`,
     openGraph: {
       title: product.name,
       description: product.description?.slice(0, 160) ?? undefined,

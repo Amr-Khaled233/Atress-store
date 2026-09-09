@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'About Us',
-  description: "The story behind ATREES — Men's Fashion & More.",
+  description: "The story behind ATREES, men's fashion and more.",
 };
 
 

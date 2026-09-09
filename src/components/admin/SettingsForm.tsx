@@ -59,7 +59,7 @@ export default function SettingsForm({ settings }: { settings: SiteSettings }) {
             />
             <p className="mt-1.5 text-[11px] text-silver-700 dark:text-silver-500">
               Egypt example: 20 + 1012345678 → <code>201012345678</code>. No “+”, spaces or dashes
-              needed — they are stripped automatically.
+              needed. They are stripped automatically.
             </p>
           </div>
 
@@ -102,7 +102,7 @@ export default function SettingsForm({ settings }: { settings: SiteSettings }) {
           <p className="mt-2 break-all text-xs text-gunmetal-700 dark:text-silver-300">{preview}</p>
           {digits.length < 8 ? (
             <p className="mt-2 text-xs font-medium text-red-700">
-              This number looks too short — include the country code.
+              This number looks too short. Include the country code.
             </p>
           ) : (
             <a

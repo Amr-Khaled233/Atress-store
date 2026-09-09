@@ -140,7 +140,7 @@ export default function Logo({
   if (!href) return content;
 
   return (
-    <Link href={href} aria-label={`${storeName} — home`}>
+    <Link href={href} aria-label={`${storeName} home`}>
       {content}
     </Link>
   );

@@ -103,7 +103,7 @@ export default async function AdminProductsPage({
           <p className="mx-auto mt-2 max-w-md text-sm text-gunmetal-600 dark:text-silver-400">
             {categories.length === 0
               ? 'Create a category first, then add products to it.'
-              : 'Add your first product — it appears on the storefront immediately.'}
+              : 'Add your first product. It appears on the storefront immediately.'}
           </p>
           <Link
             href={categories.length === 0 ? '/admin/categories/new' : '/admin/products/new'}

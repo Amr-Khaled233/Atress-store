@@ -72,7 +72,7 @@ export default function ImageUploader({
       if (file.size > MAX_BYTES) {
         setFailures((current) => [
           ...current,
-          { name: file.name, message: 'Larger than 12 MB — please resize it.' },
+          { name: file.name, message: 'Larger than 12 MB. Please resize it.' },
         ]);
         setPending((current) => current.filter((name) => name !== file.name));
         continue;

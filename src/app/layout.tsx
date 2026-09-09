@@ -29,11 +29,11 @@ const cairo = Cairo({
 
 export const metadata: Metadata = {
   title: {
-    default: "ATREES — Men's Fashion & More",
+    default: "ATREES | Men's Fashion & More",
     template: '%s | ATREES',
   },
   description:
-    "ATREES — Men's Fashion & More. Premium menswear, curated for the modern gentleman. Browse the collection and order directly on WhatsApp.",
+    "ATREES, men's fashion and more. Premium menswear curated for the modern gentleman. Browse the collection and order directly on WhatsApp.",
   keywords: [
     'ATREES',
     'men fashion',
@@ -45,11 +45,11 @@ export const metadata: Metadata = {
     'ملابس رجالية',
   ],
   openGraph: {
-    title: "ATREES — Men's Fashion & More",
+    title: "ATREES | Men's Fashion & More",
     description: 'Premium menswear, curated for the modern gentleman.',
     type: 'website',
     siteName: 'ATREES',
-    images: [{ url: '/logo.jpeg', width: 1041, height: 1041, alt: "ATREES — Men's Fashion & More" }],
+    images: [{ url: '/logo.jpeg', width: 1041, height: 1041, alt: "ATREES logo" }],
   },
   robots: { index: true, follow: true },
 };

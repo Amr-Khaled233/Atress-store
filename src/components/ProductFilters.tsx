@@ -165,7 +165,7 @@ export default function ProductFilters({ categories, priceRange, lockedCategory,
               aria-label={dict.filters.minPrice}
               className="input"
             />
-            <span className="text-silver-600 dark:text-silver-500">—</span>
+            <span className="shrink-0 text-xs text-silver-600 dark:text-silver-500">{dict.filters.to}</span>
             <input
               type="number"
               inputMode="numeric"

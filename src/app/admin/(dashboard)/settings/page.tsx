@@ -46,7 +46,7 @@ export default async function AdminSettingsPage() {
               label: 'Image storage (Vercel Blob)',
               ok: blobConfigured,
               okText: 'BLOB_READ_WRITE_TOKEN present',
-              badText: 'Uploads disabled — token missing',
+              badText: 'Uploads disabled, token missing',
             },
             {
               label: 'Session secret',

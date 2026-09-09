@@ -106,7 +106,7 @@ Then fill in `.env`:
 | `DIRECT_URL` | yes | Direct (non-pooled) connection for migrations / `db push` |
 | `AUTH_SECRET` | yes | Signs the admin session cookie — 32+ random characters |
 | `BLOB_READ_WRITE_TOKEN` | for uploads | Vercel Blob store token; without it image uploads are disabled (everything else works) |
-| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | local only | Credentials the seed gives the first admin account — needed on your machine, **not** on Vercel |
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | local only | The first admin account. Needed on your machine, **not** on Vercel. Leave the password blank and the seed generates a strong one and prints it once. You can delete both lines after seeding |
 | `WHATSAPP_NUMBER` | optional | WhatsApp number the seed writes into settings (changeable later in the dashboard) |
 
 Generate a secret with:
@@ -129,10 +129,12 @@ npm run dev
 ```
 
 - Storefront → <http://localhost:3000>
-- Admin → <http://localhost:3000/admin> (sign in with `ADMIN_EMAIL` / `ADMIN_PASSWORD`)
+- Admin → <http://localhost:3000/admin> (sign in with the email and password the seed printed)
 
-> The demo products are seeded **without images** — open each one in the dashboard and upload photos.
+> The demo products are seeded **without images**, so open each one in the dashboard and upload photos.
 > Change the admin password from **Admin → Settings** right after your first sign-in.
+>
+> Re-running the seed never changes an existing admin password.
 
 ---
 

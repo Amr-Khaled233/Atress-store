@@ -41,7 +41,7 @@ export default async function AdminCategoriesPage() {
             No categories yet
           </p>
           <p className="mx-auto mt-2 max-w-md text-sm text-gunmetal-600 dark:text-silver-400">
-            Categories organise your catalogue — create one before adding products.
+            Categories organise your catalogue. Create one before adding products.
           </p>
           <Link href="/admin/categories/new" className="btn-primary mt-6">
             Create the first category

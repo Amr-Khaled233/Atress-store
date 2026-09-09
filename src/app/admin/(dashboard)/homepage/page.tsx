@@ -122,7 +122,7 @@ export default async function AdminHomepagePage() {
             <h2 className="font-display text-sm uppercase tracking-[0.16em]">Featured products</h2>
             <p className="mt-1 text-xs text-gunmetal-600 dark:text-silver-400">
               {featured.length === 0
-                ? 'Nothing featured — the homepage falls back to your newest arrivals.'
+                ? 'Nothing featured, so the homepage falls back to your newest arrivals.'
                 : `${featured.length} product${featured.length === 1 ? '' : 's'} in the homepage showcase.`}
             </p>
           </div>

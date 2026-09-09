@@ -182,7 +182,7 @@ export default async function AnalyticsPage() {
         </div>
         {data.totalViews === 0 ? (
           <p className="mt-4 text-center text-xs text-silver-700 dark:text-silver-500">
-            No views recorded yet — the chart fills in as visitors browse your products.
+            No views recorded yet. The chart fills in as visitors browse your products.
           </p>
         ) : null}
       </section>

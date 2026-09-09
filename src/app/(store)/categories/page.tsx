@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Categories',
-  description: 'Browse every ATREES collection — shirts, trousers, jackets, shoes and more.',
+  description: 'Browse every ATREES collection of shirts, trousers, jackets, shoes and more.',
 };
 
 export default async function CategoriesPage() {

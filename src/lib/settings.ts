@@ -54,9 +54,9 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   aboutTitle: 'Crafted for the Modern Man',
   aboutTitleAr: 'مصنوعة للرجل العصري',
   aboutText:
-    'ATREES brings together timeless tailoring and contemporary streetwear — pieces built from honest fabrics, cut to fit, and made to last well beyond the season.',
+    'ATREES brings together timeless tailoring and contemporary streetwear, with pieces built from honest fabrics, cut to fit, and made to last well beyond the season.',
   aboutTextAr:
-    'ATREES بتجمع بين الأناقة الكلاسيكية وروح الستريت وير العصرية — قطع من خامات صادقة، بقصّات مضبوطة، ومصنوعة لتدوم أكثر من موسم.',
+    'ATREES بتجمع بين الأناقة الكلاسيكية وروح الستريت وير العصرية، بقطع من خامات صادقة، وقصّات مضبوطة، ومصنوعة لتدوم أكثر من موسم.',
   currency: 'EGP',
 };
 

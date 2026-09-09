@@ -150,14 +150,14 @@ export default async function AdminDashboardPage() {
           <ul className="mt-2 list-inside list-disc space-y-1 text-xs text-gunmetal-700 dark:text-silver-300">
             {!hasDatabase ? (
               <li>
-                <code className="bg-silver-200 dark:bg-gunmetal-800 px-1">DATABASE_URL</code> is not set — add your Vercel
+                <code className="bg-silver-200 dark:bg-gunmetal-800 px-1">DATABASE_URL</code> is not set. Add your Vercel
                 Postgres / Neon connection string, then run{' '}
                 <code className="bg-silver-200 dark:bg-gunmetal-800 px-1">npm run db:push</code>.
               </li>
             ) : null}
             {!blobConfigured ? (
               <li>
-                <code className="bg-silver-200 dark:bg-gunmetal-800 px-1">BLOB_READ_WRITE_TOKEN</code> is not set — image
+                <code className="bg-silver-200 dark:bg-gunmetal-800 px-1">BLOB_READ_WRITE_TOKEN</code> is not set. Image
                 uploads are disabled until you connect a Vercel Blob store.
               </li>
             ) : null}

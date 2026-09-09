@@ -42,7 +42,7 @@ function fail(error: unknown, fallback: string): ActionState {
   }
   // Prisma unique-constraint violation
   if (typeof error === 'object' && error !== null && 'code' in error && error.code === 'P2002') {
-    return { error: 'A record with that name already exists — try a slightly different name.' };
+    return { error: 'A record with that name already exists. Try a slightly different name.' };
   }
   console.error('[admin action]', error);
   return { error: fallback };

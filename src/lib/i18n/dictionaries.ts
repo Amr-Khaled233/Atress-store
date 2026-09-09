@@ -52,7 +52,7 @@ const en = {
   home: {
     valueProps: {
       curatedTitle: 'Curated Selection',
-      curatedText: 'Every piece is hand-picked for fit, fabric and finish — no filler.',
+      curatedText: 'Every piece is hand-picked for fit, fabric and finish. No filler.',
       fabricsTitle: 'Premium Fabrics',
       fabricsText: 'Breathable cottons, structured wools and finishes that hold their shape.',
       whatsappTitle: 'Order on WhatsApp',
@@ -62,17 +62,17 @@ const en = {
     },
     emptyTitle: 'Your catalogue is empty',
     emptyText:
-      'Sign in to the admin dashboard to add your first categories and products — they will appear here instantly.',
+      'Sign in to the admin dashboard to add your first categories and products. They will appear here instantly.',
     emptyAction: 'Open admin dashboard',
     categoriesEyebrow: 'Shop by category',
     categoriesTitle: 'The Collections',
-    categoriesText: 'From sharp tailoring to relaxed everyday essentials — find your lane.',
+    categoriesText: 'From sharp tailoring to relaxed everyday essentials. Find your lane.',
     allCategories: 'All categories',
     featuredEyebrow: 'Handpicked',
     featuredTitle: 'Featured Pieces',
     newEyebrow: 'Just landed',
     newTitle: 'New Arrivals',
-    featuredText: 'Ask about any piece on WhatsApp — sizes, colours and availability.',
+    featuredText: 'Ask us on WhatsApp about sizes, colours and availability for any piece.',
     trendingEyebrow: 'What everyone is looking at',
     trendingTitle: 'Trending Now',
     trendingLink: 'See ranking',
@@ -81,7 +81,7 @@ const en = {
     helpEyebrow: 'Need help choosing?',
     helpTitle: 'Talk to us on WhatsApp',
     helpText:
-      'Send us the piece you like and we will confirm your size, colour and delivery — no account, no checkout, just a quick chat.',
+      'Send us the piece you like and we will confirm your size, colour and delivery. No account, no checkout, just a quick chat.',
     startChat: 'Start a chat',
     heroAskWhatsapp: 'Ask on WhatsApp',
     statProducts: 'Products',
@@ -126,6 +126,7 @@ const en = {
     allCategories: 'All categories',
     price: 'Price',
     applyPrice: 'Apply price',
+    to: 'to',
     minPrice: 'Minimum price',
     maxPrice: 'Maximum price',
     availability: 'Availability',
@@ -150,7 +151,7 @@ const en = {
     sizes: 'Available sizes',
     colours: 'Available colours',
     enquiryText:
-      'Interested in this piece? Send us a message on WhatsApp — we will confirm your size, colour and delivery details right away.',
+      'Interested in this piece? Send us a message on WhatsApp and we will confirm your size, colour and delivery details right away.',
     askAbout: 'Ask about this product',
     noCheckout: 'No checkout · No account needed',
     code: 'Product code',
@@ -171,7 +172,7 @@ const en = {
   about: {
     eyebrow: 'Our story',
     intro:
-      'ATREES started with a simple frustration: menswear that either looked good and fell apart, or lasted forever and looked like nothing at all. We build the middle ground — pieces you reach for on a Monday morning and still trust on a Friday night. Everything in this catalogue is selected by hand, checked in person, and priced without the retail theatre.',
+      'ATREES started with a simple frustration: menswear that either looked good and fell apart, or lasted forever and looked like nothing at all. We build the middle ground, with pieces you reach for on a Monday morning and still trust on a Friday night. Everything in this catalogue is selected by hand, checked in person, and priced without the retail theatre.',
     intro2:
       'We keep the shopping part deliberately human. Browse the collection here, then message us on WhatsApp and talk to an actual person about sizing, colours and delivery.',
     talkToUs: 'Talk to us',
@@ -186,7 +187,7 @@ const en = {
       },
       {
         title: 'Considered Detail',
-        text: 'Reinforced seams, matched buttons, finished edges — the parts you only notice after a year.',
+        text: 'Reinforced seams, matched buttons and finished edges. The parts you only notice after a year.',
       },
       {
         title: 'Direct Service',
@@ -202,14 +203,14 @@ const en = {
   contact: {
     eyebrow: 'Get in touch',
     title: 'Contact Us',
-    description: 'We do not run a checkout — every order starts with a conversation.',
+    description: 'We do not run a checkout. Every order starts with a conversation.',
     orderTitle: 'Order on WhatsApp',
     orderText:
       'Send us the product you are interested in and we will confirm availability, size and delivery in minutes. No account, no cart, no checkout forms.',
     startChat: 'Start a chat',
     allChannels: 'All channels',
     whatsapp: 'WhatsApp',
-    whatsappNote: 'Fastest reply — ask about any product',
+    whatsappNote: 'Fastest reply. Ask about any product',
     phone: 'Phone',
     phoneNote: 'Call us during working hours',
     email: 'Email',
@@ -224,7 +225,7 @@ const en = {
     comingSoon: 'Collections coming soon.',
     getInTouch: 'Get in touch',
     rights: 'All rights reserved.',
-    catalogueOnly: 'Catalogue only — orders are completed over WhatsApp.',
+    catalogueOnly: 'Catalogue only. Orders are completed over WhatsApp.',
   },
   notFound: {
     title: 'Page not found',
@@ -285,22 +286,22 @@ const ar: Dictionary = {
       fabricsTitle: 'خامات فاخرة',
       fabricsText: 'أقطان مريحة وأصواف بتشطيبات تحافظ على شكلها مع الوقت.',
       whatsappTitle: 'اطلب عبر واتساب',
-      whatsappText: 'بدون سلة أو حساب — ابعتلنا رسالة وإحنا نكمّل الباقي.',
+      whatsappText: 'بدون سلة أو حساب. ابعتلنا رسالة وإحنا نكمّل الباقي.',
       deliveryTitle: 'شحن لكل المحافظات',
       deliveryText: 'شحن سريع ومتابَع لحد باب البيت في أي مكان.',
     },
     emptyTitle: 'المتجر فارغ حالياً',
-    emptyText: 'سجّل الدخول للوحة التحكم وأضف أول الأقسام والمنتجات — هتظهر هنا فوراً.',
+    emptyText: 'سجّل الدخول للوحة التحكم وأضف أول الأقسام والمنتجات، وهتظهر هنا فوراً.',
     emptyAction: 'فتح لوحة التحكم',
     categoriesEyebrow: 'تسوق حسب القسم',
     categoriesTitle: 'المجموعات',
-    categoriesText: 'من الملابس الرسمية الأنيقة إلى القطع اليومية المريحة — اختر أسلوبك.',
+    categoriesText: 'من الملابس الرسمية الأنيقة إلى القطع اليومية المريحة. اختر أسلوبك.',
     allCategories: 'كل الأقسام',
     featuredEyebrow: 'مختارة بعناية',
     featuredTitle: 'القطع المميزة',
     newEyebrow: 'وصل حديثاً',
     newTitle: 'أحدث المنتجات',
-    featuredText: 'اسأل عن أي قطعة على واتساب — المقاسات والألوان والتوفر.',
+    featuredText: 'اسأل على واتساب عن مقاسات وألوان وتوفر أي قطعة.',
     trendingEyebrow: 'الأكثر مشاهدة',
     trendingTitle: 'الأكثر رواجاً',
     trendingLink: 'عرض الترتيب',
@@ -309,7 +310,7 @@ const ar: Dictionary = {
     helpEyebrow: 'محتاج مساعدة في الاختيار؟',
     helpTitle: 'كلّمنا على واتساب',
     helpText:
-      'ابعتلنا القطعة اللي عجبتك وهنأكد لك المقاس واللون والشحن — بدون حساب ولا سلة، مجرد رسالة سريعة.',
+      'ابعتلنا القطعة اللي عجبتك وهنأكد لك المقاس واللون والشحن. بدون حساب ولا سلة، مجرد رسالة سريعة.',
     startChat: 'ابدأ المحادثة',
     heroAskWhatsapp: 'اسأل على واتساب',
     statProducts: 'منتج',
@@ -352,6 +353,7 @@ const ar: Dictionary = {
     allCategories: 'كل الأقسام',
     price: 'السعر',
     applyPrice: 'تطبيق السعر',
+    to: 'إلى',
     minPrice: 'أقل سعر',
     maxPrice: 'أعلى سعر',
     availability: 'التوفر',
@@ -397,7 +399,7 @@ const ar: Dictionary = {
   about: {
     eyebrow: 'قصتنا',
     intro:
-      'بدأت ATREES من مشكلة بسيطة: ملابس رجالية إما شكلها حلو وبتخلص بسرعة، أو بتعيش طويلاً وشكلها عادي. إحنا بنقدم الحل الوسط — قطع تلبسها الصبح وتفضل واثق فيها بالليل. كل قطعة في المتجر مختارة بإيدينا ومتفحّصة، وبسعر بدون مبالغة.',
+      'بدأت ATREES من مشكلة بسيطة: ملابس رجالية إما شكلها حلو وبتخلص بسرعة، أو بتعيش طويلاً وشكلها عادي. إحنا بنقدم الحل الوسط، قطع تلبسها الصبح وتفضل واثق فيها بالليل. كل قطعة في المتجر مختارة بإيدينا ومتفحّصة، وبسعر بدون مبالغة.',
     intro2:
       'وخلّينا التسوق إنساني عن قصد: اتفرج على المجموعة هنا، وبعدين كلّمنا على واتساب وتكلم مع شخص حقيقي عن المقاس واللون والشحن.',
     talkToUs: 'كلّمنا',
@@ -412,7 +414,7 @@ const ar: Dictionary = {
       },
       {
         title: 'تفاصيل مدروسة',
-        text: 'حياكة مقوّاة وأزرار متناسقة وحواف نهائية — التفاصيل اللي بتلاحظها بعد سنة.',
+        text: 'حياكة مقوّاة وأزرار متناسقة وحواف نهائية، وهي التفاصيل اللي بتلاحظها بعد سنة.',
       },
       {
         title: 'خدمة مباشرة',
@@ -428,14 +430,14 @@ const ar: Dictionary = {
   contact: {
     eyebrow: 'تواصل معنا',
     title: 'اتصل بنا',
-    description: 'ما عندناش دفع إلكتروني — كل طلب بيبدأ بمحادثة.',
+    description: 'ما عندناش دفع إلكتروني، وكل طلب بيبدأ بمحادثة.',
     orderTitle: 'اطلب عبر واتساب',
     orderText:
       'ابعتلنا المنتج اللي مهتم بيه وهنأكد لك التوفر والمقاس والشحن في دقائق. بدون حساب ولا سلة ولا فورمات.',
     startChat: 'ابدأ المحادثة',
     allChannels: 'كل وسائل التواصل',
     whatsapp: 'واتساب',
-    whatsappNote: 'أسرع رد — اسأل عن أي منتج',
+    whatsappNote: 'أسرع رد. اسأل عن أي منتج',
     phone: 'الهاتف',
     phoneNote: 'اتصل بنا خلال ساعات العمل',
     email: 'البريد الإلكتروني',
@@ -450,7 +452,7 @@ const ar: Dictionary = {
     comingSoon: 'المجموعات قريباً.',
     getInTouch: 'تواصل معنا',
     rights: 'جميع الحقوق محفوظة.',
-    catalogueOnly: 'عرض منتجات فقط — الطلب يتم عبر واتساب.',
+    catalogueOnly: 'عرض منتجات فقط، والطلب يتم عبر واتساب.',
   },
   notFound: {
     title: 'الصفحة غير موجودة',

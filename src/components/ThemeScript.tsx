@@ -14,7 +14,7 @@ const script = `
     root.classList.toggle('dark', dark);
     root.style.colorScheme = dark ? 'dark' : 'light';
   } catch (e) {
-    /* private mode / storage blocked — fall back to the light theme */
+    /* private mode or storage blocked, so fall back to the light theme */
   }
 })();
 `;

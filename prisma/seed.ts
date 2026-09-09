@@ -6,13 +6,24 @@
  *
  * Run with: npm run db:seed
  */
+import { randomBytes } from 'node:crypto';
+
 import { PrismaClient } from '@prisma/client';
 import bcrypt from 'bcryptjs';
 
 const prisma = new PrismaClient();
 
 const ADMIN_EMAIL = (process.env.ADMIN_EMAIL ?? 'admin@atrees.com').toLowerCase();
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD ?? 'Atrees@2026';
+
+/**
+ * Never fall back to a fixed password: a default that ships in the repo would
+ * be public knowledge. Without ADMIN_PASSWORD we mint a strong random one and
+ * print it once, so an unattended seed can never leave a guessable account.
+ */
+// An empty ADMIN_PASSWORD="" counts as "not set", so `??` is not enough here.
+const PROVIDED_PASSWORD = process.env.ADMIN_PASSWORD?.trim();
+const GENERATED_PASSWORD = !PROVIDED_PASSWORD;
+const ADMIN_PASSWORD = PROVIDED_PASSWORD || randomBytes(12).toString('base64url');
 
 const CATEGORIES = [
   {
@@ -94,7 +105,7 @@ const PRODUCTS: Array<{
     categorySlug: 'shirts',
     price: 1450,
     description:
-      'Pure washed linen with an open camp collar and a relaxed drape — the summer answer to\nheat without losing the shape.',
+      'Pure washed linen with an open camp collar and a relaxed drape. The summer answer to\nheat without losing the shape.',
     sizes: ['M', 'L', 'XL'],
     colors: ['Sand', 'Olive', 'Off-White'],
     featured: true,
@@ -221,14 +232,20 @@ const PRODUCTS: Array<{
 async function main() {
   console.log('▸ Seeding ATREES database…');
 
-  // 1. Admin user
-  const password = await bcrypt.hash(ADMIN_PASSWORD, 12);
-  const admin = await prisma.adminUser.upsert({
-    where: { email: ADMIN_EMAIL },
-    update: {},
-    create: { email: ADMIN_EMAIL, name: 'ATREES Admin', password },
-  });
-  console.log(`  ✔ admin user: ${admin.email}`);
+  // 1. Admin user. An existing account keeps its current password.
+  const existingAdmin = await prisma.adminUser.findUnique({ where: { email: ADMIN_EMAIL } });
+  const createdAdmin = !existingAdmin;
+
+  if (createdAdmin) {
+    await prisma.adminUser.create({
+      data: {
+        email: ADMIN_EMAIL,
+        name: 'ATREES Admin',
+        password: await bcrypt.hash(ADMIN_PASSWORD, 12),
+      },
+    });
+  }
+  console.log(`  ${createdAdmin ? '✔ admin user created:' : '• admin user already exists:'} ${ADMIN_EMAIL}`);
 
   // 2. Settings singleton
   await prisma.settings.upsert({
@@ -245,16 +262,16 @@ async function main() {
       heroTitle: 'Elevate Your Everyday Style',
       heroTitleAr: 'ارتقِ بأناقتك اليومية',
       heroSubtitle:
-        'Premium menswear built from honest fabrics and cut to fit — browse the collection and order in one message.',
+        'Premium menswear built from honest fabrics and cut to fit. Browse the collection and order in one message.',
       heroSubtitleAr:
-        'أزياء رجالية فاخرة من خامات صادقة وبقصّات مضبوطة — تصفح المجموعة واطلب برسالة واحدة.',
+        'أزياء رجالية فاخرة من خامات صادقة وبقصّات مضبوطة. تصفح المجموعة واطلب برسالة واحدة.',
       heroCtaTextAr: 'تسوق المجموعة',
       aboutTitle: 'Crafted for the Modern Man',
       aboutTitleAr: 'مصنوعة للرجل العصري',
       aboutText:
-        'ATREES brings together timeless tailoring and contemporary streetwear — pieces built from honest fabrics, cut to fit, and made to last well beyond the season.',
+        'ATREES brings together timeless tailoring and contemporary streetwear, with pieces built from honest fabrics, cut to fit, and made to last well beyond the season.',
       aboutTextAr:
-        'ATREES بتجمع بين الأناقة الكلاسيكية وروح الستريت وير العصرية — قطع من خامات صادقة، بقصّات مضبوطة، ومصنوعة لتدوم أكثر من موسم.',
+        'ATREES بتجمع بين الأناقة الكلاسيكية وروح الستريت وير العصرية، بقطع من خامات صادقة، وقصّات مضبوطة، ومصنوعة لتدوم أكثر من موسم.',
     },
   });
   console.log('  ✔ settings');
@@ -272,7 +289,7 @@ async function main() {
   // 4. Demo products — only when the catalogue is still empty
   const existingProducts = await prisma.product.count();
   if (existingProducts > 0) {
-    console.log(`  • ${existingProducts} products already present — skipping demo products`);
+    console.log(`  • ${existingProducts} products already present, skipping demo products`);
   } else {
     const categoryMap = new Map(
       (await prisma.category.findMany({ select: { id: true, slug: true } })).map((category) => [
@@ -299,12 +316,22 @@ async function main() {
         },
       });
     }
-    console.log(`  ✔ ${PRODUCTS.length} demo products (no images — upload them in the dashboard)`);
+    console.log(`  ✔ ${PRODUCTS.length} demo products (no images, upload them in the dashboard)`);
   }
 
   console.log('\n✅ Seed complete.');
-  console.log(`   Admin login → ${ADMIN_EMAIL} / ${ADMIN_PASSWORD}`);
-  console.log('   Change this password from Admin → Settings after your first sign-in.\n');
+  console.log(`   Admin email: ${ADMIN_EMAIL}`);
+
+  if (createdAdmin) {
+    console.log(`   Admin password: ${ADMIN_PASSWORD}`);
+    if (GENERATED_PASSWORD) {
+      console.log('   (generated for you because ADMIN_PASSWORD was not set)');
+    }
+    console.log('\n   Copy it now, it is not shown again.');
+    console.log('   Change it from Admin > Settings after your first sign-in.\n');
+  } else {
+    console.log('   This account already existed, so its password was left unchanged.\n');
+  }
 }
 
 main()

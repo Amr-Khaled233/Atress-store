@@ -16,7 +16,7 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: 'All Products',
   description:
-    'Browse the full ATREES catalogue — filter by category and price, then order on WhatsApp.',
+    'Browse the full ATREES catalogue. Filter by category and price, then order on WhatsApp.',
 };
 
 export default async function ProductsPage({

@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: category.name,
     description:
-      category.description ?? `Browse the ${category.name} collection at ATREES — Men's Fashion & More.`,
+      category.description ?? `Browse the ${category.name} collection at ATREES.`,
   };
 }
 

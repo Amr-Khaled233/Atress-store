@@ -66,7 +66,7 @@ export default function BannerForm({ uploadsEnabled }: { uploadsEnabled: boolean
         field="image"
         label="Banner image *"
         onBusyChange={setUploading}
-        hint="Wide images (16:9) — 1600×900 or larger."
+        hint="Wide images (16:9), 1600×900 or larger."
         disabled={!uploadsEnabled}
         disabledReason="Connect a Vercel Blob store (BLOB_READ_WRITE_TOKEN) to enable uploads."
       />

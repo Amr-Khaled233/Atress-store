@@ -40,7 +40,7 @@ export default function ProductGallery({ images, name }: Props) {
         <Image
           key={gallery[active]}
           src={gallery[active]}
-          alt={`${name} — image ${active + 1}`}
+          alt={`${name}, image ${active + 1}`}
           fill
           priority
           sizes="(max-width: 1024px) 100vw, 50vw"

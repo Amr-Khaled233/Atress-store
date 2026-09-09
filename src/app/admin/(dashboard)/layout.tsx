@@ -9,7 +9,7 @@ import { getSettings } from '@/lib/settings';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Admin — ATREES',
+  title: 'ATREES Admin',
   robots: { index: false, follow: false },
 };
 

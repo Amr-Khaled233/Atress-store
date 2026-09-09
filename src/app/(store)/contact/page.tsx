@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Contact',
-  description: 'Reach ATREES on WhatsApp, phone or email — we answer fast.',
+  description: 'Reach ATREES on WhatsApp, phone or email. We answer fast.',
 };
 
 export default async function ContactPage() {

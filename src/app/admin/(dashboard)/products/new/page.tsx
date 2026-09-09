@@ -29,7 +29,7 @@ export default async function NewProductPage() {
           Add product
         </h1>
         <p className="mt-2 text-sm text-gunmetal-600 dark:text-silver-400">
-          Fill in the details — the product goes live on the storefront as soon as you save.
+          Fill in the details. The product goes live on the storefront as soon as you save.
         </p>
       </div>
 
