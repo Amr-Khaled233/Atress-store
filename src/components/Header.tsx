@@ -61,21 +61,6 @@ export default function Header({
 
   return (
     <>
-      {/* Announcement strip */}
-      <div className="bg-gunmetal-950 text-silver-300">
-        <div className="container-page flex h-9 items-center justify-between gap-4 text-[10px] font-medium uppercase tracking-[0.2em]">
-          <p className="truncate">{dict.nav.announcement}</p>
-          <a
-            href={whatsappLink(whatsappNumber, whatsappMsg)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden shrink-0 text-forest-200 transition-colors hover:text-silver-50 sm:block"
-          >
-            {dict.nav.orderOnWhatsapp}
-          </a>
-        </div>
-      </div>
-
       <header
         className={cn(
           'sticky top-0 z-40 border-b transition-all duration-300',
@@ -93,7 +78,7 @@ export default function Header({
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  'link-sweep text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors',
+                  'link-sweep text-[11px] font-semibold uppercase tracking-[0.18em] transition-all duration-300 hover:-translate-y-0.5',
                   isActive(item.href)
                     ? 'text-forest-700 after:w-full dark:text-forest-300'
                     : 'text-gunmetal-600 hover:text-gunmetal-900 dark:text-silver-400 dark:hover:text-silver-50',
@@ -116,7 +101,7 @@ export default function Header({
               onClick={() => setOpen((value) => !value)}
               aria-label={open ? dict.nav.closeMenu : dict.nav.openMenu}
               aria-expanded={open}
-              className="flex h-11 w-11 items-center justify-center border border-silver-400 text-gunmetal-900 transition-colors hover:border-forest-600 hover:text-forest-700 dark:border-white/15 dark:text-silver-100 lg:hidden"
+              className="icon-btn flex h-11 w-11 items-center justify-center border border-silver-400 text-gunmetal-900 hover:border-forest-600 hover:text-forest-700 dark:border-white/15 dark:text-silver-100 lg:hidden"
             >
               <span className="sr-only">{dict.nav.menu}</span>
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
@@ -139,7 +124,7 @@ export default function Header({
                   key={category.slug}
                   href={`/category/${category.slug}`}
                   className={cn(
-                    'whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.16em] transition-colors',
+                    'link-sweep whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.16em] transition-all duration-300 hover:-translate-y-0.5',
                     pathname === `/category/${category.slug}`
                       ? 'text-forest-700 dark:text-forest-300'
                       : 'text-gunmetal-500 hover:text-forest-700 dark:text-silver-400 dark:hover:text-forest-300',
@@ -196,7 +181,7 @@ export default function Header({
                   href={item.href}
                   style={open ? { animationDelay: `${60 + index * 55}ms` } : undefined}
                   className={cn(
-                    'border-b border-white/5 py-3 font-display text-lg uppercase tracking-wide transition-colors',
+                    'link-slide border-b border-white/5 py-3 font-display text-lg uppercase tracking-wide',
                     open && 'animate-fade-up',
                     isActive(item.href) ? 'text-forest-200' : 'text-silver-100 hover:text-forest-200',
                   )}

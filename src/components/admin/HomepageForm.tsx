@@ -34,6 +34,7 @@ export default function HomepageForm({ settings, uploadsEnabled }: Props) {
       <input type="hidden" name="phone" value={settings.phone ?? ''} />
       <input type="hidden" name="email" value={settings.email ?? ''} />
       <input type="hidden" name="address" value={settings.address ?? ''} />
+      <input type="hidden" name="addressAr" value={settings.addressAr ?? ''} />
       <input type="hidden" name="facebook" value={settings.facebook ?? ''} />
       <input type="hidden" name="instagram" value={settings.instagram ?? ''} />
       <input type="hidden" name="tiktok" value={settings.tiktok ?? ''} />

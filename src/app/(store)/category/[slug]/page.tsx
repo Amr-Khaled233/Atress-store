@@ -21,13 +21,13 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const category = await getCategoryBySlug(slug);
-  if (!category) return { title: 'Category not found' };
+  const [category, { dict, locale }] = await Promise.all([getCategoryBySlug(slug), getI18n()]);
+  if (!category) return { title: dict.categories.emptyTitle };
 
+  const name = localized(category.name, category.nameAr, locale);
   return {
-    title: category.name,
-    description:
-      category.description ?? `Browse the ${category.name} collection at ATREES.`,
+    title: name,
+    description: localized(category.description, category.descriptionAr, locale) || name,
   };
 }
 

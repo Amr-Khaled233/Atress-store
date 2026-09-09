@@ -13,11 +13,10 @@ import { getCategories, getPriceRange, getProducts } from '@/lib/queries';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
-  title: 'All Products',
-  description:
-    'Browse the full ATREES catalogue. Filter by category and price, then order on WhatsApp.',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { dict } = await getI18n();
+  return { title: dict.products.title, description: dict.products.description };
+}
 
 export default async function ProductsPage({
   searchParams,

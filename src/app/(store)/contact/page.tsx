@@ -9,10 +9,10 @@ import { whatsappLink } from '@/lib/utils';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
-  title: 'Contact',
-  description: 'Reach ATREES on WhatsApp, phone or email. We answer fast.',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { dict } = await getI18n();
+  return { title: dict.contact.title, description: dict.contact.description };
+}
 
 export default async function ContactPage() {
   const [settings, { dict, locale }] = await Promise.all([getSettings(), getI18n()]);
@@ -45,7 +45,7 @@ export default async function ContactPage() {
     settings.address
       ? {
           label: dict.contact.visit,
-          value: settings.address,
+          value: localized(settings.address, settings.addressAr, locale),
           href: null,
           note: dict.contact.visitNote,
         }

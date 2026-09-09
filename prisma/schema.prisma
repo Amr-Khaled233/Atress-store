@@ -87,48 +87,51 @@ model ProductView {
 
 /// Singleton row (id = "settings") holding site-wide configuration.
 model Settings {
-  id             String   @id @default("settings")
-  storeName      String   @default("ATREES")
-  tagline        String   @default("Men's Fashion & More")
-  taglineAr      String?
-  whatsappNumber String   @default("201000000000")
-  whatsappCountry String  @default("20")
-  whatsappMsg    String   @default("Hello ATREES 👋 I would like to ask about a product.")
-  whatsappMsgAr  String?
-  phone          String?
-  email          String?
-  address        String?
-  facebook       String?
-  instagram      String?
-  tiktok         String?
-  heroTitle      String   @default("Elevate Your Everyday Style")
-  heroTitleAr    String?
-  heroSubtitle   String   @default("Premium menswear, curated for the modern gentleman.")
-  heroSubtitleAr String?
-  heroImage      String?
-  heroCtaText    String   @default("Shop the Collection")
-  heroCtaTextAr  String?
-  heroCtaLink    String   @default("/products")
-  aboutTitle     String   @default("Crafted for the Modern Man")
-  aboutTitleAr   String?
-  aboutText      String   @default("ATREES brings together timeless tailoring and contemporary streetwear.")
-  aboutTextAr    String?
-  currency       String   @default("EGP")
-  updatedAt      DateTime @updatedAt
+  id              String   @id @default("settings")
+  storeName       String   @default("ATREES")
+  tagline         String   @default("Men's Fashion & More")
+  taglineAr       String?
+  whatsappNumber  String   @default("201000000000")
+  whatsappCountry String   @default("20")
+  whatsappMsg     String   @default("Hello ATREES 👋 I would like to ask about a product.")
+  whatsappMsgAr   String?
+  phone           String?
+  email           String?
+  address         String?
+  addressAr       String?
+  facebook        String?
+  instagram       String?
+  tiktok          String?
+  heroTitle       String   @default("Elevate Your Everyday Style")
+  heroTitleAr     String?
+  heroSubtitle    String   @default("Premium menswear, curated for the modern gentleman.")
+  heroSubtitleAr  String?
+  heroImage       String?
+  heroCtaText     String   @default("Shop the Collection")
+  heroCtaTextAr   String?
+  heroCtaLink     String   @default("/products")
+  aboutTitle      String   @default("Crafted for the Modern Man")
+  aboutTitleAr    String?
+  aboutText       String   @default("ATREES brings together timeless tailoring and contemporary streetwear.")
+  aboutTextAr     String?
+  currency        String   @default("EGP")
+  updatedAt       DateTime @updatedAt
 
   @@map("settings")
 }
 
 /// Homepage promotional banners.
 model Banner {
-  id        String   @id @default(cuid())
-  title     String
-  subtitle  String?
-  image     String
-  link      String?
-  active    Boolean  @default(true)
-  sortOrder Int      @default(0)
-  createdAt DateTime @default(now())
+  id         String   @id @default(cuid())
+  title      String
+  titleAr    String?
+  subtitle   String?
+  subtitleAr String?
+  image      String
+  link       String?
+  active     Boolean  @default(true)
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
 
   @@map("banners")
 }

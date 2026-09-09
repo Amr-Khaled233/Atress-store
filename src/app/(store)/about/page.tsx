@@ -9,10 +9,10 @@ import { whatsappLink } from '@/lib/utils';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
-  title: 'About Us',
-  description: "The story behind ATREES, men's fashion and more.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { dict } = await getI18n();
+  return { title: dict.nav.about, description: dict.about.intro.slice(0, 160) };
+}
 
 
 export default async function AboutPage() {

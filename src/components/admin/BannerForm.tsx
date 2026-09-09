@@ -33,6 +33,18 @@ export default function BannerForm({ uploadsEnabled }: { uploadsEnabled: boolean
           />
         </div>
         <div>
+          <label htmlFor="banner-title-ar" className="label">
+            Title · Arabic
+          </label>
+          <input
+            id="banner-title-ar"
+            name="titleAr"
+            dir="rtl"
+            placeholder="مجموعة الشتاء"
+            className="input font-arabic"
+          />
+        </div>
+        <div>
           <label htmlFor="banner-subtitle" className="label">
             Subtitle
           </label>
@@ -41,6 +53,18 @@ export default function BannerForm({ uploadsEnabled }: { uploadsEnabled: boolean
             name="subtitle"
             placeholder="Heavyweight coats and knits"
             className="input"
+          />
+        </div>
+        <div>
+          <label htmlFor="banner-subtitle-ar" className="label">
+            Subtitle · Arabic
+          </label>
+          <input
+            id="banner-subtitle-ar"
+            name="subtitleAr"
+            dir="rtl"
+            placeholder="معاطف ثقيلة وتريكو"
+            className="input font-arabic"
           />
         </div>
         <div>

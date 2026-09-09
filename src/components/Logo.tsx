@@ -144,7 +144,7 @@ export default function Logo({
   animate = false,
 }: LogoProps) {
   const content = (
-    <span className={cn('group inline-flex items-center gap-3', className)}>
+    <span dir="ltr" className={cn('group inline-flex items-center gap-3', className)}>
       <LogoMark variant={variant} animate={animate} className={compact ? 'h-7' : 'h-9'} />
 
       <span className="flex flex-col leading-none">
@@ -156,25 +156,15 @@ export default function Logo({
         />
 
         {!compact && tagline ? (
-          <span className="mt-1.5 flex items-center gap-2">
-            <span
-              className={cn(
-                'h-px w-4',
-                variant === 'light' ? 'bg-forest-300' : 'bg-forest-700',
-                animate && 'rule-draw',
-              )}
-              style={animate ? { animationDelay: '760ms' } : undefined}
-            />
-            <span
-              className={cn(
-                'text-[8px] font-semibold uppercase tracking-[0.2em]',
-                variant === 'light' ? 'text-silver-400' : 'text-gunmetal-600 dark:text-silver-400',
-                animate && 'animate-fade-in',
-              )}
-              style={animate ? { animationDelay: '820ms' } : undefined}
-            >
-              {tagline}
-            </span>
+          <span
+            className={cn(
+              'mt-1.5 text-[8px] font-semibold uppercase tracking-[0.2em]',
+              variant === 'light' ? 'text-silver-400' : 'text-gunmetal-600 dark:text-silver-400',
+              animate && 'animate-fade-in',
+            )}
+            style={animate ? { animationDelay: '760ms' } : undefined}
+          >
+            {tagline}
           </span>
         ) : null}
       </span>

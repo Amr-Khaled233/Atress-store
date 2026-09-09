@@ -328,6 +328,7 @@ export async function saveSettingsAction(_prev: ActionState, form: FormData): Pr
       phone: optional(form, 'phone'),
       email: optional(form, 'email'),
       address: optional(form, 'address'),
+      addressAr: optional(form, 'addressAr'),
       facebook: optional(form, 'facebook'),
       instagram: optional(form, 'instagram'),
       tiktok: optional(form, 'tiktok'),
@@ -383,7 +384,9 @@ export async function saveBannerAction(_prev: ActionState, form: FormData): Prom
 
     const data = {
       title,
+      titleAr: optional(form, 'titleAr'),
       subtitle: optional(form, 'subtitle'),
+      subtitleAr: optional(form, 'subtitleAr'),
       image,
       link: optional(form, 'link'),
       active: checked(form, 'active'),

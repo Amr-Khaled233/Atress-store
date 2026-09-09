@@ -69,7 +69,7 @@ export default function ThemeToggle({
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       title={isDark ? 'Light mode' : 'Dark mode'}
       className={cn(
-        'flex h-11 w-11 items-center justify-center border transition-colors',
+        'icon-btn flex h-11 w-11 items-center justify-center border',
         variant === 'light'
           ? 'border-white/15 text-silver-300 hover:border-forest-300 hover:text-white'
           : 'border-silver-400 text-gunmetal-700 hover:border-forest-600 hover:text-forest-700 dark:border-white/15 dark:text-silver-300 dark:hover:border-forest-300 dark:hover:text-white',

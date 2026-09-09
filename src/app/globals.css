@@ -306,7 +306,8 @@
   }
   100% {
     opacity: 1;
-    clip-path: inset(-20% 0 0 0);
+    /* Generous on every side so descenders and dots are never cropped. */
+    clip-path: inset(-40% -15% -40% -15%);
     transform: translateY(0);
   }
 }
@@ -368,5 +369,101 @@
 
   [dir='rtl'] .rule-draw {
     transform-origin: right center;
+  }
+}
+
+/* ============================================================
+   Arabic typography
+   ------------------------------------------------------------
+   The display face (Oswald) carries no Arabic glyphs, and three
+   Latin-only devices actively damage Arabic text:
+     - `uppercase` does nothing but is inherited noise
+     - letter-spacing breaks the cursive joins between letters
+     - a very tight line-height clips the dots and descenders
+   ============================================================ */
+
+[dir='rtl'] body,
+[dir='rtl'] h1,
+[dir='rtl'] h2,
+[dir='rtl'] h3,
+[dir='rtl'] h4,
+[dir='rtl'] .font-display {
+  font-family: var(--font-arabic), 'Tahoma', system-ui, sans-serif;
+}
+
+/* Arabic is cursive: pulling the letters apart severs the joins. */
+[dir='rtl'] h1,
+[dir='rtl'] h2,
+[dir='rtl'] h3,
+[dir='rtl'] h4,
+[dir='rtl'] .font-display,
+[dir='rtl'] .eyebrow,
+[dir='rtl'] .label,
+[dir='rtl'] .btn,
+[dir='rtl'] .badge {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Room for the dots below ب ج ي and the tails of ق ص ن. */
+[dir='rtl'] h1,
+[dir='rtl'] h2,
+[dir='rtl'] h3,
+[dir='rtl'] .hero-line {
+  line-height: 1.45;
+  padding-bottom: 0.08em;
+}
+
+/* The logo lockup is artwork and stays Latin in both directions. */
+[dir='rtl'] .logo-word {
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+@layer components {
+  /* ---------- Hover behaviour ---------- */
+
+  /* Icon buttons in the header: the icon reacts, not just the border. */
+  .icon-btn {
+    @apply transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-95;
+  }
+  .icon-btn svg {
+    @apply transition-transform duration-300;
+  }
+  .icon-btn:hover svg {
+    transform: scale(1.15) rotate(-8deg);
+  }
+
+  /* Buttons press in when clicked and lift on hover. */
+  .btn {
+    @apply hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98];
+  }
+
+  /* Sidebar and footer links slide toward the reading direction. */
+  .link-slide {
+    @apply transition-all duration-300 hover:translate-x-1 rtl:hover:-translate-x-1;
+  }
+
+  /* Cards raise, deepen their shadow, and warm their border. */
+  .hover-lift {
+    @apply hover:border-forest-400/60;
+  }
+
+  /* A quiet ring that grows out of the element on hover. */
+  .hover-ring {
+    @apply transition-all duration-300 hover:shadow-glow;
+  }
+
+  /* Section headings underline themselves as the pointer arrives. */
+  .heading-link {
+    @apply transition-colors duration-300;
+  }
+
+  /* Images inside a hovered group drift closer. */
+  .group:hover .img-zoom {
+    transform: scale(1.07);
+  }
+  .img-zoom {
+    @apply transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)];
   }
 }

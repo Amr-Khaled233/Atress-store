@@ -12,6 +12,7 @@ export type SiteSettings = {
   phone: string | null;
   email: string | null;
   address: string | null;
+  addressAr: string | null;
   facebook: string | null;
   instagram: string | null;
   tiktok: string | null;
@@ -42,6 +43,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   phone: null,
   email: null,
   address: null,
+  addressAr: null,
   facebook: null,
   instagram: null,
   tiktok: null,

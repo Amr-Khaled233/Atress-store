@@ -156,7 +156,7 @@ export default async function HomePage() {
               >
                 <Image
                   src={banner.image}
-                  alt={banner.title}
+                  alt={localized(banner.title, banner.titleAr, locale)}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -164,10 +164,12 @@ export default async function HomePage() {
                 <div className="absolute inset-0 bg-gradient-to-r from-gunmetal-950/85 via-gunmetal-950/40 to-transparent" />
                 <div className="absolute inset-y-0 left-0 flex max-w-sm flex-col justify-center p-8">
                   <h3 className="font-display text-2xl font-bold uppercase text-silver-50 sm:text-3xl">
-                    {banner.title}
+                    {localized(banner.title, banner.titleAr, locale)}
                   </h3>
                   {banner.subtitle ? (
-                    <p className="mt-3 text-sm text-silver-300">{banner.subtitle}</p>
+                    <p className="mt-3 text-sm text-silver-300">
+                      {localized(banner.subtitle, banner.subtitleAr, locale)}
+                    </p>
                   ) : null}
                   <span className="mt-6 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-forest-200">
                     {dict.common.discover}

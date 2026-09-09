@@ -44,7 +44,7 @@ export default async function CategoryCard({
         fill
         priority={priority}
         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-        className="object-cover opacity-90 transition-all duration-700 ease-out group-hover:scale-105 group-hover:opacity-100"
+        className="img-zoom object-cover opacity-90 group-hover:opacity-100"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-gunmetal-950 via-gunmetal-950/35 to-transparent" />
 

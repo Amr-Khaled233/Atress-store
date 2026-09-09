@@ -55,7 +55,7 @@ export default async function Footer({ settings, categories }: FooterProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="flex h-10 w-10 items-center justify-center border border-white/15 text-silver-300 transition-colors hover:border-forest-200 hover:bg-white/5 hover:text-white"
+                  className="icon-btn flex h-10 w-10 items-center justify-center border border-white/15 text-silver-300 hover:border-forest-200 hover:bg-white/5 hover:text-white"
                 >
                   <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
                     <path d={social.path} />
@@ -77,7 +77,7 @@ export default async function Footer({ settings, categories }: FooterProps) {
               { href: '/contact', label: dict.nav.contact },
             ].map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="text-silver-400 transition-colors hover:text-forest-200">
+                <Link href={item.href} className="link-slide inline-block text-silver-400 hover:text-forest-200">
                   {item.label}
                 </Link>
               </li>
@@ -93,7 +93,7 @@ export default async function Footer({ settings, categories }: FooterProps) {
                 <li key={category.slug}>
                   <Link
                     href={`/category/${category.slug}`}
-                    className="text-silver-400 transition-colors hover:text-forest-200"
+                    className="link-slide inline-block text-silver-400 hover:text-forest-200"
                   >
                     {category.name}
                   </Link>
@@ -132,7 +132,11 @@ export default async function Footer({ settings, categories }: FooterProps) {
                 </a>
               </li>
             ) : null}
-            {settings.address ? <li className="leading-relaxed">{settings.address}</li> : null}
+            {settings.address ? (
+              <li className="leading-relaxed">
+                {localized(settings.address, settings.addressAr, locale)}
+              </li>
+            ) : null}
           </ul>
 
           <a

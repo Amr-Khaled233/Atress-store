@@ -58,7 +58,7 @@ export default function Pagination({ page, totalPages, searchParams, basePath }:
               'flex h-10 min-w-10 items-center justify-center px-3 text-xs font-semibold transition-colors',
               value === page
                 ? 'bg-forest-700 text-silver-50'
-                : 'border border-silver-400 dark:border-white/15 text-gunmetal-700 dark:text-silver-300 hover:border-forest-600 hover:text-forest-700',
+                : 'border border-silver-400 text-gunmetal-700 transition-all duration-300 hover:-translate-y-0.5 hover:border-forest-600 hover:text-forest-700 dark:border-white/15 dark:text-silver-300',
             )}
           >
             {value}
@@ -102,7 +102,7 @@ function PageLink({
     <Link
       href={href}
       aria-label={label}
-      className="flex h-10 w-10 items-center justify-center border border-silver-400 dark:border-white/15 text-gunmetal-700 dark:text-silver-300 transition-colors hover:border-forest-600 hover:bg-forest-700 hover:text-silver-50"
+      className="icon-btn flex h-10 w-10 items-center justify-center border border-silver-400 text-gunmetal-700 hover:border-forest-600 hover:bg-forest-700 hover:text-silver-50 dark:border-white/15 dark:text-silver-300"
     >
       {children}
     </Link>

@@ -204,11 +204,24 @@ export default function SettingsForm({ settings }: { settings: SiteSettings }) {
               className="input"
             />
           </div>
-          <div className="sm:col-span-2">
+          <div>
             <label htmlFor="address" className="label">
               Address
             </label>
             <input id="address" name="address" defaultValue={settings.address ?? ''} className="input" />
+          </div>
+          <div>
+            <label htmlFor="addressAr" className="label">
+              Address · Arabic
+            </label>
+            <input
+              id="addressAr"
+              name="addressAr"
+              dir="rtl"
+              defaultValue={settings.addressAr ?? ''}
+              placeholder="القاهرة، مصر"
+              className="input font-arabic"
+            />
           </div>
         </div>
       </section>

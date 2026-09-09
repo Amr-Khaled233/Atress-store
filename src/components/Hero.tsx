@@ -48,7 +48,6 @@ export default async function Hero({ settings, stats }: Props) {
             style={{ animationDelay: '80ms' }}
             className="flex animate-fade-up items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-forest-200"
           >
-            <span className="rule-draw h-px w-10 bg-gold-500" style={{ animationDelay: '140ms' }} />
             {localized(settings.tagline, settings.taglineAr, locale)}
           </p>
 
@@ -119,7 +118,7 @@ export default async function Hero({ settings, stats }: Props) {
 
       {/* Scrolling brand marquee */}
       <div className="relative border-t border-white/10 bg-gunmetal-950/60 py-3">
-        <div className="flex w-max animate-marquee gap-10 whitespace-nowrap pl-10">
+        <div className="flex w-max animate-marquee gap-10 whitespace-nowrap ps-10">
           {Array.from({ length: 2 }).map((_, group) => (
             <div key={group} className="flex gap-10">
               {dict.home.marquee.map(

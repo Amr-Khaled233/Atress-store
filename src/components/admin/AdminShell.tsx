@@ -82,7 +82,7 @@ export default function AdminShell({ admin, storeName, logout, children }: Props
               <Link
                 href={item.href}
                 className={cn(
-                  'flex items-center gap-3 px-3 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors',
+                  'link-slide flex items-center gap-3 px-3 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em]',
                   isActive(item.href, item.exact)
                     ? 'bg-forest-700 text-silver-50'
                     : 'text-silver-400 hover:bg-white/5 hover:text-silver-100',

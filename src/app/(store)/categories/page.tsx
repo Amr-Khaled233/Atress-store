@@ -9,10 +9,10 @@ import { getCategories } from '@/lib/queries';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
-  title: 'Categories',
-  description: 'Browse every ATREES collection of shirts, trousers, jackets, shoes and more.',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { dict } = await getI18n();
+  return { title: dict.categories.title, description: dict.categories.description };
+}
 
 export default async function CategoriesPage() {
   const [categories, { dict, locale }] = await Promise.all([getCategories(), getI18n()]);

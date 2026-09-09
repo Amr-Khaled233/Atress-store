@@ -44,7 +44,7 @@ export default function LoginForm({ next }: { next?: string }) {
             autoComplete="current-password"
             required
             placeholder="••••••••"
-            className="input pr-12"
+            className="input pe-12"
           />
           <button
             type="button"

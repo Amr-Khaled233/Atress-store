@@ -20,18 +20,19 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const product = await getProductBySlug(slug);
+  const [product, { locale }] = await Promise.all([getProductBySlug(slug), getI18n()]);
   if (!product) return { title: 'Product not found' };
 
+  const name = localized(product.name, product.nameAr, locale);
+  const description = localized(product.description, product.descriptionAr, locale);
   const image = product.images[0];
+
   return {
-    title: product.name,
-    description:
-      product.description?.slice(0, 160) ??
-      `${product.name} is available now at ATREES. Ask about it on WhatsApp.`,
+    title: name,
+    description: description.slice(0, 160) || `${name} · ATREES`,
     openGraph: {
-      title: product.name,
-      description: product.description?.slice(0, 160) ?? undefined,
+      title: name,
+      description: description.slice(0, 160) || undefined,
       images: image ? [{ url: image }] : undefined,
     },
   };
@@ -157,7 +158,7 @@ export default async function ProductPage({ params }: Props) {
                 }
               >
                 <span
-                  className={`mr-2 inline-block h-1.5 w-1.5 rounded-full ${
+                  className={`me-2 inline-block h-1.5 w-1.5 rounded-full ${
                     product.inStock ? 'bg-forest-600' : 'bg-red-600'
                   }`}
                 />

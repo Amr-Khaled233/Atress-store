@@ -44,7 +44,7 @@ export default function LanguageToggle({
       aria-label={`Switch language to ${LOCALE_META[next].label}`}
       title={LOCALE_META[next].label}
       className={cn(
-        'flex h-11 min-w-11 items-center justify-center gap-1.5 border px-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors disabled:opacity-60',
+        'icon-btn flex h-11 min-w-11 items-center justify-center gap-1.5 border px-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] disabled:opacity-60',
         variant === 'light'
           ? 'border-white/15 text-silver-300 hover:border-forest-300 hover:text-white'
           : 'border-silver-400 text-gunmetal-700 hover:border-forest-600 hover:text-forest-700 dark:border-white/15 dark:text-silver-300 dark:hover:border-forest-300 dark:hover:text-white',
