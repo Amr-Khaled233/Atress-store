@@ -3,59 +3,61 @@ import SettingsForm from '@/components/admin/SettingsForm';
 import { getSession } from '@/lib/auth';
 import { blobConfigured } from '@/lib/blob';
 import { hasDatabase } from '@/lib/db';
+import { getI18n } from '@/lib/i18n/server';
 import { getSettings } from '@/lib/settings';
 
 export const dynamic = 'force-dynamic';
 
 export default async function AdminSettingsPage() {
-  const [settings, session] = await Promise.all([getSettings(), getSession()]);
+  const [settings, session, { dict }] = await Promise.all([getSettings(), getSession(), getI18n()]);
+  const t = dict.admin.settings;
 
   return (
     <div className="space-y-8">
       <div>
         <h1 className="font-display text-2xl font-bold uppercase tracking-wide sm:text-3xl">
-          Settings
+          {t.title}
         </h1>
         <p className="mt-2 text-sm text-gunmetal-600 dark:text-silver-400">
-          WhatsApp number, store identity, contact details and your admin password.
+          {t.subtitle}
         </p>
       </div>
 
       <SettingsForm settings={settings} />
 
       <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card sm:p-6">
-        <h2 className="mb-1 font-display text-sm uppercase tracking-[0.16em]">Admin password</h2>
+        <h2 className="mb-1 font-display text-sm uppercase tracking-[0.16em]">{t.passwordSection}</h2>
         <p className="mb-6 text-xs text-gunmetal-600 dark:text-silver-400">
-          Signed in as <strong>{session?.email}</strong>.
+          {t.signedInAs} <strong dir="ltr">{session?.email}</strong>
         </p>
         <PasswordForm />
       </section>
 
       <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card sm:p-6">
-        <h2 className="mb-5 font-display text-sm uppercase tracking-[0.16em]">System status</h2>
+        <h2 className="mb-5 font-display text-sm uppercase tracking-[0.16em]">{t.systemStatus}</h2>
 
         <dl className="grid gap-4 sm:grid-cols-2">
           {[
             {
-              label: 'Database (Postgres)',
+              label: t.database,
               ok: hasDatabase,
-              okText: 'Connected via DATABASE_URL',
-              badText: 'DATABASE_URL is not set',
+              okText: t.dbOk,
+              badText: t.dbBad,
             },
             {
-              label: 'Image storage (Vercel Blob)',
+              label: t.storage,
               ok: blobConfigured,
-              okText: 'BLOB_READ_WRITE_TOKEN present',
-              badText: 'Uploads disabled, token missing',
+              okText: t.storageOk,
+              badText: t.storageBad,
             },
             {
-              label: 'Session secret',
+              label: t.secret,
               ok: Boolean(process.env.AUTH_SECRET && process.env.AUTH_SECRET.length >= 16),
-              okText: 'AUTH_SECRET configured',
-              badText: 'AUTH_SECRET missing or too short',
+              okText: t.secretOk,
+              badText: t.secretBad,
             },
             {
-              label: 'Environment',
+              label: t.environment,
               ok: true,
               okText: process.env.NODE_ENV === 'production' ? 'Production' : 'Development',
               badText: '',

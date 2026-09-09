@@ -5,10 +5,14 @@ import { useActionState, useState } from 'react';
 import { loginAction, type ActionState } from '@/app/admin/actions';
 import FormMessage from '@/components/admin/FormMessage';
 import SubmitButton from '@/components/admin/SubmitButton';
+import { useI18n } from '@/components/LocaleProvider';
 
 export default function LoginForm({ next }: { next?: string }) {
+  const { dict } = useI18n();
   const [state, formAction] = useActionState<ActionState, FormData>(loginAction, null);
   const [showPassword, setShowPassword] = useState(false);
+
+  const t = dict.admin.login;
 
   return (
     <form action={formAction} className="space-y-5">
@@ -18,7 +22,7 @@ export default function LoginForm({ next }: { next?: string }) {
 
       <div>
         <label htmlFor="email" className="label">
-          Email address
+          {t.email}
         </label>
         <input
           id="email"
@@ -27,6 +31,7 @@ export default function LoginForm({ next }: { next?: string }) {
           autoComplete="username"
           required
           autoFocus
+          dir="ltr"
           placeholder="admin@atrees.com"
           className="input"
         />
@@ -34,7 +39,7 @@ export default function LoginForm({ next }: { next?: string }) {
 
       <div>
         <label htmlFor="password" className="label">
-          Password
+          {t.password}
         </label>
         <div className="relative">
           <input
@@ -43,14 +48,16 @@ export default function LoginForm({ next }: { next?: string }) {
             type={showPassword ? 'text' : 'password'}
             autoComplete="current-password"
             required
+            dir="ltr"
             placeholder="••••••••"
             className="input pe-12"
           />
           <button
             type="button"
             onClick={() => setShowPassword((value) => !value)}
-            aria-label={showPassword ? 'Hide password' : 'Show password'}
-            className="absolute right-0 top-0 flex h-full w-11 items-center justify-center text-silver-600 dark:text-silver-500 transition-colors hover:text-forest-700"
+            aria-label={showPassword ? t.hidePassword : t.showPassword}
+            /* `end-0` keeps the eye on the padded side in both directions. */
+            className="absolute end-0 top-0 flex h-full w-11 items-center justify-center text-silver-600 transition-colors hover:text-forest-700 dark:text-silver-500 dark:hover:text-forest-300"
           >
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
               {showPassword ? (
@@ -66,8 +73,8 @@ export default function LoginForm({ next }: { next?: string }) {
         </div>
       </div>
 
-      <SubmitButton className="w-full" pendingLabel="Signing in…">
-        Sign in
+      <SubmitButton className="w-full" pendingLabel={t.signingIn}>
+        {t.signIn}
       </SubmitButton>
     </form>
   );

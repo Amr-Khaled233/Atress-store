@@ -7,6 +7,7 @@ import { saveCategoryAction, type ActionState } from '@/app/admin/actions';
 import FormMessage from '@/components/admin/FormMessage';
 import ImageUploader from '@/components/admin/ImageUploader';
 import SubmitButton from '@/components/admin/SubmitButton';
+import { useI18n } from '@/components/LocaleProvider';
 
 export type CategoryFormValues = {
   id?: string;
@@ -25,6 +26,9 @@ type Props = {
 };
 
 export default function CategoryForm({ values = {}, uploadsEnabled }: Props) {
+  const { dict } = useI18n();
+  const t = dict.admin.categories;
+  const c = dict.admin.common;
   const [state, formAction] = useActionState<ActionState, FormData>(saveCategoryAction, null);
   const [uploading, setUploading] = useState(false);
   const isEdit = Boolean(values.id);
@@ -39,13 +43,13 @@ export default function CategoryForm({ values = {}, uploadsEnabled }: Props) {
         <div className="space-y-6 lg:col-span-2">
           <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card sm:p-6">
             <h2 className="mb-5 font-display text-sm uppercase tracking-[0.16em]">
-              Category details
+              {t.details}
             </h2>
 
             <div className="space-y-5">
               <div>
                 <label htmlFor="name" className="label">
-                  Category name *
+                  {t.name} *
                 </label>
                 <input
                   id="name"
@@ -56,13 +60,13 @@ export default function CategoryForm({ values = {}, uploadsEnabled }: Props) {
                   className="input"
                 />
                 <p className="mt-1.5 text-[11px] text-silver-700 dark:text-silver-500">
-                  The storefront URL is generated from this name.
+                  {t.nameHint}
                 </p>
               </div>
 
               <div>
                 <label htmlFor="nameAr" className="label">
-                  Arabic name (optional)
+                  {t.nameAr}
                 </label>
                 <input
                   id="nameAr"
@@ -76,7 +80,7 @@ export default function CategoryForm({ values = {}, uploadsEnabled }: Props) {
 
               <div>
                 <label htmlFor="description" className="label">
-                  Description
+                  {t.description}
                 </label>
                 <textarea
                   id="description"
@@ -90,7 +94,7 @@ export default function CategoryForm({ values = {}, uploadsEnabled }: Props) {
 
               <div>
                 <label htmlFor="descriptionAr" className="label">
-                  Arabic description (optional)
+                  {t.descriptionAr}
                 </label>
                 <textarea
                   id="descriptionAr"
@@ -106,22 +110,22 @@ export default function CategoryForm({ values = {}, uploadsEnabled }: Props) {
           </section>
 
           <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card sm:p-6">
-            <h2 className="mb-5 font-display text-sm uppercase tracking-[0.16em]">Cover image</h2>
+            <h2 className="mb-5 font-display text-sm uppercase tracking-[0.16em]">{t.coverImage}</h2>
             <ImageUploader
               field="image"
-              label="Category image"
+label={t.categoryImage}
               existing={values.image ? [values.image] : []}
               onBusyChange={setUploading}
-              hint="Portrait images (3:4) look best on the category cards."
+hint={t.imageHint}
               disabled={!uploadsEnabled}
-              disabledReason="Connect a Vercel Blob store (BLOB_READ_WRITE_TOKEN) to enable uploads."
+disabledReason={dict.admin.upload.blobHint}
             />
           </section>
         </div>
 
         <div className="space-y-6">
           <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card">
-            <h2 className="mb-5 font-display text-sm uppercase tracking-[0.16em]">Display</h2>
+            <h2 className="mb-5 font-display text-sm uppercase tracking-[0.16em]">{t.display}</h2>
 
             <div className="space-y-5">
               <label className="flex cursor-pointer items-start gap-3">
@@ -133,17 +137,17 @@ export default function CategoryForm({ values = {}, uploadsEnabled }: Props) {
                 />
                 <span>
                   <span className="block text-sm font-medium text-gunmetal-900 dark:text-silver-50">
-                    Show on homepage
+                    {t.showOnHomepage}
                   </span>
                   <span className="block text-[11px] text-silver-700 dark:text-silver-500">
-                    Featured categories appear in “The Collections”.
+                    {t.showHint}
                   </span>
                 </span>
               </label>
 
               <div>
                 <label htmlFor="sortOrder" className="label">
-                  Sort order
+                  {dict.admin.productForm.sortOrder}
                 </label>
                 <input
                   id="sortOrder"
@@ -153,7 +157,7 @@ export default function CategoryForm({ values = {}, uploadsEnabled }: Props) {
                   className="input"
                 />
                 <p className="mt-1.5 text-[11px] text-silver-700 dark:text-silver-500">
-                  Lower numbers come first everywhere the categories are listed.
+                  {t.sortHint}
                 </p>
               </div>
             </div>
@@ -163,10 +167,10 @@ export default function CategoryForm({ values = {}, uploadsEnabled }: Props) {
 
       <div className="sticky bottom-0 flex flex-wrap items-center justify-end gap-3 border-t border-silver-300 bg-silver-50/95 py-4 backdrop-blur dark:border-white/10 dark:bg-gunmetal-950/95">
         <Link href="/admin/categories" className="btn-outline">
-          Cancel
+          {c.cancel}
         </Link>
-        <SubmitButton disabled={uploading} pendingLabel={isEdit ? 'Saving…' : 'Creating…'}>
-          {uploading ? 'Waiting for upload…' : isEdit ? 'Save changes' : 'Create category'}
+        <SubmitButton disabled={uploading} pendingLabel={isEdit ? c.saving : c.creating}>
+          {uploading ? c.waitingUpload : isEdit ? c.save : t.createCategory}
         </SubmitButton>
       </div>
     </form>

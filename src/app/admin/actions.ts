@@ -44,11 +44,11 @@ function integer(form: FormData, key: string, fallback = 0) {
 
 function fail(error: unknown, fallback: string): ActionState {
   if (error instanceof Error && error.message === 'UNAUTHORIZED') {
-    return { error: 'Your session expired. Please sign in again.' };
+    return { error: 'msg.sessionExpired' };
   }
   // Prisma unique-constraint violation
   if (typeof error === 'object' && error !== null && 'code' in error && error.code === 'P2002') {
-    return { error: 'A record with that name already exists. Try a slightly different name.' };
+    return { error: 'msg.duplicate' };
   }
   console.error('[admin action]', error);
   return { error: fallback };
@@ -66,21 +66,21 @@ export async function loginAction(_prev: ActionState, form: FormData): Promise<A
   const password = text(form, 'password');
   const next = text(form, 'next') || '/admin';
 
-  if (!email || !password) return { error: 'Enter both your email and password.' };
+  if (!email || !password) return { error: 'msg.credentialsMissing' };
 
   let admin: { id: string; email: string; name: string } | null = null;
   try {
     admin = await authenticate(email, password);
   } catch (error) {
-    return fail(error, 'Could not reach the database. Check your DATABASE_URL and try again.');
+    return fail(error, 'msg.dbUnreachable');
   }
 
-  if (!admin) return { error: 'Incorrect email or password.' };
+  if (!admin) return { error: 'msg.credentialsWrong' };
 
   try {
     await createSession({ sub: admin.id, email: admin.email, name: admin.name });
   } catch (error) {
-    return fail(error, 'Could not start a session. Is AUTH_SECRET configured?');
+    return fail(error, 'msg.sessionFailed');
   }
 
   redirect(next.startsWith('/admin') ? next : '/admin');
@@ -101,11 +101,11 @@ export async function changePasswordAction(
     const next = text(form, 'newPassword');
     const confirm = text(form, 'confirmPassword');
 
-    if (next.length < 8) return { error: 'The new password must be at least 8 characters.' };
-    if (next !== confirm) return { error: 'The new passwords do not match.' };
+    if (next.length < 8) return { error: 'msg.passwordShort' };
+    if (next !== confirm) return { error: 'msg.passwordMismatch' };
 
     const admin = await authenticate(session.email, current);
-    if (!admin) return { error: 'Your current password is incorrect.' };
+    if (!admin) return { error: 'msg.passwordWrong' };
 
     const { hashPassword } = await import('@/lib/auth');
     await prisma.adminUser.update({
@@ -113,9 +113,9 @@ export async function changePasswordAction(
       data: { password: await hashPassword(next) },
     });
 
-    return { success: 'Password updated.' };
+    return { success: 'msg.passwordUpdated' };
   } catch (error) {
-    return fail(error, 'Could not update the password.');
+    return fail(error, 'msg.passwordFailed');
   }
 }
 
@@ -130,7 +130,7 @@ export async function saveCategoryAction(
 
     const id = optional(form, 'id');
     const name = text(form, 'name');
-    if (!name) return { error: 'The category name is required.' };
+    if (!name) return { error: 'msg.categoryNameRequired' };
 
     // The browser uploaded the file already; the form carries its URL.
     const image = readImageUrl(form, 'image');
@@ -164,7 +164,7 @@ export async function saveCategoryAction(
 
     revalidateStore();
   } catch (error) {
-    return fail(error, 'Could not save the category.');
+    return fail(error, 'msg.categoryFailed');
   }
 
   redirect('/admin/categories');
@@ -209,9 +209,9 @@ export async function saveProductAction(_prev: ActionState, form: FormData): Pro
     const categoryId = text(form, 'categoryId');
     const price = decimal(form, 'price');
 
-    if (!name) return { error: 'The product name is required.' };
-    if (!categoryId) return { error: 'Choose a category for this product.' };
-    if (price === null) return { error: 'Enter a valid price (0 or more).' };
+    if (!name) return { error: 'msg.productNameRequired' };
+    if (!categoryId) return { error: 'msg.productCategoryRequired' };
+    if (price === null) return { error: 'msg.productPriceRequired' };
 
     const images = readImageUrls(form, 'images', 10);
 
@@ -251,7 +251,7 @@ export async function saveProductAction(_prev: ActionState, form: FormData): Pro
 
     revalidateStore();
   } catch (error) {
-    return fail(error, 'Could not save the product.');
+    return fail(error, 'msg.productFailed');
   }
 
   redirect('/admin/products');
@@ -309,10 +309,7 @@ export async function saveSettingsAction(_prev: ActionState, form: FormData): Pr
     const whatsappNumber = toInternationalNumber(text(form, 'whatsappNumber'), whatsappCountry);
 
     if (!isValidWhatsapp(whatsappNumber)) {
-      return {
-        error:
-          'That WhatsApp number does not look dialable. Enter it with the country code, for example 201012345678.',
-      };
+      return { error: 'msg.whatsappInvalid' };
     }
 
     const heroImage = readImageUrl(form, 'heroImage');
@@ -363,9 +360,9 @@ export async function saveSettingsAction(_prev: ActionState, form: FormData): Pr
     }
 
     revalidateStore();
-    return { success: 'Settings saved.' };
+    return { success: 'msg.settingsSaved' };
   } catch (error) {
-    return fail(error, 'Could not save the settings.');
+    return fail(error, 'msg.settingsFailed');
   }
 }
 
@@ -377,10 +374,10 @@ export async function saveBannerAction(_prev: ActionState, form: FormData): Prom
 
     const id = optional(form, 'id');
     const title = text(form, 'title');
-    if (!title) return { error: 'The banner title is required.' };
+    if (!title) return { error: 'msg.bannerTitleRequired' };
 
     const image = readImageUrl(form, 'image');
-    if (!image) return { error: 'Upload an image for the banner.' };
+    if (!image) return { error: 'msg.bannerImageRequired' };
 
     const data = {
       title,
@@ -402,9 +399,9 @@ export async function saveBannerAction(_prev: ActionState, form: FormData): Prom
     }
 
     revalidateStore();
-    return { success: id ? 'Banner updated.' : 'Banner added.' };
+    return { success: id ? 'msg.bannerUpdated' : 'msg.bannerAdded' };
   } catch (error) {
-    return fail(error, 'Could not save the banner.');
+    return fail(error, 'msg.bannerFailed');
   }
 }
 
@@ -475,14 +472,14 @@ export async function createAdminAction(_prev: ActionState, form: FormData): Pro
     const password = text(form, 'password');
     const confirm = text(form, 'confirmPassword');
 
-    if (!looksLikeEmail(email)) return { error: 'Enter a valid email address.' };
+    if (!looksLikeEmail(email)) return { error: 'msg.emailInvalid' };
     if (password.length < MIN_PASSWORD) {
-      return { error: `The password must be at least ${MIN_PASSWORD} characters.` };
+      return { error: 'msg.passwordShort' };
     }
-    if (password !== confirm) return { error: 'The two passwords do not match.' };
+    if (password !== confirm) return { error: 'msg.passwordMismatch' };
 
     const existing = await prisma.adminUser.findUnique({ where: { email }, select: { id: true } });
-    if (existing) return { error: 'An admin with that email already exists.' };
+    if (existing) return { error: 'msg.emailTaken' };
 
     const { hashPassword } = await import('@/lib/auth');
     await prisma.adminUser.create({
@@ -490,9 +487,9 @@ export async function createAdminAction(_prev: ActionState, form: FormData): Pro
     });
 
     revalidatePath('/admin/team');
-    return { success: `Admin account created for ${email}. Share the password with them.` };
+    return { success: 'msg.accountCreated' };
   } catch (error) {
-    return fail(error, 'Could not create the admin account.');
+    return fail(error, 'msg.accountCreateFailed');
   }
 }
 
@@ -505,18 +502,18 @@ export async function updateAdminAction(_prev: ActionState, form: FormData): Pro
     const email = normaliseEmail(form);
     const name = text(form, 'name') || 'Admin';
 
-    if (!id) return { error: 'Missing account.' };
-    if (!looksLikeEmail(email)) return { error: 'Enter a valid email address.' };
+    if (!id) return { error: 'msg.accountMissing' };
+    if (!looksLikeEmail(email)) return { error: 'msg.emailInvalid' };
 
     const clash = await prisma.adminUser.findUnique({ where: { email }, select: { id: true } });
-    if (clash && clash.id !== id) return { error: 'Another admin already uses that email.' };
+    if (clash && clash.id !== id) return { error: 'msg.emailTakenOther' };
 
     await prisma.adminUser.update({ where: { id }, data: { email, name } });
 
     revalidatePath('/admin/team');
-    return { success: 'Account updated.' };
+    return { success: 'msg.accountUpdated' };
   } catch (error) {
-    return fail(error, 'Could not update the account.');
+    return fail(error, 'msg.accountUpdateFailed');
   }
 }
 
@@ -535,14 +532,14 @@ export async function setAdminPasswordAction(
     const password = text(form, 'password');
     const confirm = text(form, 'confirmPassword');
 
-    if (!id) return { error: 'Missing account.' };
+    if (!id) return { error: 'msg.accountMissing' };
     if (password.length < MIN_PASSWORD) {
-      return { error: `The password must be at least ${MIN_PASSWORD} characters.` };
+      return { error: 'msg.passwordShort' };
     }
-    if (password !== confirm) return { error: 'The two passwords do not match.' };
+    if (password !== confirm) return { error: 'msg.passwordMismatch' };
 
     const target = await prisma.adminUser.findUnique({ where: { id }, select: { email: true } });
-    if (!target) return { error: 'That account no longer exists.' };
+    if (!target) return { error: 'msg.accountMissing' };
 
     const { hashPassword } = await import('@/lib/auth');
     await prisma.adminUser.update({
@@ -551,9 +548,9 @@ export async function setAdminPasswordAction(
     });
 
     revalidatePath('/admin/team');
-    return { success: `New password set for ${target.email}.` };
+    return { success: 'msg.accountPasswordSet' };
   } catch (error) {
-    return fail(error, 'Could not set the password.');
+    return fail(error, 'msg.accountPasswordFailed');
   }
 }
 

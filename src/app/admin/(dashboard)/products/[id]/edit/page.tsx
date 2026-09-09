@@ -6,6 +6,7 @@ import DeleteButton from '@/components/admin/DeleteButton';
 import ProductForm from '@/components/admin/ProductForm';
 import { blobConfigured } from '@/lib/blob';
 import { prisma, safeQuery } from '@/lib/db';
+import { getI18n } from '@/lib/i18n/server';
 import { getSettings } from '@/lib/settings';
 import { formatDate } from '@/lib/utils';
 
@@ -23,6 +24,9 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
     getSettings(),
   ]);
 
+  const { dict } = await getI18n();
+  const t = dict.admin.products;
+
   if (!product) notFound();
 
   return (
@@ -33,19 +37,19 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
             href="/admin/products"
             className="text-[11px] uppercase tracking-[0.14em] text-gunmetal-500 dark:text-silver-500 hover:text-forest-700"
           >
-            ← Back to products
+            ← {t.backToProducts}
           </Link>
           <h1 className="mt-3 font-display text-2xl font-bold uppercase tracking-wide sm:text-3xl">
-            Edit product
+            {t.editTitle}
           </h1>
           <p className="mt-2 text-sm text-gunmetal-600 dark:text-silver-400">
-            {product.views} views · added {formatDate(product.createdAt)} ·{' '}
+            {product.views} {dict.admin.common.views} · {t.added} {formatDate(product.createdAt)} ·{' '}
             <Link
               href={`/product/${product.slug}`}
               target="_blank"
               className="text-forest-700 dark:text-forest-300 underline hover:text-forest-900"
             >
-              view on store
+              {t.viewOnStore}
             </Link>
           </p>
         </div>
@@ -53,8 +57,8 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
         <DeleteButton
           action={deleteProductAction}
           id={product.id}
-          label="Delete product"
-          confirmMessage={`Delete "${product.name}"? This also removes its images and view history.`}
+          label={dict.admin.common.delete}
+          confirmMessage={`${product.name} — ${t.deleteConfirm}`}
         />
       </div>
 

@@ -8,13 +8,14 @@ import FlagToggle from '@/components/admin/FlagToggle';
 import HomepageForm from '@/components/admin/HomepageForm';
 import { blobConfigured } from '@/lib/blob';
 import { prisma, safeQuery } from '@/lib/db';
+import { getI18n } from '@/lib/i18n/server';
 import { getSettings } from '@/lib/settings';
 import { productImage } from '@/lib/utils';
 
 export const dynamic = 'force-dynamic';
 
 export default async function AdminHomepagePage() {
-  const [settings, banners, featured, featuredCategories] = await Promise.all([
+  const [settings, banners, featured, featuredCategories, { dict }] = await Promise.all([
     getSettings(),
     safeQuery(
       () => prisma.banner.findMany({ orderBy: [{ sortOrder: 'asc' }, { createdAt: 'desc' }] }),
@@ -44,16 +45,19 @@ export default async function AdminHomepagePage() {
         }),
       [],
     ),
+    getI18n(),
   ]);
+
+  const t = dict.admin.homepage;
 
   return (
     <div className="space-y-8">
       <div>
         <h1 className="font-display text-2xl font-bold uppercase tracking-wide sm:text-3xl">
-          Homepage content
+          {t.title}
         </h1>
         <p className="mt-2 text-sm text-gunmetal-600 dark:text-silver-400">
-          Hero section, promo banners, and what gets featured on the storefront home.
+          {t.subtitle}
         </p>
       </div>
 
@@ -61,9 +65,9 @@ export default async function AdminHomepagePage() {
 
       {/* Banners */}
       <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card sm:p-6">
-        <h2 className="mb-1 font-display text-sm uppercase tracking-[0.16em]">Promo banners</h2>
+        <h2 className="mb-1 font-display text-sm uppercase tracking-[0.16em]">{t.banners}</h2>
         <p className="mb-6 text-xs text-gunmetal-600 dark:text-silver-400">
-          The first two active banners are shown side by side on the homepage.
+          {t.bannersHint}
         </p>
 
         {banners.length > 0 ? (
@@ -80,7 +84,7 @@ export default async function AdminHomepagePage() {
                   />
                   {!banner.active ? (
                     <span className="absolute left-0 top-3 badge bg-gunmetal-900 text-silver-50">
-                      Hidden
+                      {t.hidden}
                     </span>
                   ) : null}
                 </div>
@@ -98,8 +102,8 @@ export default async function AdminHomepagePage() {
                     action={deleteBannerAction}
                     id={banner.id}
                     iconOnly
-                    label="Delete banner"
-                    confirmMessage={`Delete the banner "${banner.title}"?`}
+                    label={dict.admin.common.delete}
+                    confirmMessage={`${banner.title} — ${t.deleteBanner}`}
                   />
                 </div>
               </li>
@@ -109,7 +113,7 @@ export default async function AdminHomepagePage() {
 
         <div className="border-t border-silver-300 dark:border-white/10 pt-6">
           <h3 className="mb-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-gunmetal-600 dark:text-silver-400">
-            Add a banner
+            {t.addBanner}
           </h3>
           <BannerForm uploadsEnabled={blobConfigured} />
         </div>
@@ -119,15 +123,15 @@ export default async function AdminHomepagePage() {
       <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card sm:p-6">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="font-display text-sm uppercase tracking-[0.16em]">Featured products</h2>
+            <h2 className="font-display text-sm uppercase tracking-[0.16em]">{t.featuredProducts}</h2>
             <p className="mt-1 text-xs text-gunmetal-600 dark:text-silver-400">
               {featured.length === 0
-                ? 'Nothing featured, so the homepage falls back to your newest arrivals.'
-                : `${featured.length} product${featured.length === 1 ? '' : 's'} in the homepage showcase.`}
+                ? t.nothingFeatured
+                : `${featured.length} ${dict.admin.common.products} ${t.inShowcase}`}
             </p>
           </div>
           <Link href="/admin/products" className="btn-outline btn-sm">
-            Manage products
+            {t.manageProducts}
           </Link>
         </div>
 
@@ -155,7 +159,7 @@ export default async function AdminHomepagePage() {
                       href={`/admin/products/${product.id}/edit`}
                       className="text-[11px] uppercase tracking-[0.12em] text-forest-700 dark:text-forest-300 underline"
                     >
-                      Edit
+                      {dict.admin.common.edit}
                     </Link>
                   </div>
                 </div>
@@ -164,7 +168,7 @@ export default async function AdminHomepagePage() {
           </ul>
         ) : (
           <p className="border border-dashed border-silver-400 dark:border-white/15 px-4 py-8 text-center text-sm text-gunmetal-600 dark:text-silver-400">
-            Open any product and tick <strong>Featured on homepage</strong> to add it here.
+            {t.featuredHint}
           </p>
         )}
       </section>
@@ -174,14 +178,14 @@ export default async function AdminHomepagePage() {
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="font-display text-sm uppercase tracking-[0.16em]">
-              Categories on the homepage
+              {t.categoriesOnHome}
             </h2>
             <p className="mt-1 text-xs text-gunmetal-600 dark:text-silver-400">
-              {featuredCategories.length} shown in “The Collections”.
+              {featuredCategories.length} {t.shownIn}
             </p>
           </div>
           <Link href="/admin/categories" className="btn-outline btn-sm">
-            Manage categories
+            {t.manageCategories}
           </Link>
         </div>
 
@@ -204,21 +208,21 @@ export default async function AdminHomepagePage() {
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium text-gunmetal-900 dark:text-silver-50">{category.name}</p>
                   <p className="text-[11px] text-silver-700 dark:text-silver-500">
-                    {category._count.products} products
+                    {category._count.products} {dict.admin.common.products}
                   </p>
                 </div>
                 <Link
                   href={`/admin/categories/${category.id}/edit`}
                   className="shrink-0 text-[11px] uppercase tracking-[0.12em] text-forest-700 dark:text-forest-300 underline"
                 >
-                  Edit
+                  {dict.admin.common.edit}
                 </Link>
               </li>
             ))}
           </ul>
         ) : (
           <p className="border border-dashed border-silver-400 dark:border-white/15 px-4 py-8 text-center text-sm text-gunmetal-600 dark:text-silver-400">
-            Tick <strong>Show on homepage</strong> on a category to feature it here.
+            {t.categoriesHint}
           </p>
         )}
       </section>

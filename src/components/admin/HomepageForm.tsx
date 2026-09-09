@@ -6,6 +6,7 @@ import { saveSettingsAction, type ActionState } from '@/app/admin/actions';
 import FormMessage from '@/components/admin/FormMessage';
 import ImageUploader from '@/components/admin/ImageUploader';
 import SubmitButton from '@/components/admin/SubmitButton';
+import { useI18n } from '@/components/LocaleProvider';
 import type { SiteSettings } from '@/lib/settings';
 
 type Props = {
@@ -18,6 +19,8 @@ type Props = {
  * page, so hidden fields carry the values this form does not expose.
  */
 export default function HomepageForm({ settings, uploadsEnabled }: Props) {
+  const { dict } = useI18n();
+  const t = dict.admin.homepage;
   const [state, formAction] = useActionState<ActionState, FormData>(saveSettingsAction, null);
   const [uploading, setUploading] = useState(false);
 
@@ -43,13 +46,13 @@ export default function HomepageForm({ settings, uploadsEnabled }: Props) {
       <FormMessage state={state} />
 
       <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card sm:p-6">
-        <h2 className="mb-5 font-display text-sm uppercase tracking-[0.16em]">Hero section</h2>
+        <h2 className="mb-5 font-display text-sm uppercase tracking-[0.16em]">{t.hero}</h2>
 
         <div className="grid gap-5 lg:grid-cols-2">
           <div className="space-y-5">
             <div>
               <label htmlFor="heroTitle" className="label">
-                Headline
+                {t.headline}
               </label>
               <input
                 id="heroTitle"
@@ -61,7 +64,7 @@ export default function HomepageForm({ settings, uploadsEnabled }: Props) {
 
             <div>
               <label htmlFor="heroTitleAr" className="label">
-                Headline · Arabic
+                {t.headline} · {dict.admin.common.arabic}
               </label>
               <input
                 id="heroTitleAr"
@@ -75,7 +78,7 @@ export default function HomepageForm({ settings, uploadsEnabled }: Props) {
 
             <div>
               <label htmlFor="heroSubtitle" className="label">
-                Sub-headline
+                {t.subheadline}
               </label>
               <textarea
                 id="heroSubtitle"
@@ -88,7 +91,7 @@ export default function HomepageForm({ settings, uploadsEnabled }: Props) {
 
             <div>
               <label htmlFor="heroSubtitleAr" className="label">
-                Sub-headline · Arabic
+                {t.subheadline} · {dict.admin.common.arabic}
               </label>
               <textarea
                 id="heroSubtitleAr"
@@ -104,7 +107,7 @@ export default function HomepageForm({ settings, uploadsEnabled }: Props) {
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label htmlFor="heroCtaText" className="label">
-                  Button text
+                  {t.buttonText}
                 </label>
                 <input
                   id="heroCtaText"
@@ -115,7 +118,7 @@ export default function HomepageForm({ settings, uploadsEnabled }: Props) {
               </div>
               <div>
                 <label htmlFor="heroCtaTextAr" className="label">
-                  Button text · Arabic
+                  {t.buttonText} · {dict.admin.common.arabic}
                 </label>
                 <input
                   id="heroCtaTextAr"
@@ -128,7 +131,7 @@ export default function HomepageForm({ settings, uploadsEnabled }: Props) {
               </div>
               <div>
                 <label htmlFor="heroCtaLink" className="label">
-                  Button link
+                  {t.buttonLink}
                 </label>
                 <input
                   id="heroCtaLink"
@@ -143,23 +146,23 @@ export default function HomepageForm({ settings, uploadsEnabled }: Props) {
 
           <ImageUploader
             field="heroImage"
-            label="Hero background image"
+label={t.heroImage}
             existing={settings.heroImage ? [settings.heroImage] : []}
             onBusyChange={setUploading}
-            hint="Wide, dark images work best (1920×1080 or larger). Without one, the brand gradient is used."
+hint={t.heroImageHint}
             disabled={!uploadsEnabled}
-            disabledReason="Connect a Vercel Blob store (BLOB_READ_WRITE_TOKEN) to enable uploads."
+disabledReason={dict.admin.upload.blobHint}
           />
         </div>
       </section>
 
       <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card sm:p-6">
-        <h2 className="mb-5 font-display text-sm uppercase tracking-[0.16em]">About block</h2>
+        <h2 className="mb-5 font-display text-sm uppercase tracking-[0.16em]">{t.about}</h2>
 
         <div className="space-y-5">
           <div>
             <label htmlFor="aboutTitle" className="label">
-              Title
+              {t.aboutTitle}
             </label>
             <input
               id="aboutTitle"
@@ -170,7 +173,7 @@ export default function HomepageForm({ settings, uploadsEnabled }: Props) {
           </div>
           <div>
             <label htmlFor="aboutTitleAr" className="label">
-              Title · Arabic
+              {t.aboutTitle} · {dict.admin.common.arabic}
             </label>
             <input
               id="aboutTitleAr"
@@ -184,7 +187,7 @@ export default function HomepageForm({ settings, uploadsEnabled }: Props) {
 
           <div>
             <label htmlFor="aboutText" className="label">
-              Text
+              {t.aboutText}
             </label>
             <textarea
               id="aboutText"
@@ -194,13 +197,13 @@ export default function HomepageForm({ settings, uploadsEnabled }: Props) {
               className="textarea"
             />
             <p className="mt-1.5 text-[11px] text-silver-700 dark:text-silver-500">
-              Shown on the homepage and in the footer.
+              {t.aboutHint}
             </p>
           </div>
 
           <div>
             <label htmlFor="aboutTextAr" className="label">
-              Text · Arabic
+              {t.aboutText} · {dict.admin.common.arabic}
             </label>
             <textarea
               id="aboutTextAr"
@@ -217,7 +220,7 @@ export default function HomepageForm({ settings, uploadsEnabled }: Props) {
 
       <div className="flex justify-end">
         <SubmitButton disabled={uploading}>
-          {uploading ? 'Waiting for upload…' : 'Save homepage'}
+          {uploading ? dict.admin.common.waitingUpload : t.saveHomepage}
         </SubmitButton>
       </div>
     </form>

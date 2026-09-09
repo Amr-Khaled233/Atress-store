@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { resetViewsAction } from '@/app/admin/actions';
 import DeleteButton from '@/components/admin/DeleteButton';
 import { prisma, safeQuery } from '@/lib/db';
+import { getI18n } from '@/lib/i18n/server';
 import { formatPrice, productImage } from '@/lib/utils';
 
 export const dynamic = 'force-dynamic';
@@ -34,6 +35,9 @@ export default async function AnalyticsPage() {
   const startOfWeek = new Date();
   startOfWeek.setDate(startOfWeek.getDate() - 6);
   startOfWeek.setHours(0, 0, 0, 0);
+
+  const { dict } = await getI18n();
+  const t = dict.admin.analytics;
 
   const data = await safeQuery(
     async () => {
@@ -108,10 +112,10 @@ export default async function AnalyticsPage() {
   const average = viewed.length > 0 ? Math.round(data.totalViews / viewed.length) : 0;
 
   const stats = [
-    { label: 'Total product views', value: data.totalViews },
-    { label: 'Views today', value: data.todayCount },
-    { label: 'Views last 7 days', value: data.weekCount },
-    { label: 'Unique visitors (7d)', value: data.uniqueVisitors },
+    { label: t.totalViews, value: data.totalViews },
+    { label: t.viewsToday, value: data.todayCount },
+    { label: t.viewsWeek, value: data.weekCount },
+    { label: t.uniqueVisitors, value: data.uniqueVisitors },
   ];
 
   return (
@@ -119,10 +123,10 @@ export default async function AnalyticsPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-display text-2xl font-bold uppercase tracking-wide sm:text-3xl">
-            Analytics
+            {t.title}
           </h1>
           <p className="mt-2 text-sm text-gunmetal-600 dark:text-silver-400">
-            Every product page visit is counted individually and ranked below.
+            {t.subtitle}
           </p>
         </div>
 
@@ -130,8 +134,8 @@ export default async function AnalyticsPage() {
           <DeleteButton
             action={resetViewsAction}
             id=""
-            label="Reset all counters"
-            confirmMessage="Reset the view counter for every product? This clears the full view history and cannot be undone."
+            label={t.resetAll}
+            confirmMessage={t.resetAllConfirm}
           />
         ) : null}
       </div>
@@ -154,10 +158,10 @@ export default async function AnalyticsPage() {
       <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card sm:p-6">
         <div className="mb-6 flex items-baseline justify-between">
           <h2 className="font-display text-sm uppercase tracking-[0.16em]">
-            Views · last {RANGE_DAYS} days
+            {t.trend}
           </h2>
           <p className="text-xs text-silver-700 dark:text-silver-500">
-            Average {average} views per viewed product
+            {t.average}: {average}
           </p>
         </div>
 
@@ -182,7 +186,7 @@ export default async function AnalyticsPage() {
         </div>
         {data.totalViews === 0 ? (
           <p className="mt-4 text-center text-xs text-silver-700 dark:text-silver-500">
-            No views recorded yet. The chart fills in as visitors browse your products.
+            {t.chartEmpty}
           </p>
         ) : null}
       </section>
@@ -191,18 +195,18 @@ export default async function AnalyticsPage() {
       <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 shadow-card">
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-silver-300 dark:border-white/10 px-5 py-4">
           <h2 className="font-display text-sm uppercase tracking-[0.16em]">
-            Product views · most to least
+            {t.ranking}
           </h2>
           <p className="text-xs text-silver-700 dark:text-silver-500">
-            {viewed.length} of {data.productCount} products viewed
+            {viewed.length}/{data.productCount} {t.viewedOf}
           </p>
         </header>
 
         {data.rows.length === 0 ? (
           <div className="px-5 py-16 text-center">
-            <p className="text-sm text-gunmetal-600 dark:text-silver-400">No products to report on yet.</p>
+            <p className="text-sm text-gunmetal-600 dark:text-silver-400">{t.noneTitle}</p>
             <Link href="/admin/products/new" className="btn-primary btn-sm mt-5">
-              Add a product
+              {dict.admin.dashboard.actionProduct}
             </Link>
           </div>
         ) : (
@@ -211,12 +215,12 @@ export default async function AnalyticsPage() {
               <thead className="border-b border-silver-300 dark:border-white/10 bg-silver-100 dark:bg-gunmetal-950">
                 <tr className="text-left text-[10px] uppercase tracking-[0.14em] text-gunmetal-600 dark:text-silver-400">
                   <th className="px-4 py-3 font-semibold">#</th>
-                  <th className="px-4 py-3 font-semibold">Product</th>
-                  <th className="hidden px-4 py-3 font-semibold sm:table-cell">Category</th>
-                  <th className="hidden px-4 py-3 font-semibold md:table-cell">Price</th>
-                  <th className="px-4 py-3 text-right font-semibold">Views</th>
-                  <th className="hidden px-4 py-3 font-semibold lg:table-cell">Share</th>
-                  <th className="px-4 py-3 text-right font-semibold">Actions</th>
+                  <th className="px-4 py-3 font-semibold">{dict.admin.products.colProduct}</th>
+                  <th className="hidden px-4 py-3 font-semibold sm:table-cell">{dict.admin.products.colCategory}</th>
+                  <th className="hidden px-4 py-3 font-semibold md:table-cell">{dict.admin.products.colPrice}</th>
+                  <th className="px-4 py-3 text-end font-semibold">{dict.admin.products.colViews}</th>
+                  <th className="hidden px-4 py-3 font-semibold lg:table-cell">{t.colShare}</th>
+                  <th className="px-4 py-3 text-end font-semibold">{dict.admin.products.colActions}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-silver-200 dark:divide-white/10">
@@ -254,7 +258,7 @@ export default async function AnalyticsPage() {
                           </Link>
                           {!row.inStock ? (
                             <span className="text-[10px] uppercase tracking-[0.12em] text-red-700">
-                              Out of stock
+                              {dict.admin.products.outOfStock}
                             </span>
                           ) : null}
                         </div>
@@ -294,15 +298,15 @@ export default async function AnalyticsPage() {
                           href={`/admin/products/${row.id}/edit`}
                           className="text-[11px] uppercase tracking-[0.12em] text-forest-700 dark:text-forest-300 underline hover:text-forest-900"
                         >
-                          Edit
+                          {dict.admin.common.edit}
                         </Link>
                         {row.views > 0 ? (
                           <DeleteButton
                             action={resetViewsAction}
                             id={row.id}
                             iconOnly
-                            label="Reset counter"
-                            confirmMessage={`Reset the view counter for "${row.name}"?`}
+                            label={t.resetOne}
+                            confirmMessage={`${row.name} — ${t.resetOneConfirm}`}
                           />
                         ) : null}
                       </div>

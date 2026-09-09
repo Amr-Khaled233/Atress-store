@@ -6,6 +6,7 @@ import CategoryForm from '@/components/admin/CategoryForm';
 import DeleteButton from '@/components/admin/DeleteButton';
 import { blobConfigured } from '@/lib/blob';
 import { prisma, safeQuery } from '@/lib/db';
+import { getI18n } from '@/lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
 
@@ -23,6 +24,9 @@ export default async function EditCategoryPage({ params }: { params: Promise<{ i
 
   if (!category) notFound();
 
+  const { dict } = await getI18n();
+  const t = dict.admin.categories;
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
@@ -31,19 +35,19 @@ export default async function EditCategoryPage({ params }: { params: Promise<{ i
             href="/admin/categories"
             className="text-[11px] uppercase tracking-[0.14em] text-gunmetal-500 dark:text-silver-500 hover:text-forest-700"
           >
-            ← Back to categories
+            ← {t.backToCategories}
           </Link>
           <h1 className="mt-3 font-display text-2xl font-bold uppercase tracking-wide sm:text-3xl">
-            Edit category
+            {t.editTitle}
           </h1>
           <p className="mt-2 text-sm text-gunmetal-600 dark:text-silver-400">
-            {category._count.products} {category._count.products === 1 ? 'product' : 'products'} ·{' '}
+            {category._count.products} {dict.admin.common.products} ·{' '}
             <Link
               href={`/category/${category.slug}`}
               target="_blank"
               className="text-forest-700 dark:text-forest-300 underline hover:text-forest-900"
             >
-              view on store
+              {dict.admin.products.viewOnStore}
             </Link>
           </p>
         </div>
@@ -51,11 +55,11 @@ export default async function EditCategoryPage({ params }: { params: Promise<{ i
         <DeleteButton
           action={deleteCategoryAction}
           id={category.id}
-          label="Delete category"
+          label={dict.admin.common.delete}
           confirmMessage={
             category._count.products > 0
-              ? `Delete "${category.name}"? Its ${category._count.products} product(s) and their images will be deleted too.`
-              : `Delete "${category.name}"?`
+              ? `${category.name} — ${t.deleteConfirm} ${t.deleteWithProducts}`
+              : `${category.name} — ${t.deleteConfirm}`
           }
         />
       </div>

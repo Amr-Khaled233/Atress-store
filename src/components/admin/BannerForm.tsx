@@ -6,8 +6,11 @@ import { saveBannerAction, type ActionState } from '@/app/admin/actions';
 import FormMessage from '@/components/admin/FormMessage';
 import ImageUploader from '@/components/admin/ImageUploader';
 import SubmitButton from '@/components/admin/SubmitButton';
+import { useI18n } from '@/components/LocaleProvider';
 
 export default function BannerForm({ uploadsEnabled }: { uploadsEnabled: boolean }) {
+  const { dict } = useI18n();
+  const t = dict.admin.homepage;
   const [state, formAction] = useActionState<ActionState, FormData>(saveBannerAction, null);
   const formRef = useRef<HTMLFormElement>(null);
   const [uploading, setUploading] = useState(false);
@@ -22,7 +25,7 @@ export default function BannerForm({ uploadsEnabled }: { uploadsEnabled: boolean
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="banner-title" className="label">
-            Title *
+            {t.bannerTitle} *
           </label>
           <input
             id="banner-title"
@@ -34,7 +37,7 @@ export default function BannerForm({ uploadsEnabled }: { uploadsEnabled: boolean
         </div>
         <div>
           <label htmlFor="banner-title-ar" className="label">
-            Title · Arabic
+            {t.bannerTitle} · {dict.admin.common.arabic}
           </label>
           <input
             id="banner-title-ar"
@@ -46,7 +49,7 @@ export default function BannerForm({ uploadsEnabled }: { uploadsEnabled: boolean
         </div>
         <div>
           <label htmlFor="banner-subtitle" className="label">
-            Subtitle
+            {t.bannerSubtitle}
           </label>
           <input
             id="banner-subtitle"
@@ -57,7 +60,7 @@ export default function BannerForm({ uploadsEnabled }: { uploadsEnabled: boolean
         </div>
         <div>
           <label htmlFor="banner-subtitle-ar" className="label">
-            Subtitle · Arabic
+            {t.bannerSubtitle} · {dict.admin.common.arabic}
           </label>
           <input
             id="banner-subtitle-ar"
@@ -69,7 +72,7 @@ export default function BannerForm({ uploadsEnabled }: { uploadsEnabled: boolean
         </div>
         <div>
           <label htmlFor="banner-link" className="label">
-            Link
+            {t.bannerLink}
           </label>
           <input
             id="banner-link"
@@ -80,7 +83,7 @@ export default function BannerForm({ uploadsEnabled }: { uploadsEnabled: boolean
         </div>
         <div>
           <label htmlFor="banner-sort" className="label">
-            Sort order
+            {dict.admin.productForm.sortOrder}
           </label>
           <input id="banner-sort" name="sortOrder" type="number" defaultValue={0} className="input" />
         </div>
@@ -88,21 +91,21 @@ export default function BannerForm({ uploadsEnabled }: { uploadsEnabled: boolean
 
       <ImageUploader
         field="image"
-        label="Banner image *"
+label={`${t.bannerImage} *`}
         onBusyChange={setUploading}
-        hint="Wide images (16:9), 1600×900 or larger."
+hint={t.bannerImageHint}
         disabled={!uploadsEnabled}
-        disabledReason="Connect a Vercel Blob store (BLOB_READ_WRITE_TOKEN) to enable uploads."
+disabledReason={dict.admin.upload.blobHint}
       />
 
       <label className="flex cursor-pointer items-center gap-3">
         <input type="checkbox" name="active" defaultChecked className="checkbox" />
-        <span className="text-sm text-gunmetal-800 dark:text-silver-100">Show this banner on the homepage</span>
+        <span className="text-sm text-gunmetal-800 dark:text-silver-100">{t.bannerActive}</span>
       </label>
 
       <div className="flex justify-end">
-        <SubmitButton disabled={uploading} pendingLabel="Adding…">
-          {uploading ? 'Waiting for upload…' : 'Add banner'}
+        <SubmitButton disabled={uploading} pendingLabel={dict.admin.common.creating}>
+          {uploading ? dict.admin.common.waitingUpload : t.addBannerButton}
         </SubmitButton>
       </div>
     </form>

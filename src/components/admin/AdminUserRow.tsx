@@ -11,6 +11,7 @@ import {
 import DeleteButton from '@/components/admin/DeleteButton';
 import FormMessage from '@/components/admin/FormMessage';
 import SubmitButton from '@/components/admin/SubmitButton';
+import { useI18n } from '@/components/LocaleProvider';
 import { cn, formatDate } from '@/lib/utils';
 
 export type AdminRow = {
@@ -29,6 +30,8 @@ type Props = {
 };
 
 export default function AdminUserRow({ admin, isSelf, isOnlyAdmin }: Props) {
+  const { dict } = useI18n();
+  const t = dict.admin.team;
   const [panel, setPanel] = useState<'none' | 'details' | 'password'>('none');
 
   const [detailsState, detailsAction] = useActionState<ActionState, FormData>(
@@ -55,13 +58,13 @@ export default function AdminUserRow({ admin, isSelf, isOnlyAdmin }: Props) {
             {admin.name}
             {isSelf ? (
               <span className="badge bg-forest-50 text-forest-800 ring-1 ring-forest-200 dark:bg-forest-900/40 dark:text-forest-300">
-                You
+                {t.you}
               </span>
             ) : null}
           </p>
           <p className="truncate text-sm text-gunmetal-600 dark:text-silver-400">{admin.email}</p>
           <p className="mt-0.5 text-[11px] text-silver-700 dark:text-silver-500">
-            Added {formatDate(admin.createdAt)}
+            {t.added} {formatDate(admin.createdAt)}
           </p>
         </div>
 
@@ -71,33 +74,31 @@ export default function AdminUserRow({ admin, isSelf, isOnlyAdmin }: Props) {
             onClick={() => toggle('details')}
             className={cn('btn-outline btn-sm', panel === 'details' && 'bg-gunmetal-900 text-silver-50')}
           >
-            Edit
+            {dict.admin.common.edit}
           </button>
           <button
             type="button"
             onClick={() => toggle('password')}
             className={cn('btn-outline btn-sm', panel === 'password' && 'bg-gunmetal-900 text-silver-50')}
           >
-            Set password
+            {t.setPassword}
           </button>
 
           {isSelf || isOnlyAdmin ? (
             <span
               title={
-                isSelf
-                  ? 'You cannot remove your own account while signed in.'
-                  : 'The last admin account cannot be removed.'
+                isSelf ? t.cannotRemoveSelf : t.cannotRemoveLast
               }
               className="inline-flex cursor-not-allowed items-center border border-silver-300 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-silver-500 dark:border-white/10"
             >
-              Remove
+              {dict.admin.common.remove}
             </span>
           ) : (
             <DeleteButton
               action={deleteAdminAction}
               id={admin.id}
-              label="Remove"
-              confirmMessage={`Remove ${admin.email}? They lose access to the dashboard immediately.`}
+              label={dict.admin.common.remove}
+              confirmMessage={`${admin.email} — ${t.removeConfirm}`}
             />
           )}
         </div>
@@ -114,7 +115,7 @@ export default function AdminUserRow({ admin, isSelf, isOnlyAdmin }: Props) {
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor={`name-${admin.id}`} className="label">
-                Name
+                {t.name}
               </label>
               <input
                 id={`name-${admin.id}`}
@@ -125,20 +126,21 @@ export default function AdminUserRow({ admin, isSelf, isOnlyAdmin }: Props) {
             </div>
             <div>
               <label htmlFor={`email-${admin.id}`} className="label">
-                Email address
+                {t.emailAddress}
               </label>
               <input
                 id={`email-${admin.id}`}
                 name="email"
                 type="email"
                 defaultValue={admin.email}
+                dir="ltr"
                 className="input"
               />
             </div>
           </div>
 
         <div className="flex justify-end">
-          <SubmitButton variant="dark">Save changes</SubmitButton>
+          <SubmitButton variant="dark">{dict.admin.common.save}</SubmitButton>
         </div>
       </form>
 
@@ -153,7 +155,7 @@ export default function AdminUserRow({ admin, isSelf, isOnlyAdmin }: Props) {
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor={`pass-${admin.id}`} className="label">
-                New password
+                {t.newPassword}
               </label>
               <input
                 id={`pass-${admin.id}`}
@@ -168,7 +170,7 @@ export default function AdminUserRow({ admin, isSelf, isOnlyAdmin }: Props) {
             </div>
             <div>
               <label htmlFor={`pass2-${admin.id}`} className="label">
-                Confirm password
+                {t.confirmPassword}
               </label>
               <input
                 id={`pass2-${admin.id}`}
@@ -183,13 +185,11 @@ export default function AdminUserRow({ admin, isSelf, isOnlyAdmin }: Props) {
           </div>
 
           <p className="text-[11px] text-silver-700 dark:text-silver-500">
-            {isSelf
-              ? 'This replaces your own password. You stay signed in.'
-              : 'The password is shown as you type so you can copy it and send it to them.'}
+            {isSelf ? t.ownPassword : t.passwordShown}
           </p>
 
         <div className="flex justify-end">
-          <SubmitButton variant="dark">Set password</SubmitButton>
+          <SubmitButton variant="dark">{t.setPassword}</SubmitButton>
         </div>
       </form>
     </li>

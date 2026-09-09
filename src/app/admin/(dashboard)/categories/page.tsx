@@ -4,47 +4,52 @@ import Link from 'next/link';
 import { deleteCategoryAction } from '@/app/admin/actions';
 import DeleteButton from '@/components/admin/DeleteButton';
 import { prisma, safeQuery } from '@/lib/db';
+import { getI18n } from '@/lib/i18n/server';
 import { PLACEHOLDER_IMAGE } from '@/lib/utils';
 
 export const dynamic = 'force-dynamic';
 
 export default async function AdminCategoriesPage() {
-  const categories = await safeQuery(
+  const [categories, { dict }] = await Promise.all([
+    safeQuery(
     () =>
       prisma.category.findMany({
         orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
         include: { _count: { select: { products: true } } },
       }),
-    [],
-  );
+      [],
+    ),
+    getI18n(),
+  ]);
+
+  const t = dict.admin.categories;
 
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-display text-2xl font-bold uppercase tracking-wide sm:text-3xl">
-            Categories
+            {t.title}
           </h1>
           <p className="mt-2 text-sm text-gunmetal-600 dark:text-silver-400">
-            {categories.length} {categories.length === 1 ? 'category' : 'categories'}. Deleting a
-            category also deletes its products.
+            {categories.length} · {t.subtitle}
           </p>
         </div>
         <Link href="/admin/categories/new" className="btn-primary">
-          + Add category
+          {t.add}
         </Link>
       </div>
 
       {categories.length === 0 ? (
         <div className="border border-dashed border-silver-400 dark:border-white/15 bg-white dark:bg-gunmetal-900 px-6 py-16 text-center">
           <p className="font-display text-lg uppercase tracking-wide text-gunmetal-800 dark:text-silver-100">
-            No categories yet
+            {t.noneTitle}
           </p>
           <p className="mx-auto mt-2 max-w-md text-sm text-gunmetal-600 dark:text-silver-400">
-            Categories organise your catalogue. Create one before adding products.
+            {t.noneHint}
           </p>
           <Link href="/admin/categories/new" className="btn-primary mt-6">
-            Create the first category
+            {t.createFirst}
           </Link>
         </div>
       ) : (
@@ -61,7 +66,7 @@ export default async function AdminCategoriesPage() {
                 />
                 {category.featured ? (
                   <span className="absolute left-0 top-3 badge bg-forest-700 text-silver-50">
-                    On homepage
+                    {t.onHomepage}
                   </span>
                 ) : null}
               </div>
@@ -79,7 +84,7 @@ export default async function AdminCategoriesPage() {
                     ) : null}
                   </div>
                   <span className="shrink-0 border border-silver-400 dark:border-white/15 px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-gunmetal-600 dark:text-silver-400">
-                    {category._count.products} {category._count.products === 1 ? 'item' : 'items'}
+                    {category._count.products} {dict.admin.common.items}
                   </span>
                 </div>
 
@@ -96,12 +101,12 @@ export default async function AdminCategoriesPage() {
                     href={`/admin/categories/${category.id}/edit`}
                     className="btn-outline btn-sm flex-1"
                   >
-                    Edit
+                    {dict.admin.common.edit}
                   </Link>
                   <Link
                     href={`/category/${category.slug}`}
                     target="_blank"
-                    title="View on store"
+                    title={dict.admin.products.viewOnStore}
                     className="flex h-9 w-9 items-center justify-center border border-silver-400 dark:border-white/15 text-gunmetal-600 dark:text-silver-400 transition-colors hover:border-forest-600 hover:text-forest-700"
                   >
                     <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.7">
@@ -113,11 +118,11 @@ export default async function AdminCategoriesPage() {
                     action={deleteCategoryAction}
                     id={category.id}
                     iconOnly
-                    label="Delete category"
+                    label={dict.admin.common.delete}
                     confirmMessage={
                       category._count.products > 0
-                        ? `Delete "${category.name}"? Its ${category._count.products} product(s) and their images will be deleted too.`
-                        : `Delete "${category.name}"?`
+                        ? `${category.name} — ${t.deleteConfirm} ${t.deleteWithProducts}`
+                        : `${category.name} — ${t.deleteConfirm}`
                     }
                   />
                 </div>

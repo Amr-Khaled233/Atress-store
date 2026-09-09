@@ -3,6 +3,7 @@ import Link from 'next/link';
 import ProductForm from '@/components/admin/ProductForm';
 import { blobConfigured } from '@/lib/blob';
 import { prisma, safeQuery } from '@/lib/db';
+import { getI18n } from '@/lib/i18n/server';
 import { getSettings } from '@/lib/settings';
 
 export const dynamic = 'force-dynamic';
@@ -16,6 +17,9 @@ export default async function NewProductPage() {
     getSettings(),
   ]);
 
+  const { dict } = await getI18n();
+  const t = dict.admin.products;
+
   return (
     <div className="space-y-6">
       <div>
@@ -23,13 +27,13 @@ export default async function NewProductPage() {
           href="/admin/products"
           className="text-[11px] uppercase tracking-[0.14em] text-gunmetal-500 dark:text-silver-500 hover:text-forest-700"
         >
-          ← Back to products
+          ← {t.backToProducts}
         </Link>
         <h1 className="mt-3 font-display text-2xl font-bold uppercase tracking-wide sm:text-3xl">
-          Add product
+          {t.addTitle}
         </h1>
         <p className="mt-2 text-sm text-gunmetal-600 dark:text-silver-400">
-          Fill in the details. The product goes live on the storefront as soon as you save.
+          {t.addSubtitle}
         </p>
       </div>
 

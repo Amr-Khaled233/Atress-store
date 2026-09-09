@@ -4,6 +4,7 @@ import { upload } from '@vercel/blob/client';
 import Image from 'next/image';
 import { useRef, useState } from 'react';
 
+import { useI18n } from '@/components/LocaleProvider';
 import { cn } from '@/lib/utils';
 
 type Props = {
@@ -42,6 +43,8 @@ export default function ImageUploader({
   disabledReason,
   onBusyChange,
 }: Props) {
+  const { dict } = useI18n();
+  const t = dict.admin.upload;
   const inputRef = useRef<HTMLInputElement>(null);
   const [items, setItems] = useState<Item[]>(existing.map((url) => ({ url, name: url })));
   const [pending, setPending] = useState<string[]>([]);
@@ -72,7 +75,7 @@ export default function ImageUploader({
       if (file.size > MAX_BYTES) {
         setFailures((current) => [
           ...current,
-          { name: file.name, message: 'Larger than 12 MB. Please resize it.' },
+          { name: file.name, message: t.tooLarge },
         ]);
         setPending((current) => current.filter((name) => name !== file.name));
         continue;
@@ -90,7 +93,7 @@ export default function ImageUploader({
       } catch (error) {
         setFailures((current) => [
           ...current,
-          { name: file.name, message: error instanceof Error ? error.message : 'Upload failed.' },
+          { name: file.name, message: error instanceof Error ? error.message : t.failed },
         ]);
       } finally {
         setPending((current) => current.filter((name) => name !== file.name));
@@ -126,13 +129,13 @@ export default function ImageUploader({
               <Image src={item.url} alt="" fill sizes="140px" className="object-cover" />
               {multiple && index === 0 ? (
                 <span className="absolute bottom-0 left-0 right-0 bg-forest-700/90 py-0.5 text-center text-[9px] font-semibold uppercase tracking-[0.1em] text-silver-50">
-                  Cover
+                  {t.cover}
                 </span>
               ) : null}
               <button
                 type="button"
                 onClick={() => remove(item.url)}
-                aria-label="Remove image"
+  aria-label={t.removeImage}
                 className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center bg-gunmetal-900/85 text-silver-50 transition-colors hover:bg-red-700"
               >
                 <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -177,15 +180,15 @@ export default function ImageUploader({
 
         <span className="mt-3 text-xs font-semibold uppercase tracking-[0.14em] text-gunmetal-700 dark:text-silver-300">
           {disabled
-            ? 'Uploads unavailable'
+            ? t.unavailable
             : uploading
-              ? `Uploading ${pending.length} image${pending.length === 1 ? '' : 's'}…`
+              ? `${t.uploading} ${pending.length}…`
               : multiple
-                ? 'Click or drop images'
-                : 'Click or drop an image'}
+                ? t.clickOrDrop
+                : t.clickOrDropOne}
         </span>
         <span className="mt-1.5 text-[11px] text-silver-700 dark:text-silver-500">
-          {disabled ? disabledReason : (hint ?? 'JPG, PNG, WebP or AVIF · up to 12 MB each')}
+          {disabled ? disabledReason : (hint ?? t.hint)}
         </span>
 
         <input
@@ -222,7 +225,7 @@ export default function ImageUploader({
 
       {multiple ? (
         <p className="mt-3 text-[11px] text-silver-700 dark:text-silver-500">
-          {items.length}/{max} images · the first one is used as the cover.
+          {items.length}/{max} {t.imagesOf}
         </p>
       ) : null}
     </div>

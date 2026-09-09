@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import { blobConfigured } from '@/lib/blob';
 import { hasDatabase, prisma, safeQuery } from '@/lib/db';
+import { getI18n } from '@/lib/i18n/server';
 import { getSettings } from '@/lib/settings';
 import { formatDate, formatPrice, productImage } from '@/lib/utils';
 
@@ -48,7 +49,8 @@ const EMPTY: Summary = {
 };
 
 export default async function AdminDashboardPage() {
-  const settings = await getSettings();
+  const [settings, { dict }] = await Promise.all([getSettings(), getI18n()]);
+  const t = dict.admin.dashboard;
 
   const startOfToday = new Date();
   startOfToday.setHours(0, 0, 0, 0);
@@ -107,25 +109,25 @@ export default async function AdminDashboardPage() {
 
   const stats = [
     {
-      label: 'Products',
+      label: t.statProducts,
       value: summary.products,
       href: '/admin/products',
       icon: 'M4 7l8-4 8 4v10l-8 4-8-4V7Zm0 0l8 4 8-4M12 11v10',
     },
     {
-      label: 'Categories',
+      label: t.statCategories,
       value: summary.categories,
       href: '/admin/categories',
       icon: 'M4 5h7v7H4V5Zm9 0h7v7h-7V5ZM4 14h7v5H4v-5Zm9 0h7v5h-7v-5Z',
     },
     {
-      label: 'Total views',
+      label: t.statViews,
       value: summary.totalViews,
       href: '/admin/analytics',
       icon: 'M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z',
     },
     {
-      label: 'Views today',
+      label: t.statViewsToday,
       value: summary.viewsToday,
       href: '/admin/analytics',
       icon: 'M4 20V10m5 10V4m5 16v-7m5 7V7',
@@ -136,17 +138,17 @@ export default async function AdminDashboardPage() {
     <div className="space-y-8">
       <div>
         <h1 className="font-display text-2xl font-bold uppercase tracking-wide sm:text-3xl">
-          Dashboard
+          {t.title}
         </h1>
         <p className="mt-2 text-sm text-gunmetal-600 dark:text-silver-400">
-          Overview of your catalogue and what visitors are looking at.
+          {t.subtitle}
         </p>
       </div>
 
       {/* Setup warnings */}
       {(!hasDatabase || !blobConfigured) && (
         <div className="border-l-2 border-gold-500 bg-gold-400/10 px-5 py-4 text-sm text-gunmetal-800 dark:text-silver-100">
-          <p className="font-semibold uppercase tracking-[0.1em]">Setup incomplete</p>
+          <p className="font-semibold uppercase tracking-[0.1em]">{t.setupTitle}</p>
           <ul className="mt-2 list-inside list-disc space-y-1 text-xs text-gunmetal-700 dark:text-silver-300">
             {!hasDatabase ? (
               <li>
@@ -194,21 +196,21 @@ export default async function AdminDashboardPage() {
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card">
           <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-silver-700">
-            Featured products
+            {t.featured}
           </p>
           <p className="mt-2 font-display text-2xl font-bold text-forest-700 dark:text-forest-300">{summary.featured}</p>
-          <p className="mt-1 text-xs text-gunmetal-500 dark:text-silver-500">Shown in the homepage showcase</p>
+          <p className="mt-1 text-xs text-gunmetal-500 dark:text-silver-500">{t.featuredHint}</p>
         </div>
         <div className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card">
           <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-silver-700">
-            Out of stock
+            {t.outOfStock}
           </p>
           <p className="mt-2 font-display text-2xl font-bold text-red-700">{summary.outOfStock}</p>
-          <p className="mt-1 text-xs text-gunmetal-500 dark:text-silver-500">Marked unavailable on the storefront</p>
+          <p className="mt-1 text-xs text-gunmetal-500 dark:text-silver-500">{t.outOfStockHint}</p>
         </div>
         <div className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card">
           <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-silver-700 dark:text-silver-500">
-            WhatsApp number
+            {t.whatsappNumber}
           </p>
           <p className="mt-2 font-display text-xl font-bold text-gunmetal-900 dark:text-silver-50">
             +{settings.whatsappNumber}
@@ -217,7 +219,7 @@ export default async function AdminDashboardPage() {
             href="/admin/settings"
             className="mt-1 inline-block text-xs text-forest-700 dark:text-forest-300 underline hover:text-forest-900"
           >
-            Change number
+            {t.changeNumber}
           </Link>
         </div>
       </div>
@@ -226,15 +228,15 @@ export default async function AdminDashboardPage() {
         {/* Most viewed */}
         <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 shadow-card">
           <header className="flex items-center justify-between border-b border-silver-300 dark:border-white/10 px-5 py-4">
-            <h2 className="font-display text-sm uppercase tracking-[0.16em]">Most viewed</h2>
+            <h2 className="font-display text-sm uppercase tracking-[0.16em]">{t.mostViewed}</h2>
             <Link href="/admin/analytics" className="text-[11px] uppercase tracking-[0.12em] text-forest-700 dark:text-forest-300 underline">
-              Full report
+              {t.fullReport}
             </Link>
           </header>
 
           {summary.topProducts.length === 0 ? (
             <p className="px-5 py-10 text-center text-sm text-gunmetal-500 dark:text-silver-500">
-              No product views recorded yet.
+              {t.noViews}
             </p>
           ) : (
             <ol className="divide-y divide-silver-200 dark:divide-white/10">
@@ -286,17 +288,17 @@ export default async function AdminDashboardPage() {
         {/* Recently added */}
         <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 shadow-card">
           <header className="flex items-center justify-between border-b border-silver-300 dark:border-white/10 px-5 py-4">
-            <h2 className="font-display text-sm uppercase tracking-[0.16em]">Recently added</h2>
+            <h2 className="font-display text-sm uppercase tracking-[0.16em]">{t.recentlyAdded}</h2>
             <Link href="/admin/products" className="text-[11px] uppercase tracking-[0.12em] text-forest-700 dark:text-forest-300 underline">
-              All products
+              {t.allProducts}
             </Link>
           </header>
 
           {summary.recentProducts.length === 0 ? (
             <div className="px-5 py-10 text-center">
-              <p className="text-sm text-gunmetal-500 dark:text-silver-500">No products yet.</p>
+              <p className="text-sm text-gunmetal-500 dark:text-silver-500">{t.noProducts}</p>
               <Link href="/admin/products/new" className="btn-primary btn-sm mt-4">
-                Add your first product
+                {t.addFirst}
               </Link>
             </div>
           ) : (
@@ -335,13 +337,13 @@ export default async function AdminDashboardPage() {
 
       {/* Quick actions */}
       <section>
-        <h2 className="mb-4 font-display text-sm uppercase tracking-[0.16em]">Quick actions</h2>
+        <h2 className="mb-4 font-display text-sm uppercase tracking-[0.16em]">{t.quickActions}</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { href: '/admin/products/new', label: 'Add product' },
-            { href: '/admin/categories/new', label: 'Add category' },
-            { href: '/admin/homepage', label: 'Edit homepage' },
-            { href: '/admin/settings', label: 'WhatsApp & settings' },
+            { href: '/admin/products/new', label: t.actionProduct },
+            { href: '/admin/categories/new', label: t.actionCategory },
+            { href: '/admin/homepage', label: t.actionHomepage },
+            { href: '/admin/settings', label: t.actionSettings },
           ].map((action) => (
             <Link
               key={action.href}

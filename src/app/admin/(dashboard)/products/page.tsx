@@ -5,6 +5,7 @@ import { deleteProductAction } from '@/app/admin/actions';
 import DeleteButton from '@/components/admin/DeleteButton';
 import FlagToggle from '@/components/admin/FlagToggle';
 import { prisma, safeQuery } from '@/lib/db';
+import { getI18n } from '@/lib/i18n/server';
 import { formatPrice, productImage } from '@/lib/utils';
 
 export const dynamic = 'force-dynamic';
@@ -24,7 +25,7 @@ export default async function AdminProductsPage({
   if (stock === 'out') where.inStock = false;
   if (stock === 'in') where.inStock = true;
 
-  const [products, categories] = await Promise.all([
+  const [products, categories, { dict }] = await Promise.all([
     safeQuery(
       () =>
         prisma.product.findMany({
@@ -35,22 +36,25 @@ export default async function AdminProductsPage({
       [],
     ),
     safeQuery(() => prisma.category.findMany({ orderBy: { name: 'asc' } }), []),
+    getI18n(),
   ]);
+
+  const t = dict.admin.products;
 
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-display text-2xl font-bold uppercase tracking-wide sm:text-3xl">
-            Products
+            {t.title}
           </h1>
           <p className="mt-2 text-sm text-gunmetal-600 dark:text-silver-400">
-            {products.length} {products.length === 1 ? 'product' : 'products'}
-            {category || q || stock ? ' matching your filters' : ' in the catalogue'}.
+            {products.length} {dict.admin.common.products}{' '}
+            {category || q || stock ? t.countFiltered : t.countSuffix}
           </p>
         </div>
         <Link href="/admin/products/new" className="btn-primary">
-          + Add product
+          {t.add}
         </Link>
       </div>
 
@@ -58,16 +62,16 @@ export default async function AdminProductsPage({
       <form className="flex flex-wrap items-end gap-3 border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-4 shadow-card">
         <div className="min-w-48 flex-1">
           <label htmlFor="q" className="label">
-            Search
+            {t.search}
           </label>
-          <input id="q" name="q" defaultValue={q ?? ''} placeholder="Product name…" className="input" />
+          <input id="q" name="q" defaultValue={q ?? ''} placeholder={t.searchPlaceholder} className="input" />
         </div>
         <div className="min-w-40">
           <label htmlFor="category" className="label">
-            Category
+            {t.category}
           </label>
           <select id="category" name="category" defaultValue={category ?? ''} className="select">
-            <option value="">All categories</option>
+            <option value="">{t.allCategories}</option>
             {categories.map((item) => (
               <option key={item.id} value={item.id}>
                 {item.name}
@@ -77,20 +81,20 @@ export default async function AdminProductsPage({
         </div>
         <div className="min-w-36">
           <label htmlFor="stock" className="label">
-            Stock
+            {t.stock}
           </label>
           <select id="stock" name="stock" defaultValue={stock ?? ''} className="select">
-            <option value="">Any</option>
-            <option value="in">In stock</option>
-            <option value="out">Out of stock</option>
+            <option value="">{t.anyStock}</option>
+            <option value="in">{t.inStock}</option>
+            <option value="out">{t.outOfStock}</option>
           </select>
         </div>
         <button type="submit" className="btn-dark btn-sm h-[42px]">
-          Filter
+          {t.filter}
         </button>
         {q || category || stock ? (
           <Link href="/admin/products" className="btn-outline btn-sm h-[42px]">
-            Reset
+            {t.reset}
           </Link>
         ) : null}
       </form>
@@ -98,18 +102,18 @@ export default async function AdminProductsPage({
       {products.length === 0 ? (
         <div className="border border-dashed border-silver-400 dark:border-white/15 bg-white dark:bg-gunmetal-900 px-6 py-16 text-center">
           <p className="font-display text-lg uppercase tracking-wide text-gunmetal-800 dark:text-silver-100">
-            No products found
+            {t.noneTitle}
           </p>
           <p className="mx-auto mt-2 max-w-md text-sm text-gunmetal-600 dark:text-silver-400">
             {categories.length === 0
-              ? 'Create a category first, then add products to it.'
-              : 'Add your first product. It appears on the storefront immediately.'}
+              ? t.noneCategoryFirst
+              : t.noneHint}
           </p>
           <Link
             href={categories.length === 0 ? '/admin/categories/new' : '/admin/products/new'}
             className="btn-primary mt-6"
           >
-            {categories.length === 0 ? 'Create a category' : 'Add product'}
+            {categories.length === 0 ? t.createCategory : dict.admin.dashboard.actionProduct}
           </Link>
         </div>
       ) : (
@@ -119,13 +123,13 @@ export default async function AdminProductsPage({
             <table className="w-full text-sm">
               <thead className="border-b border-silver-300 dark:border-white/10 bg-silver-100 dark:bg-gunmetal-950">
                 <tr className="text-left text-[10px] uppercase tracking-[0.14em] text-gunmetal-600 dark:text-silver-400">
-                  <th className="px-4 py-3 font-semibold">Product</th>
-                  <th className="px-4 py-3 font-semibold">Category</th>
-                  <th className="px-4 py-3 font-semibold">Price</th>
-                  <th className="px-4 py-3 text-center font-semibold">Views</th>
-                  <th className="px-4 py-3 text-center font-semibold">In stock</th>
-                  <th className="px-4 py-3 text-center font-semibold">Featured</th>
-                  <th className="px-4 py-3 text-right font-semibold">Actions</th>
+                  <th className="px-4 py-3 font-semibold">{t.colProduct}</th>
+                  <th className="px-4 py-3 font-semibold">{t.colCategory}</th>
+                  <th className="px-4 py-3 font-semibold">{t.colPrice}</th>
+                  <th className="px-4 py-3 text-center font-semibold">{t.colViews}</th>
+                  <th className="px-4 py-3 text-center font-semibold">{t.colInStock}</th>
+                  <th className="px-4 py-3 text-center font-semibold">{t.colFeatured}</th>
+                  <th className="px-4 py-3 text-end font-semibold">{t.colActions}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-silver-200 dark:divide-white/10">
@@ -145,8 +149,9 @@ export default async function AdminProductsPage({
                         <div className="min-w-0">
                           <p className="truncate font-medium text-gunmetal-900 dark:text-silver-50">{product.name}</p>
                           <p className="truncate text-xs text-silver-700 dark:text-silver-500">
-                            {product.images.length} {product.images.length === 1 ? 'image' : 'images'}
-                            {product.isNew ? ' · New' : ''}
+                            {product.images.length}{' '}
+                            {product.images.length === 1 ? t.image : t.images}
+                            {product.isNew ? ` · ${t.newBadge}` : ''}
                           </p>
                         </div>
                       </div>
@@ -176,7 +181,7 @@ export default async function AdminProductsPage({
                         <Link
                           href={`/product/${product.slug}`}
                           target="_blank"
-                          title="View on store"
+                          title={t.viewOnStore}
                           className="flex h-9 w-9 items-center justify-center border border-silver-400 dark:border-white/15 text-gunmetal-600 dark:text-silver-400 transition-colors hover:border-forest-600 hover:text-forest-700"
                         >
                           <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.7">
@@ -186,7 +191,7 @@ export default async function AdminProductsPage({
                         </Link>
                         <Link
                           href={`/admin/products/${product.id}/edit`}
-                          title="Edit"
+                          title={dict.admin.common.edit}
                           className="flex h-9 w-9 items-center justify-center border border-silver-400 dark:border-white/15 text-gunmetal-600 dark:text-silver-400 transition-colors hover:border-forest-600 hover:text-forest-700"
                         >
                           <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.7">
@@ -197,8 +202,8 @@ export default async function AdminProductsPage({
                           action={deleteProductAction}
                           id={product.id}
                           iconOnly
-                          label="Delete product"
-                          confirmMessage={`Delete "${product.name}"? This also removes its images and view history.`}
+                          label={dict.admin.common.delete}
+                          confirmMessage={`${product.name} — ${t.deleteConfirm}`}
                         />
                       </div>
                     </td>
@@ -237,13 +242,13 @@ export default async function AdminProductsPage({
 
                     <div className="mt-3 flex items-center gap-2">
                       <Link href={`/admin/products/${product.id}/edit`} className="btn-outline btn-sm">
-                        Edit
+                        {dict.admin.common.edit}
                       </Link>
                       <DeleteButton
                         action={deleteProductAction}
                         id={product.id}
-                        label="Delete"
-                        confirmMessage={`Delete "${product.name}"? This also removes its images and view history.`}
+                        label={dict.admin.common.delete}
+                        confirmMessage={`${product.name} — ${t.deleteConfirm}`}
                       />
                     </div>
                   </div>

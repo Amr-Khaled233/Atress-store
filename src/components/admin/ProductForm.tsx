@@ -7,6 +7,7 @@ import { saveProductAction, type ActionState } from '@/app/admin/actions';
 import FormMessage from '@/components/admin/FormMessage';
 import ImageUploader from '@/components/admin/ImageUploader';
 import SubmitButton from '@/components/admin/SubmitButton';
+import { useI18n } from '@/components/LocaleProvider';
 
 export type ProductFormValues = {
   id?: string;
@@ -42,6 +43,9 @@ export default function ProductForm({
   defaultCurrency,
   uploadsEnabled,
 }: Props) {
+  const { dict } = useI18n();
+  const t = dict.admin.productForm;
+  const c = dict.admin.common;
   const [state, formAction] = useActionState<ActionState, FormData>(saveProductAction, null);
   const [uploading, setUploading] = useState(false);
   const isEdit = Boolean(values.id);
@@ -56,12 +60,12 @@ export default function ProductForm({
         {/* Main details */}
         <div className="space-y-6 lg:col-span-2">
           <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card sm:p-6">
-            <h2 className="mb-5 font-display text-sm uppercase tracking-[0.16em]">Product details</h2>
+            <h2 className="mb-5 font-display text-sm uppercase tracking-[0.16em]">{t.details}</h2>
 
             <div className="space-y-5">
               <div>
                 <label htmlFor="name" className="label">
-                  Product name *
+                  {t.name} *
                 </label>
                 <input
                   id="name"
@@ -75,7 +79,7 @@ export default function ProductForm({
 
               <div>
                 <label htmlFor="nameAr" className="label">
-                  Arabic name (optional)
+                  {t.nameAr}
                 </label>
                 <input
                   id="nameAr"
@@ -89,7 +93,7 @@ export default function ProductForm({
 
               <div>
                 <label htmlFor="description" className="label">
-                  Description
+                  {t.description}
                 </label>
                 <textarea
                   id="description"
@@ -100,13 +104,13 @@ export default function ProductForm({
                   className="textarea"
                 />
                 <p className="mt-1.5 text-[11px] text-silver-700 dark:text-silver-500">
-                  Line breaks are preserved on the product page.
+                  {t.descriptionHint}
                 </p>
               </div>
 
               <div>
                 <label htmlFor="descriptionAr" className="label">
-                  Arabic description (optional)
+                  {t.descriptionAr}
                 </label>
                 <textarea
                   id="descriptionAr"
@@ -118,36 +122,35 @@ export default function ProductForm({
                   className="textarea font-arabic"
                 />
                 <p className="mt-1.5 text-[11px] text-silver-700 dark:text-silver-500">
-                  Shown to visitors browsing the site in Arabic. Left empty, they see the English
-                  description.
+                  {t.descriptionArHint}
                 </p>
               </div>
             </div>
           </section>
 
           <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card sm:p-6">
-            <h2 className="mb-5 font-display text-sm uppercase tracking-[0.16em]">Images</h2>
+            <h2 className="mb-5 font-display text-sm uppercase tracking-[0.16em]">{t.images}</h2>
             <ImageUploader
               field="images"
-              label="Product gallery"
+label={t.gallery}
               multiple
               existing={values.images ?? []}
               onBusyChange={setUploading}
-              hint="First image is the cover · up to 10 images"
+hint={t.galleryHint}
               disabled={!uploadsEnabled}
-              disabledReason="Connect a Vercel Blob store (BLOB_READ_WRITE_TOKEN) to enable uploads."
+disabledReason={dict.admin.upload.blobHint}
             />
           </section>
 
           <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card sm:p-6">
             <h2 className="mb-5 font-display text-sm uppercase tracking-[0.16em]">
-              Sizes &amp; colours
+              {t.sizesColours}
             </h2>
 
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <label htmlFor="sizes" className="label">
-                  Sizes
+                  {t.sizes}
                 </label>
                 <input
                   id="sizes"
@@ -157,12 +160,12 @@ export default function ProductForm({
                   className="input"
                 />
                 <p className="mt-1.5 text-[11px] text-silver-700 dark:text-silver-500">
-                  Comma separated. Common: {SIZE_PRESETS.join(', ')}
+                  {t.commaSeparated} {SIZE_PRESETS.join(', ')}
                 </p>
               </div>
               <div>
                 <label htmlFor="colors" className="label">
-                  Colours
+                  {t.colours}
                 </label>
                 <input
                   id="colors"
@@ -171,7 +174,7 @@ export default function ProductForm({
                   placeholder="Black, Olive, Sand"
                   className="input"
                 />
-                <p className="mt-1.5 text-[11px] text-silver-700 dark:text-silver-500">Comma separated.</p>
+                <p className="mt-1.5 text-[11px] text-silver-700 dark:text-silver-500">{t.commaSeparated}</p>
               </div>
             </div>
           </section>
@@ -180,18 +183,18 @@ export default function ProductForm({
         {/* Sidebar */}
         <div className="space-y-6">
           <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card">
-            <h2 className="mb-5 font-display text-sm uppercase tracking-[0.16em]">Organisation</h2>
+            <h2 className="mb-5 font-display text-sm uppercase tracking-[0.16em]">{t.organisation}</h2>
 
             <div className="space-y-5">
               <div>
                 <label htmlFor="categoryId" className="label">
-                  Category *
+                  {dict.admin.products.colCategory} *
                 </label>
                 {categories.length === 0 ? (
                   <div className="border border-gold-500/40 bg-gold-400/10 px-3 py-3 text-xs text-gunmetal-700 dark:text-silver-300">
-                    No categories yet.{' '}
+                    {t.noCategories}{' '}
                     <Link href="/admin/categories/new" className="underline">
-                      Create one first
+                      {t.createOneFirst}
                     </Link>
                     .
                   </div>
@@ -204,7 +207,7 @@ export default function ProductForm({
                     className="select"
                   >
                     <option value="" disabled>
-                      Choose a category…
+                      {t.chooseCategory}
                     </option>
                     {categories.map((category) => (
                       <option key={category.id} value={category.id}>
@@ -217,7 +220,7 @@ export default function ProductForm({
 
               <div>
                 <label htmlFor="sortOrder" className="label">
-                  Sort order
+                  {t.sortOrder}
                 </label>
                 <input
                   id="sortOrder"
@@ -227,19 +230,19 @@ export default function ProductForm({
                   className="input"
                 />
                 <p className="mt-1.5 text-[11px] text-silver-700 dark:text-silver-500">
-                  Lower numbers appear first in the featured showcase.
+                  {t.sortHint}
                 </p>
               </div>
             </div>
           </section>
 
           <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card">
-            <h2 className="mb-5 font-display text-sm uppercase tracking-[0.16em]">Pricing</h2>
+            <h2 className="mb-5 font-display text-sm uppercase tracking-[0.16em]">{t.pricing}</h2>
 
             <div className="space-y-5">
               <div>
                 <label htmlFor="price" className="label">
-                  Price *
+                  {t.price} *
                 </label>
                 <input
                   id="price"
@@ -255,7 +258,7 @@ export default function ProductForm({
               </div>
               <div>
                 <label htmlFor="oldPrice" className="label">
-                  Compare-at price
+                  {t.comparePrice}
                 </label>
                 <input
                   id="oldPrice"
@@ -268,12 +271,12 @@ export default function ProductForm({
                   className="input"
                 />
                 <p className="mt-1.5 text-[11px] text-silver-700 dark:text-silver-500">
-                  Shown struck through, with a discount badge.
+                  {t.compareHint}
                 </p>
               </div>
               <div>
                 <label htmlFor="currency" className="label">
-                  Currency
+                  {t.currency}
                 </label>
                 <input
                   id="currency"
@@ -286,26 +289,26 @@ export default function ProductForm({
           </section>
 
           <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card">
-            <h2 className="mb-5 font-display text-sm uppercase tracking-[0.16em]">Visibility</h2>
+            <h2 className="mb-5 font-display text-sm uppercase tracking-[0.16em]">{t.visibility}</h2>
 
             <div className="space-y-3.5">
               {[
                 {
                   name: 'inStock',
-                  label: 'Available in stock',
-                  hint: 'Unchecked shows a “Sold out” badge.',
+                  label: t.inStock,
+                  hint: t.inStockHint,
                   defaultChecked: values.inStock ?? true,
                 },
                 {
                   name: 'featured',
-                  label: 'Featured on homepage',
-                  hint: 'Appears in the featured showcase.',
+                  label: t.featured,
+                  hint: t.featuredHint,
                   defaultChecked: values.featured ?? false,
                 },
                 {
                   name: 'isNew',
-                  label: 'Mark as new arrival',
-                  hint: 'Adds a “New” badge.',
+                  label: t.isNew,
+                  hint: t.isNewHint,
                   defaultChecked: values.isNew ?? false,
                 },
               ].map((toggle) => (
@@ -331,10 +334,10 @@ export default function ProductForm({
 
       <div className="sticky bottom-0 flex flex-wrap items-center justify-end gap-3 border-t border-silver-300 bg-silver-50/95 py-4 backdrop-blur dark:border-white/10 dark:bg-gunmetal-950/95">
         <Link href="/admin/products" className="btn-outline">
-          Cancel
+          {c.cancel}
         </Link>
-        <SubmitButton disabled={uploading} pendingLabel={isEdit ? 'Saving…' : 'Creating…'}>
-          {uploading ? 'Waiting for uploads…' : isEdit ? 'Save changes' : 'Create product'}
+        <SubmitButton disabled={uploading} pendingLabel={isEdit ? c.saving : c.creating}>
+          {uploading ? c.waitingUpload : isEdit ? c.save : t.createProduct}
         </SubmitButton>
       </div>
     </form>

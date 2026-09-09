@@ -5,6 +5,7 @@ import { useActionState, useState } from 'react';
 import { createAdminAction, type ActionState } from '@/app/admin/actions';
 import FormMessage from '@/components/admin/FormMessage';
 import SubmitButton from '@/components/admin/SubmitButton';
+import { useI18n } from '@/components/LocaleProvider';
 
 /** Suggests a password strong enough to hand over as-is. */
 function suggestPassword() {
@@ -15,6 +16,8 @@ function suggestPassword() {
 }
 
 export default function AdminUserForm() {
+  const { dict } = useI18n();
+  const t = dict.admin.team;
   const [state, formAction] = useActionState<ActionState, FormData>(createAdminAction, null);
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
@@ -34,7 +37,7 @@ export default function AdminUserForm() {
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="new-admin-name" className="label">
-            Name
+            {t.name}
           </label>
           <input
             id="new-admin-name"
@@ -46,14 +49,15 @@ export default function AdminUserForm() {
         </div>
         <div>
           <label htmlFor="new-admin-email" className="label">
-            Email address *
+            {t.emailAddress} *
           </label>
           <input
             id="new-admin-email"
             name="email"
             type="email"
             required
-            placeholder="name@example.com"
+placeholder="name@example.com"
+            dir="ltr"
             autoComplete="off"
             className="input"
           />
@@ -63,7 +67,7 @@ export default function AdminUserForm() {
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="new-admin-password" className="label">
-            Password *
+            {t.password} *
           </label>
           <input
             id="new-admin-password"
@@ -79,7 +83,7 @@ export default function AdminUserForm() {
         </div>
         <div>
           <label htmlFor="new-admin-confirm" className="label">
-            Confirm password *
+            {t.confirmPassword} *
           </label>
           <input
             id="new-admin-confirm"
@@ -101,7 +105,7 @@ export default function AdminUserForm() {
           onClick={generate}
           className="text-[11px] font-semibold uppercase tracking-[0.12em] text-forest-700 underline hover:text-forest-900 dark:text-forest-300"
         >
-          Generate a strong password
+          {t.generate}
         </button>
         <label className="flex cursor-pointer items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-gunmetal-600 dark:text-silver-400">
           <input
@@ -110,17 +114,16 @@ export default function AdminUserForm() {
             onChange={(event) => setVisible(event.target.checked)}
             className="checkbox"
           />
-          Show passwords
+          {t.showPasswords}
         </label>
       </div>
 
       <p className="text-[11px] leading-relaxed text-silver-700 dark:text-silver-500">
-        At least 8 characters. You choose the password here and pass it to them yourself, so write it
-        down before saving. They can change it later from Settings.
+        {t.createHint}
       </p>
 
       <div className="flex justify-end">
-        <SubmitButton pendingLabel="Creating…">Create admin account</SubmitButton>
+        <SubmitButton pendingLabel={dict.admin.common.creating}>{t.createAccount}</SubmitButton>
       </div>
     </form>
   );

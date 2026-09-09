@@ -5,10 +5,13 @@ import { useActionState, useState } from 'react';
 import { saveSettingsAction, type ActionState } from '@/app/admin/actions';
 import FormMessage from '@/components/admin/FormMessage';
 import SubmitButton from '@/components/admin/SubmitButton';
+import { useI18n } from '@/components/LocaleProvider';
 import type { SiteSettings } from '@/lib/settings';
 import { isValidWhatsapp, toInternationalNumber } from '@/lib/utils';
 
 export default function SettingsForm({ settings }: { settings: SiteSettings }) {
+  const { dict } = useI18n();
+  const t = dict.admin.settings;
   const [state, formAction] = useActionState<ActionState, FormData>(saveSettingsAction, null);
   const [whatsapp, setWhatsapp] = useState(settings.whatsappNumber);
   const [country, setCountry] = useState(settings.whatsappCountry);
@@ -39,16 +42,15 @@ export default function SettingsForm({ settings }: { settings: SiteSettings }) {
 
       {/* WhatsApp */}
       <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card sm:p-6">
-        <h2 className="mb-1 font-display text-sm uppercase tracking-[0.16em]">WhatsApp ordering</h2>
+        <h2 className="mb-1 font-display text-sm uppercase tracking-[0.16em]">{t.whatsappSection}</h2>
         <p className="mb-6 text-xs text-gunmetal-600 dark:text-silver-400">
-          This number powers the floating button, the product enquiry buttons and every WhatsApp link
-          on the site.
+          {t.whatsappHint}
         </p>
 
         <div className="grid gap-5 lg:grid-cols-2">
           <div>
             <label htmlFor="whatsappNumber" className="label">
-              WhatsApp number *
+              {t.number} *
             </label>
             <div className="flex gap-2">
               <div className="w-24 shrink-0">
@@ -60,7 +62,7 @@ export default function SettingsForm({ settings }: { settings: SiteSettings }) {
                     value={country}
                     onChange={(event) => setCountry(event.target.value)}
                     inputMode="numeric"
-                    aria-label="Country code"
+aria-label={t.countryCode}
                     className="w-full border-0 bg-transparent px-1.5 py-2.5 text-sm text-gunmetal-900 focus:outline-none dark:text-silver-100"
                   />
                 </div>
@@ -77,14 +79,13 @@ export default function SettingsForm({ settings }: { settings: SiteSettings }) {
               />
             </div>
             <p className="mt-1.5 text-[11px] leading-relaxed text-silver-700 dark:text-silver-500">
-              Type the number however you like. A leading 0 is swapped for the country code, and
-              spaces, dashes and “+” are removed. Egypt is 20, Saudi Arabia 966, the UAE 971.
+              {t.numberHint}
             </p>
           </div>
 
           <div>
             <label htmlFor="whatsappMsg" className="label">
-              Default message
+              {t.defaultMessage}
             </label>
             <textarea
               id="whatsappMsg"
@@ -95,12 +96,11 @@ export default function SettingsForm({ settings }: { settings: SiteSettings }) {
               className="textarea"
             />
             <p className="mt-1.5 text-[11px] text-silver-700 dark:text-silver-500">
-              Pre-filled in the visitor&apos;s chat. Product pages add the product details
-              automatically.
+              {t.messageHint}
             </p>
 
             <label htmlFor="whatsappMsgAr" className="label mt-4">
-              Default message · Arabic
+              {t.defaultMessageAr}
             </label>
             <textarea
               id="whatsappMsgAr"
@@ -116,7 +116,7 @@ export default function SettingsForm({ settings }: { settings: SiteSettings }) {
 
         <div className="mt-5 border border-silver-300 dark:border-white/10 bg-silver-100 dark:bg-gunmetal-950 p-4">
           <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-gunmetal-600 dark:text-silver-400">
-            Link preview
+            {t.linkPreview}
           </p>
           <p className="mt-2 text-sm font-semibold text-gunmetal-900 dark:text-silver-50">
             +{digits}
@@ -124,7 +124,7 @@ export default function SettingsForm({ settings }: { settings: SiteSettings }) {
           <p className="mt-1 break-all text-xs text-gunmetal-700 dark:text-silver-300">{preview}</p>
           {!dialable ? (
             <p className="mt-2 text-xs font-medium text-red-700">
-              That is not a dialable number yet. Check the country code and the number.
+              {t.notDialable}
             </p>
           ) : (
             <a
@@ -133,7 +133,7 @@ export default function SettingsForm({ settings }: { settings: SiteSettings }) {
               rel="noopener noreferrer"
               className="btn-whatsapp btn-sm mt-3"
             >
-              Open this chat to test it
+              {t.testLink}
             </a>
           )}
         </div>
@@ -141,24 +141,24 @@ export default function SettingsForm({ settings }: { settings: SiteSettings }) {
 
       {/* Store identity */}
       <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card sm:p-6">
-        <h2 className="mb-6 font-display text-sm uppercase tracking-[0.16em]">Store identity</h2>
+        <h2 className="mb-6 font-display text-sm uppercase tracking-[0.16em]">{t.identity}</h2>
 
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
             <label htmlFor="storeName" className="label">
-              Store name
+              {t.storeName}
             </label>
             <input id="storeName" name="storeName" defaultValue={settings.storeName} className="input" />
           </div>
           <div>
             <label htmlFor="tagline" className="label">
-              Tagline
+              {t.tagline}
             </label>
             <input id="tagline" name="tagline" defaultValue={settings.tagline} className="input" />
           </div>
           <div>
             <label htmlFor="taglineAr" className="label">
-              Tagline · Arabic
+              {t.taglineAr}
             </label>
             <input
               id="taglineAr"
@@ -171,11 +171,11 @@ export default function SettingsForm({ settings }: { settings: SiteSettings }) {
           </div>
           <div>
             <label htmlFor="currency" className="label">
-              Default currency
+              {t.defaultCurrency}
             </label>
             <input id="currency" name="currency" defaultValue={settings.currency} className="input" />
             <p className="mt-1.5 text-[11px] text-silver-700 dark:text-silver-500">
-              Used for new products (e.g. EGP, SAR, AED, USD).
+              {t.currencyHint}
             </p>
           </div>
         </div>
@@ -183,18 +183,18 @@ export default function SettingsForm({ settings }: { settings: SiteSettings }) {
 
       {/* Contact */}
       <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card sm:p-6">
-        <h2 className="mb-6 font-display text-sm uppercase tracking-[0.16em]">Contact details</h2>
+        <h2 className="mb-6 font-display text-sm uppercase tracking-[0.16em]">{t.contact}</h2>
 
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
             <label htmlFor="phone" className="label">
-              Phone
+              {t.phone}
             </label>
             <input id="phone" name="phone" defaultValue={settings.phone ?? ''} className="input" />
           </div>
           <div>
             <label htmlFor="email" className="label">
-              Email
+              {t.email}
             </label>
             <input
               id="email"
@@ -206,13 +206,13 @@ export default function SettingsForm({ settings }: { settings: SiteSettings }) {
           </div>
           <div>
             <label htmlFor="address" className="label">
-              Address
+              {t.address}
             </label>
             <input id="address" name="address" defaultValue={settings.address ?? ''} className="input" />
           </div>
           <div>
             <label htmlFor="addressAr" className="label">
-              Address · Arabic
+              {t.addressAr}
             </label>
             <input
               id="addressAr"
@@ -228,7 +228,7 @@ export default function SettingsForm({ settings }: { settings: SiteSettings }) {
 
       {/* Social */}
       <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card sm:p-6">
-        <h2 className="mb-6 font-display text-sm uppercase tracking-[0.16em]">Social links</h2>
+        <h2 className="mb-6 font-display text-sm uppercase tracking-[0.16em]">{t.social}</h2>
 
         <div className="grid gap-5 sm:grid-cols-3">
           {[
@@ -254,7 +254,7 @@ export default function SettingsForm({ settings }: { settings: SiteSettings }) {
       </section>
 
       <div className="sticky bottom-0 flex justify-end border-t border-silver-300 bg-silver-50/95 py-4 backdrop-blur dark:border-white/10 dark:bg-gunmetal-950/95">
-        <SubmitButton>Save settings</SubmitButton>
+        <SubmitButton>{t.saveSettings}</SubmitButton>
       </div>
     </form>
   );

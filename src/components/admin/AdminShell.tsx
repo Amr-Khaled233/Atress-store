@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
+import LanguageToggle from '@/components/LanguageToggle';
+import { useI18n } from '@/components/LocaleProvider';
 import { LogoMark } from '@/components/Logo';
 import ThemeToggle from '@/components/ThemeToggle';
 import { cn } from '@/lib/utils';
@@ -18,43 +20,45 @@ type Props = {
 const NAV = [
   {
     href: '/admin',
-    label: 'Dashboard',
+    key: 'dashboard' as const,
     icon: 'M4 13h6V4H4v9Zm0 7h6v-5H4v5Zm10 0h6v-9h-6v9Zm0-16v5h6V4h-6Z',
     exact: true,
   },
   {
     href: '/admin/products',
-    label: 'Products',
+    key: 'products' as const,
     icon: 'M4 7l8-4 8 4v10l-8 4-8-4V7Zm0 0l8 4 8-4M12 11v10',
   },
   {
     href: '/admin/categories',
-    label: 'Categories',
+    key: 'categories' as const,
     icon: 'M4 5h7v7H4V5Zm9 0h7v7h-7V5ZM4 14h7v5H4v-5Zm9 0h7v5h-7v-5Z',
   },
   {
     href: '/admin/analytics',
-    label: 'Analytics',
+    key: 'analytics' as const,
     icon: 'M4 20V10m5 10V4m5 16v-7m5 7V7',
   },
   {
     href: '/admin/homepage',
-    label: 'Homepage',
+    key: 'homepage' as const,
     icon: 'M4 10 12 3l8 7v10H4V10Zm5 10v-6h6v6',
   },
   {
     href: '/admin/team',
-    label: 'Admins',
+    key: 'admins' as const,
     icon: 'M16 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm11 9v-1a4 4 0 0 0-3-3.9M16 4.1a4 4 0 0 1 0 7.8',
   },
   {
     href: '/admin/settings',
-    label: 'Settings',
+    key: 'settings' as const,
     icon: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm8-3a8 8 0 0 0-.14-1.5l2-1.5-2-3.4-2.3 1a8 8 0 0 0-2.6-1.5L14.5 2h-4l-.46 2.6a8 8 0 0 0-2.6 1.5l-2.3-1-2 3.4 2 1.5A8 8 0 0 0 5 12c0 .5.05 1 .14 1.5l-2 1.5 2 3.4 2.3-1a8 8 0 0 0 2.6 1.5L10.5 22h4l.46-2.6a8 8 0 0 0 2.6-1.5l2.3 1 2-3.4-2-1.5c.09-.5.14-1 .14-1.5Z',
   },
 ];
 
 export default function AdminShell({ admin, storeName, logout, children }: Props) {
+  const { dict } = useI18n();
+  const t = dict.admin.nav;
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -71,7 +75,7 @@ export default function AdminShell({ admin, storeName, logout, children }: Props
           <p className="truncate font-display text-base font-bold uppercase tracking-[0.18em] text-silver-50">
             {storeName}
           </p>
-          <p className="text-[9px] uppercase tracking-[0.22em] text-forest-200">Admin panel</p>
+          <p className="text-[9px] uppercase tracking-[0.22em] text-forest-200">{t.adminPanel}</p>
         </div>
       </div>
 
@@ -91,7 +95,7 @@ export default function AdminShell({ admin, storeName, logout, children }: Props
                 <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.7">
                   <path d={item.icon} strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
-                {item.label}
+                {t[item.key]}
               </Link>
             </li>
           ))}
@@ -106,7 +110,7 @@ export default function AdminShell({ admin, storeName, logout, children }: Props
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.7">
               <path d="M14 4h6v6M20 4l-8 8M10 6H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            View store
+            {t.viewStore}
           </Link>
         </div>
       </nav>
@@ -126,7 +130,7 @@ export default function AdminShell({ admin, storeName, logout, children }: Props
             type="submit"
             className="w-full border border-white/15 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-silver-300 transition-colors hover:border-red-500 hover:bg-red-500/10 hover:text-red-300"
           >
-            Sign out
+            {t.signOut}
           </button>
         </form>
       </div>
@@ -152,7 +156,7 @@ export default function AdminShell({ admin, storeName, logout, children }: Props
           <button
             type="button"
             onClick={() => setOpen(true)}
-            aria-label="Open admin menu"
+            aria-label={t.openMenu}
             className="flex h-10 w-10 items-center justify-center border border-silver-400 dark:border-white/15 lg:hidden"
           >
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
@@ -161,15 +165,19 @@ export default function AdminShell({ admin, storeName, logout, children }: Props
           </button>
 
           <p className="flex-1 truncate font-display text-sm uppercase tracking-[0.18em] text-gunmetal-800 dark:text-silver-100">
-            {NAV.find((item) => isActive(item.href, item.exact))?.label ?? 'Admin'}
+            {(() => {
+              const current = NAV.find((item) => isActive(item.href, item.exact));
+              return current ? t[current.key] : t.adminPanel;
+            })()}
           </p>
 
+          <LanguageToggle className="h-10" />
           <ThemeToggle className="h-10 w-10" />
           <Link href="/" target="_blank" className="btn-outline btn-sm hidden sm:inline-flex">
-            View store
+            {t.viewStore}
           </Link>
           <Link href="/admin/products/new" className="btn-primary btn-sm">
-            + Product
+            {t.addProduct}
           </Link>
         </header>
 
