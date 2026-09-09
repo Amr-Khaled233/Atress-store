@@ -243,3 +243,130 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ============================================================
+   Entrance animations for the logo and the hero
+   ============================================================ */
+
+/* Each bar of the Ǝ E monogram snaps into place in sequence. */
+@keyframes logo-bar-in {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.15) translateY(8px);
+  }
+  60% {
+    opacity: 1;
+    transform: scaleY(1.08) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1) translateY(0);
+  }
+}
+
+/* Wordmark letters rise from behind a mask. */
+@keyframes letter-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(105%) rotate(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+  }
+}
+
+/* A single highlight sweeping across the wordmark once it has landed. */
+@keyframes wordmark-shine {
+  0%,
+  55% {
+    background-position: -180% 0;
+  }
+  100% {
+    background-position: 180% 0;
+  }
+}
+
+/* The hero image settles out of a slow push-in. */
+@keyframes hero-zoom {
+  0% {
+    transform: scale(1.16);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Headline lines uncover from the baseline up. */
+@keyframes line-reveal {
+  0% {
+    opacity: 0;
+    clip-path: inset(105% 0 0 0);
+    transform: translateY(28px);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(-20% 0 0 0);
+    transform: translateY(0);
+  }
+}
+
+/* Rules and dividers draw themselves out from the start edge. */
+@keyframes rule-draw {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@layer components {
+  .logo-bar {
+    transform-origin: center;
+    animation: logo-bar-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .logo-letter {
+    display: inline-block;
+    animation: letter-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Clips the rising letters so they appear from nowhere, not from above. */
+  .logo-word {
+    display: inline-flex;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+  }
+
+  .logo-shine {
+    background-image: linear-gradient(
+      100deg,
+      transparent 35%,
+      rgba(255, 255, 255, 0.75) 50%,
+      transparent 65%
+    );
+    background-size: 220% 100%;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: wordmark-shine 2.6s ease-in-out 0.9s 1 both;
+  }
+
+  .hero-zoom {
+    animation: hero-zoom 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-line {
+    animation: line-reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .rule-draw {
+    transform-origin: left center;
+    animation: rule-draw 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  [dir='rtl'] .rule-draw {
+    transform-origin: right center;
+  }
+}

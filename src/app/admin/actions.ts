@@ -3,10 +3,16 @@
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 
-import { authenticate, createSession, destroySession, requireSession } from '@/lib/auth';
+import {
+  authenticate,
+  createSession,
+  destroySession,
+  requireAdmin,
+  requireSession,
+} from '@/lib/auth';
 import { deleteImages, readImageUrl, readImageUrls } from '@/lib/blob';
 import { prisma } from '@/lib/db';
-import { makeSlug, normalizeWhatsapp, parseList } from '@/lib/utils';
+import { isValidWhatsapp, makeSlug, parseList, toInternationalNumber } from '@/lib/utils';
 
 export type ActionState = { error?: string; success?: string } | null;
 
@@ -297,9 +303,16 @@ export async function saveSettingsAction(_prev: ActionState, form: FormData): Pr
   try {
     await requireSession();
 
-    const whatsappNumber = normalizeWhatsapp(text(form, 'whatsappNumber'));
-    if (whatsappNumber.length < 8) {
-      return { error: 'Enter a full WhatsApp number including the country code (e.g. 201234567890).' };
+    // Stored in international form so every wa.me link opens the chat, whatever
+    // shape the number was typed in.
+    const whatsappCountry = text(form, 'whatsappCountry').replace(/\D/g, '') || '20';
+    const whatsappNumber = toInternationalNumber(text(form, 'whatsappNumber'), whatsappCountry);
+
+    if (!isValidWhatsapp(whatsappNumber)) {
+      return {
+        error:
+          'That WhatsApp number does not look dialable. Enter it with the country code, for example 201012345678.',
+      };
     }
 
     const heroImage = readImageUrl(form, 'heroImage');
@@ -309,6 +322,7 @@ export async function saveSettingsAction(_prev: ActionState, form: FormData): Pr
       tagline: text(form, 'tagline') || "Men's Fashion & More",
       taglineAr: optional(form, 'taglineAr'),
       whatsappNumber,
+      whatsappCountry,
       whatsappMsg: text(form, 'whatsappMsg') || 'Hello ATREES 👋',
       whatsappMsgAr: optional(form, 'whatsappMsgAr'),
       phone: optional(form, 'phone'),
@@ -433,4 +447,134 @@ export async function resetViewsAction(form: FormData): Promise<void> {
   } catch (error) {
     console.error('[admin] reset views failed:', error);
   }
+}
+
+/* ---------------------------------------------------------- admin users */
+
+const MIN_PASSWORD = 8;
+
+function normaliseEmail(form: FormData, key = 'email') {
+  return text(form, key).toLowerCase();
+}
+
+/** Basic shape check. Delivery is what really proves an address, not a regex. */
+function looksLikeEmail(value: string) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+}
+
+/** Creates another admin account with a password the owner hands over. */
+export async function createAdminAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  try {
+    await requireAdmin();
+
+    const email = normaliseEmail(form);
+    const name = text(form, 'name') || 'Admin';
+    const password = text(form, 'password');
+    const confirm = text(form, 'confirmPassword');
+
+    if (!looksLikeEmail(email)) return { error: 'Enter a valid email address.' };
+    if (password.length < MIN_PASSWORD) {
+      return { error: `The password must be at least ${MIN_PASSWORD} characters.` };
+    }
+    if (password !== confirm) return { error: 'The two passwords do not match.' };
+
+    const existing = await prisma.adminUser.findUnique({ where: { email }, select: { id: true } });
+    if (existing) return { error: 'An admin with that email already exists.' };
+
+    const { hashPassword } = await import('@/lib/auth');
+    await prisma.adminUser.create({
+      data: { email, name, password: await hashPassword(password) },
+    });
+
+    revalidatePath('/admin/team');
+    return { success: `Admin account created for ${email}. Share the password with them.` };
+  } catch (error) {
+    return fail(error, 'Could not create the admin account.');
+  }
+}
+
+/** Renames an admin or moves them to a different email address. */
+export async function updateAdminAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  try {
+    await requireAdmin();
+
+    const id = text(form, 'id');
+    const email = normaliseEmail(form);
+    const name = text(form, 'name') || 'Admin';
+
+    if (!id) return { error: 'Missing account.' };
+    if (!looksLikeEmail(email)) return { error: 'Enter a valid email address.' };
+
+    const clash = await prisma.adminUser.findUnique({ where: { email }, select: { id: true } });
+    if (clash && clash.id !== id) return { error: 'Another admin already uses that email.' };
+
+    await prisma.adminUser.update({ where: { id }, data: { email, name } });
+
+    revalidatePath('/admin/team');
+    return { success: 'Account updated.' };
+  } catch (error) {
+    return fail(error, 'Could not update the account.');
+  }
+}
+
+/**
+ * Sets another admin's password. The owner types it, so they can pass it on;
+ * the recipient can change it later from Settings.
+ */
+export async function setAdminPasswordAction(
+  _prev: ActionState,
+  form: FormData,
+): Promise<ActionState> {
+  try {
+    await requireAdmin();
+
+    const id = text(form, 'id');
+    const password = text(form, 'password');
+    const confirm = text(form, 'confirmPassword');
+
+    if (!id) return { error: 'Missing account.' };
+    if (password.length < MIN_PASSWORD) {
+      return { error: `The password must be at least ${MIN_PASSWORD} characters.` };
+    }
+    if (password !== confirm) return { error: 'The two passwords do not match.' };
+
+    const target = await prisma.adminUser.findUnique({ where: { id }, select: { email: true } });
+    if (!target) return { error: 'That account no longer exists.' };
+
+    const { hashPassword } = await import('@/lib/auth');
+    await prisma.adminUser.update({
+      where: { id },
+      data: { password: await hashPassword(password) },
+    });
+
+    revalidatePath('/admin/team');
+    return { success: `New password set for ${target.email}.` };
+  } catch (error) {
+    return fail(error, 'Could not set the password.');
+  }
+}
+
+/**
+ * Removes an admin account.
+ *
+ * Two guards: you cannot remove yourself (that would lock you out mid-session),
+ * and the last remaining admin cannot be removed (that would lock everyone out
+ * with no way back in except a database edit).
+ */
+export async function deleteAdminAction(form: FormData): Promise<void> {
+  try {
+    const current = await requireAdmin();
+    const id = text(form, 'id');
+    if (!id || id === current.id) return;
+
+    const total = await prisma.adminUser.count();
+    if (total <= 1) return;
+
+    await prisma.adminUser.delete({ where: { id } });
+    revalidatePath('/admin/team');
+  } catch (error) {
+    console.error('[admin] delete admin failed:', error);
+  }
+
+  redirect('/admin/team');
 }

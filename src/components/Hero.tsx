@@ -23,13 +23,13 @@ export default async function Hero({ settings, stats }: Props) {
           fill
           priority
           sizes="100vw"
-          className="animate-[float-slow_14s_ease-in-out_infinite] object-cover object-center opacity-80"
+          className="hero-zoom object-cover object-center opacity-80"
         />
       ) : (
-        <div className="absolute inset-0 bg-forest-deep" />
+        <div className="hero-zoom absolute inset-0 bg-forest-deep" />
       )}
 
-      <div className="absolute inset-0 bg-hero-veil" />
+      <div className="absolute inset-0 animate-fade-in bg-hero-veil" />
 
       {/* Subtle brand grid texture */}
       <div
@@ -48,26 +48,26 @@ export default async function Hero({ settings, stats }: Props) {
             style={{ animationDelay: '80ms' }}
             className="flex animate-fade-up items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-forest-200"
           >
-            <span className="h-px w-10 bg-gold-500" />
+            <span className="rule-draw h-px w-10 bg-gold-500" style={{ animationDelay: '140ms' }} />
             {localized(settings.tagline, settings.taglineAr, locale)}
           </p>
 
           <h1
-            style={{ animationDelay: '200ms' }}
-            className="mt-6 animate-fade-up font-display text-4xl font-bold uppercase leading-[1.05] tracking-tight text-silver-50 sm:text-5xl lg:text-6xl xl:text-7xl"
+            style={{ animationDelay: '260ms' }}
+            className="hero-line mt-6 font-display text-4xl font-bold uppercase leading-[1.05] tracking-tight text-silver-50 sm:text-5xl lg:text-6xl xl:text-7xl"
           >
             {localized(settings.heroTitle, settings.heroTitleAr, locale)}
           </h1>
 
           <p
-            style={{ animationDelay: '340ms' }}
+            style={{ animationDelay: '620ms' }}
             className="mt-6 max-w-xl animate-fade-up text-base leading-relaxed text-silver-300 sm:text-lg"
           >
             {localized(settings.heroSubtitle, settings.heroSubtitleAr, locale)}
           </p>
 
           <div
-            style={{ animationDelay: '470ms' }}
+            style={{ animationDelay: '760ms' }}
             className="mt-10 flex animate-fade-up flex-col gap-3 sm:flex-row"
           >
             <Link href={settings.heroCtaLink || '/products'} className="btn-primary">
@@ -91,7 +91,7 @@ export default async function Hero({ settings, stats }: Props) {
 
           {stats && (stats.products > 0 || stats.categories > 0) ? (
             <dl
-              style={{ animationDelay: '620ms' }}
+              style={{ animationDelay: '900ms' }}
               className="mt-14 flex animate-fade-up flex-wrap gap-x-12 gap-y-6 border-t border-white/10 pt-8"
             >
               <div>

@@ -85,7 +85,7 @@ export default function Header({
         )}
       >
         <div className="container-page flex h-16 items-center justify-between gap-6 sm:h-20">
-          <Logo storeName={storeName} tagline={tagline} compact={scrolled} />
+          <Logo storeName={storeName} tagline={tagline} compact={scrolled} animate />
 
           <nav className="hidden items-center gap-8 lg:flex" aria-label={dict.nav.menu}>
             {nav.map((item) => (

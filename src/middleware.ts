@@ -11,6 +11,9 @@ export async function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const isLoginRoute = pathname === '/admin/login';
 
+  // Clears a stale cookie and redirects to the login page itself.
+  if (pathname === '/admin/revoked') return NextResponse.next();
+
   const token = request.cookies.get(SESSION_COOKIE)?.value;
   const session = token ? await verifySessionToken(token) : null;
 

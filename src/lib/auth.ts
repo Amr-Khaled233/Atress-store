@@ -50,6 +50,33 @@ export async function requireSession(): Promise<SessionPayload> {
   return session;
 }
 
+/**
+ * The signed-in admin, re-read from the database.
+ *
+ * The session cookie is a self-contained JWT, so it stays cryptographically
+ * valid until it expires even after the account behind it is deleted. Checking
+ * the row here means removing an admin revokes their access on the next
+ * request instead of hours later.
+ */
+export async function getCurrentAdmin() {
+  const session = await getSession();
+  if (!session) return null;
+
+  const admin = await prisma.adminUser.findUnique({
+    where: { id: session.sub },
+    select: { id: true, email: true, name: true, createdAt: true },
+  });
+
+  return admin;
+}
+
+/** Same as `getCurrentAdmin`, but throws for use inside server actions. */
+export async function requireAdmin() {
+  const admin = await getCurrentAdmin();
+  if (!admin) throw new Error('UNAUTHORIZED');
+  return admin;
+}
+
 /** Authenticates an admin by email + password. Returns null on bad credentials. */
 export async function authenticate(email: string, password: string) {
   const admin = await prisma.adminUser.findUnique({

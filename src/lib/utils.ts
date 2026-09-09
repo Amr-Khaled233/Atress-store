@@ -21,6 +21,43 @@ export function makeSlug(input: string) {
 }
 
 /** Digits-only phone number, safe to drop into a wa.me link. */
+/**
+ * Turns a number as people actually write it into the international form
+ * `wa.me` needs.
+ *
+ * WhatsApp only opens a chat when the link carries a full international number
+ * with no plus sign. A local number like `01012345678` opens the app on an
+ * empty screen instead, which is the usual reason a "WhatsApp button" appears
+ * to do nothing.
+ *
+ *   +20 101 234 5678  ->  201012345678
+ *   0020 1012345678   ->  201012345678
+ *   01012345678       ->  201012345678   (leading 0 swapped for the country code)
+ *   1012345678        ->  201012345678   (bare local number)
+ */
+export function toInternationalNumber(input: string, countryCode = '20') {
+  const cc = countryCode.replace(/\D/g, '') || '20';
+  let digits = input.replace(/\D/g, '');
+  if (digits === '') return '';
+
+  // International prefix written the long way.
+  if (digits.startsWith('00')) digits = digits.slice(2);
+
+  if (digits.startsWith(cc)) return digits;
+
+  // National format: a trunk "0" stands in for the country code.
+  if (digits.startsWith('0')) return cc + digits.slice(1);
+
+  // Anything short enough to be a local number gets the country code too.
+  // Longer values are assumed to already carry a different country's code.
+  return digits.length <= 10 ? cc + digits : digits;
+}
+
+/** A number is dialable when it has a country code and a subscriber number. */
+export function isValidWhatsapp(digits: string) {
+  return /^[1-9]\d{7,14}$/.test(digits);
+}
+
 export function normalizeWhatsapp(number: string) {
   return number.replace(/\D/g, '');
 }

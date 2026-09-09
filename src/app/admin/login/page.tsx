@@ -35,7 +35,7 @@ export default async function LoginPage({
 
       <div className="relative mx-auto w-full max-w-md">
         <div className="mb-8 flex justify-center">
-          <Logo variant="light" href="/" />
+          <Logo variant="light" href="/" animate />
         </div>
 
         <div className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-7 shadow-lift sm:p-9">

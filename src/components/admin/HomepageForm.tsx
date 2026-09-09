@@ -28,6 +28,7 @@ export default function HomepageForm({ settings, uploadsEnabled }: Props) {
       <input type="hidden" name="tagline" value={settings.tagline} />
       <input type="hidden" name="taglineAr" value={settings.taglineAr ?? ''} />
       <input type="hidden" name="whatsappNumber" value={settings.whatsappNumber} />
+      <input type="hidden" name="whatsappCountry" value={settings.whatsappCountry} />
       <input type="hidden" name="whatsappMsg" value={settings.whatsappMsg} />
       <input type="hidden" name="whatsappMsgAr" value={settings.whatsappMsgAr ?? ''} />
       <input type="hidden" name="phone" value={settings.phone ?? ''} />

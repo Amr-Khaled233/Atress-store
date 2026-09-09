@@ -6,6 +6,7 @@ export type SiteSettings = {
   tagline: string;
   taglineAr: string | null;
   whatsappNumber: string;
+  whatsappCountry: string;
   whatsappMsg: string;
   whatsappMsgAr: string | null;
   phone: string | null;
@@ -35,6 +36,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   tagline: "Men's Fashion & More",
   taglineAr: 'أزياء رجالية وأكثر',
   whatsappNumber: '201000000000',
+  whatsappCountry: '20',
   whatsappMsg: 'Hello ATREES 👋 I would like to ask about a product.',
   whatsappMsgAr: 'مرحباً ATREES 👋 حابب أسأل عن منتج.',
   phone: null,

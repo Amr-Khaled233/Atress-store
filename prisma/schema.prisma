@@ -92,6 +92,7 @@ model Settings {
   tagline        String   @default("Men's Fashion & More")
   taglineAr      String?
   whatsappNumber String   @default("201000000000")
+  whatsappCountry String  @default("20")
   whatsappMsg    String   @default("Hello ATREES 👋 I would like to ask about a product.")
   whatsappMsgAr  String?
   phone          String?

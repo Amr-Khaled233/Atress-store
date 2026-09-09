@@ -6,14 +6,17 @@ import { saveSettingsAction, type ActionState } from '@/app/admin/actions';
 import FormMessage from '@/components/admin/FormMessage';
 import SubmitButton from '@/components/admin/SubmitButton';
 import type { SiteSettings } from '@/lib/settings';
-import { normalizeWhatsapp } from '@/lib/utils';
+import { isValidWhatsapp, toInternationalNumber } from '@/lib/utils';
 
 export default function SettingsForm({ settings }: { settings: SiteSettings }) {
   const [state, formAction] = useActionState<ActionState, FormData>(saveSettingsAction, null);
   const [whatsapp, setWhatsapp] = useState(settings.whatsappNumber);
+  const [country, setCountry] = useState(settings.whatsappCountry);
   const [message, setMessage] = useState(settings.whatsappMsg);
 
-  const digits = normalizeWhatsapp(whatsapp);
+  // Mirrors exactly what the server will store, so the preview never lies.
+  const digits = toInternationalNumber(whatsapp, country);
+  const dialable = isValidWhatsapp(digits);
   const preview = `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 
   return (
@@ -45,21 +48,37 @@ export default function SettingsForm({ settings }: { settings: SiteSettings }) {
         <div className="grid gap-5 lg:grid-cols-2">
           <div>
             <label htmlFor="whatsappNumber" className="label">
-              WhatsApp number * (with country code, digits only)
+              WhatsApp number *
             </label>
-            <input
-              id="whatsappNumber"
-              name="whatsappNumber"
-              required
-              value={whatsapp}
-              onChange={(event) => setWhatsapp(event.target.value)}
-              placeholder="201234567890"
-              inputMode="tel"
-              className="input"
-            />
-            <p className="mt-1.5 text-[11px] text-silver-700 dark:text-silver-500">
-              Egypt example: 20 + 1012345678 → <code>201012345678</code>. No “+”, spaces or dashes
-              needed. They are stripped automatically.
+            <div className="flex gap-2">
+              <div className="w-24 shrink-0">
+                <div className="flex items-center border border-silver-400 bg-white ps-2.5 dark:border-white/15 dark:bg-gunmetal-950">
+                  <span className="text-sm text-silver-600 dark:text-silver-500">+</span>
+                  <input
+                    id="whatsappCountry"
+                    name="whatsappCountry"
+                    value={country}
+                    onChange={(event) => setCountry(event.target.value)}
+                    inputMode="numeric"
+                    aria-label="Country code"
+                    className="w-full border-0 bg-transparent px-1.5 py-2.5 text-sm text-gunmetal-900 focus:outline-none dark:text-silver-100"
+                  />
+                </div>
+              </div>
+              <input
+                id="whatsappNumber"
+                name="whatsappNumber"
+                required
+                value={whatsapp}
+                onChange={(event) => setWhatsapp(event.target.value)}
+                placeholder="01012345678"
+                inputMode="tel"
+                className="input"
+              />
+            </div>
+            <p className="mt-1.5 text-[11px] leading-relaxed text-silver-700 dark:text-silver-500">
+              Type the number however you like. A leading 0 is swapped for the country code, and
+              spaces, dashes and “+” are removed. Egypt is 20, Saudi Arabia 966, the UAE 971.
             </p>
           </div>
 
@@ -99,10 +118,13 @@ export default function SettingsForm({ settings }: { settings: SiteSettings }) {
           <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-gunmetal-600 dark:text-silver-400">
             Link preview
           </p>
-          <p className="mt-2 break-all text-xs text-gunmetal-700 dark:text-silver-300">{preview}</p>
-          {digits.length < 8 ? (
+          <p className="mt-2 text-sm font-semibold text-gunmetal-900 dark:text-silver-50">
+            +{digits}
+          </p>
+          <p className="mt-1 break-all text-xs text-gunmetal-700 dark:text-silver-300">{preview}</p>
+          {!dialable ? (
             <p className="mt-2 text-xs font-medium text-red-700">
-              This number looks too short. Include the country code.
+              That is not a dialable number yet. Check the country code and the number.
             </p>
           ) : (
             <a
@@ -111,7 +133,7 @@ export default function SettingsForm({ settings }: { settings: SiteSettings }) {
               rel="noopener noreferrer"
               className="btn-whatsapp btn-sm mt-3"
             >
-              Test this link
+              Open this chat to test it
             </a>
           )}
         </div>
