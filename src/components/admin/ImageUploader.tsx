@@ -28,6 +28,18 @@ type Failure = { name: string; message: string };
 const MAX_BYTES = 12 * 1024 * 1024;
 
 /**
+ * Turns the upload library errors into something an admin can act on.
+ * The two that actually happen are a store created with private access, and a
+ * refused token request (signed out, or no store connected at all).
+ */
+function uploadError(error: unknown, t: { privateStore: string; tokenRefused: string; failed: string }) {
+  const message = error instanceof Error ? error.message : String(error);
+  if (/private/i.test(message)) return t.privateStore;
+  if (/client token/i.test(message)) return t.tokenRefused;
+  return message || t.failed;
+}
+
+/**
  * Uploads images straight from the browser to Vercel Blob, then posts the
  * resulting URLs with the form. Keeping the bytes out of the server action
  * avoids the 4.5 MB serverless request-body limit.
@@ -91,10 +103,7 @@ export default function ImageUploader({
           multiple ? [...current, { url: blob.url, name: file.name }] : [{ url: blob.url, name: file.name }],
         );
       } catch (error) {
-        setFailures((current) => [
-          ...current,
-          { name: file.name, message: error instanceof Error ? error.message : t.failed },
-        ]);
+        setFailures((current) => [...current, { name: file.name, message: uploadError(error, t) }]);
       } finally {
         setPending((current) => current.filter((name) => name !== file.name));
       }
