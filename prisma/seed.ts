@@ -238,14 +238,23 @@ async function main() {
       id: 'settings',
       storeName: 'ATREES',
       tagline: "Men's Fashion & More",
+      taglineAr: "أزياء رجالية وأكثر",
       whatsappNumber: process.env.WHATSAPP_NUMBER ?? '201000000000',
       whatsappMsg: 'Hello ATREES 👋 I would like to ask about a product.',
+      whatsappMsgAr: 'مرحباً ATREES 👋 حابب أسأل عن منتج.',
       heroTitle: 'Elevate Your Everyday Style',
+      heroTitleAr: 'ارتقِ بأناقتك اليومية',
       heroSubtitle:
         'Premium menswear built from honest fabrics and cut to fit — browse the collection and order in one message.',
+      heroSubtitleAr:
+        'أزياء رجالية فاخرة من خامات صادقة وبقصّات مضبوطة — تصفح المجموعة واطلب برسالة واحدة.',
+      heroCtaTextAr: 'تسوق المجموعة',
       aboutTitle: 'Crafted for the Modern Man',
+      aboutTitleAr: 'مصنوعة للرجل العصري',
       aboutText:
         'ATREES brings together timeless tailoring and contemporary streetwear — pieces built from honest fabrics, cut to fit, and made to last well beyond the season.',
+      aboutTextAr:
+        'ATREES بتجمع بين الأناقة الكلاسيكية وروح الستريت وير العصرية — قطع من خامات صادقة، بقصّات مضبوطة، ومصنوعة لتدوم أكثر من موسم.',
     },
   });
   console.log('  ✔ settings');

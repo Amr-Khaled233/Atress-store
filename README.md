@@ -25,6 +25,7 @@ ready to deploy on **Vercel**.
 - **Floating WhatsApp button** on every storefront page, opening a chat with the number set in the
   dashboard. Product pages pre-fill the message with the product name and price.
 - Fully **responsive** (mobile drawer nav, mobile filter sheet, responsive tables).
+- **Bilingual (English / Arabic) with full RTL**, and a **light / dark theme** — both switchable from the header.
 - SEO: per-page metadata, Open Graph, `robots.txt`, and `Product` JSON-LD on product pages.
 
 ### Admin dashboard (`/admin`)
@@ -46,6 +47,33 @@ ready to deploy on **Vercel**.
   a system-status panel.
 - **Dashboard** — product / category / view totals, most-viewed and recently-added lists, quick
   actions.
+
+### Languages — English & Arabic
+
+The whole storefront ships in both languages, with a switch in the header (and in the mobile
+drawer). Picking a language sets a cookie, so the **server** renders the right language and the
+right text direction on the very next request — no flash of the wrong language, and the choice
+survives a reload.
+
+- `<html lang dir>` flips to `ar` / `rtl`, and the layout mirrors automatically.
+- UI copy lives in one place: `src/lib/i18n/dictionaries.ts`.
+- **Catalogue content is bilingual too.** Products and categories have an Arabic name and an Arabic
+  description, and the hero, about block, tagline and WhatsApp message each have an Arabic version —
+  all editable in the dashboard. Anything left empty falls back to the English text, so a
+  half-translated catalogue still reads correctly.
+- The WhatsApp enquiry message is composed in the visitor's language, using the Arabic product name.
+
+### Dark mode
+
+A light/dark switch sits next to the language switch. The choice is stored per browser and defaults
+to the visitor's system preference. A tiny inline script applies the theme before the first paint,
+so there is no white flash on load.
+
+### Motion
+
+Sections and product cards fade in as they scroll into view, the hero staggers in, cards lift on
+hover, and primary buttons catch a light sweep. Everything is wrapped so that a visitor with
+"reduce motion" enabled in their OS gets the content immediately, with no animation.
 
 ### How the view counter works
 
@@ -78,7 +106,8 @@ Then fill in `.env`:
 | `DIRECT_URL` | yes | Direct (non-pooled) connection for migrations / `db push` |
 | `AUTH_SECRET` | yes | Signs the admin session cookie — 32+ random characters |
 | `BLOB_READ_WRITE_TOKEN` | for uploads | Vercel Blob store token; without it image uploads are disabled (everything else works) |
-| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | for seeding | Credentials for the first admin account |
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | local only | Credentials the seed gives the first admin account — needed on your machine, **not** on Vercel |
+| `WHATSAPP_NUMBER` | optional | WhatsApp number the seed writes into settings (changeable later in the dashboard) |
 
 Generate a secret with:
 
@@ -134,7 +163,11 @@ automatically.
 
 ### 4. Add the remaining environment variables
 
-`AUTH_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` — for Production (and Preview, if you use it).
+Only **`AUTH_SECRET`** has to be added by hand (Production, and Preview if you use it) — `DATABASE_URL`,
+`DIRECT_URL` come from step 2 and `BLOB_READ_WRITE_TOKEN` from step 3.
+
+`ADMIN_EMAIL` / `ADMIN_PASSWORD` are **not** needed on Vercel: the seed runs from your own machine.
+Adding them to the dashboard would put your admin password in the project settings for no benefit.
 
 ### 5. Create the tables and the first admin
 
@@ -202,7 +235,10 @@ Brand colours are defined once in `tailwind.config.ts`:
 - `gold` — a restrained accent for discounts and rules
 
 Typography is sharp and bold: **Oswald** for display headings (uppercase, wide tracking), **Inter**
-for body copy, **Cairo** for Arabic. Reusable classes (`.btn-primary`, `.card`, `.input`, `.badge`,
+for body copy, **Cairo** for Arabic (used automatically when the site is in Arabic).
+
+Dark mode is class-based (`darkMode: "class"` in `tailwind.config.ts`): components carry `dark:`
+variants and the theme is toggled by a `dark` class on `<html>`. Reusable classes (`.btn-primary`, `.card`, `.input`, `.badge`,
 `.eyebrow`, …) live in `src/app/globals.css`.
 
 ### The logo

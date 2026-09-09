@@ -38,7 +38,7 @@ export default function SectionHeading({
         <h2
           className={cn(
             'mt-2 font-display text-2xl font-bold uppercase tracking-wide sm:text-3xl lg:text-4xl',
-            invert ? 'text-silver-50' : 'text-gunmetal-900',
+            invert ? 'text-silver-50' : 'text-gunmetal-900 dark:text-silver-50',
           )}
         >
           {title}
@@ -48,7 +48,7 @@ export default function SectionHeading({
           <p
             className={cn(
               'mt-4 max-w-xl text-sm leading-relaxed',
-              invert ? 'text-silver-400' : 'text-gunmetal-600',
+              invert ? 'text-silver-400' : 'text-gunmetal-600 dark:text-silver-400',
             )}
           >
             {description}
@@ -61,7 +61,7 @@ export default function SectionHeading({
           href={href}
           className={cn(
             'link-underline shrink-0 text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors',
-            invert ? 'text-silver-200 hover:text-white' : 'text-forest-700 hover:text-forest-900',
+            invert ? 'text-silver-200 hover:text-white' : 'text-forest-700 dark:text-forest-300 hover:text-forest-900',
           )}
         >
           {linkLabel} →

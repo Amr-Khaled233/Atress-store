@@ -3,6 +3,8 @@ import type { Metadata } from 'next';
 import CategoryCard from '@/components/CategoryCard';
 import EmptyState from '@/components/EmptyState';
 import PageHeader from '@/components/PageHeader';
+import { localized } from '@/lib/i18n/content';
+import { getI18n } from '@/lib/i18n/server';
 import { getCategories } from '@/lib/queries';
 
 export const dynamic = 'force-dynamic';
@@ -13,34 +15,37 @@ export const metadata: Metadata = {
 };
 
 export default async function CategoriesPage() {
-  const categories = await getCategories();
+  const [categories, { dict, locale }] = await Promise.all([getCategories(), getI18n()]);
 
   return (
     <>
       <PageHeader
-        eyebrow="Collections"
-        title="Shop by Category"
-        description="Pick a collection to see everything inside it."
-        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Categories' }]}
+        eyebrow={dict.categories.eyebrow}
+        title={dict.categories.title}
+        description={dict.categories.description}
+        breadcrumbs={[
+          { label: dict.breadcrumb.home, href: '/' },
+          { label: dict.breadcrumb.categories },
+        ]}
       />
 
       <section className="container-page py-14">
         {categories.length === 0 ? (
           <EmptyState
-            title="No categories yet"
-            description="Categories added from the admin dashboard will show up here."
+            title={dict.categories.emptyTitle}
+            description={dict.categories.emptyText}
             actionHref="/products"
-            actionLabel="Browse all products"
+            actionLabel={dict.categories.emptyAction}
           />
         ) : (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {categories.map((category, index) => (
               <CategoryCard
                 key={category.id}
-                name={category.name}
+                name={localized(category.name, category.nameAr, locale)}
                 slug={category.slug}
                 image={category.image}
-                description={category.description}
+                description={localized(category.description, category.descriptionAr, locale)}
                 count={category._count.products}
                 priority={index < 3}
               />

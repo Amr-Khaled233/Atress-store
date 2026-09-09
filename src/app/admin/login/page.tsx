@@ -38,9 +38,9 @@ export default async function LoginPage({
           <Logo variant="light" href="/" />
         </div>
 
-        <div className="border border-silver-300 bg-white p-7 shadow-lift sm:p-9">
+        <div className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-7 shadow-lift sm:p-9">
           <h1 className="font-display text-2xl font-bold uppercase tracking-wide">Admin sign in</h1>
-          <p className="mt-2 text-sm text-gunmetal-600">
+          <p className="mt-2 text-sm text-gunmetal-600 dark:text-silver-400">
             Sign in to manage products, categories and analytics.
           </p>
 
@@ -49,18 +49,18 @@ export default async function LoginPage({
           </div>
 
           {admins === -1 ? (
-            <div className="mt-6 border-l-2 border-gold-500 bg-gold-400/10 px-4 py-3 text-xs leading-relaxed text-gunmetal-700">
+            <div className="mt-6 border-l-2 border-gold-500 bg-gold-400/10 px-4 py-3 text-xs leading-relaxed text-gunmetal-700 dark:text-silver-300">
               <strong className="font-semibold">Database not connected.</strong> Add{' '}
-              <code className="bg-silver-200 px-1">DATABASE_URL</code> to your environment, then run{' '}
-              <code className="bg-silver-200 px-1">npm run db:push</code> and{' '}
-              <code className="bg-silver-200 px-1">npm run db:seed</code>.
+              <code className="bg-silver-200 dark:bg-gunmetal-800 px-1">DATABASE_URL</code> to your environment, then run{' '}
+              <code className="bg-silver-200 dark:bg-gunmetal-800 px-1">npm run db:push</code> and{' '}
+              <code className="bg-silver-200 dark:bg-gunmetal-800 px-1">npm run db:seed</code>.
             </div>
           ) : admins === 0 ? (
-            <div className="mt-6 border-l-2 border-gold-500 bg-gold-400/10 px-4 py-3 text-xs leading-relaxed text-gunmetal-700">
+            <div className="mt-6 border-l-2 border-gold-500 bg-gold-400/10 px-4 py-3 text-xs leading-relaxed text-gunmetal-700 dark:text-silver-300">
               <strong className="font-semibold">No admin account yet.</strong> Run{' '}
-              <code className="bg-silver-200 px-1">npm run db:seed</code> to create the first admin
-              from <code className="bg-silver-200 px-1">ADMIN_EMAIL</code> /{' '}
-              <code className="bg-silver-200 px-1">ADMIN_PASSWORD</code>.
+              <code className="bg-silver-200 dark:bg-gunmetal-800 px-1">npm run db:seed</code> to create the first admin
+              from <code className="bg-silver-200 dark:bg-gunmetal-800 px-1">ADMIN_EMAIL</code> /{' '}
+              <code className="bg-silver-200 dark:bg-gunmetal-800 px-1">ADMIN_PASSWORD</code>.
             </div>
           ) : null}
         </div>

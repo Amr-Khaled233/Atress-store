@@ -1,6 +1,10 @@
 import type { Metadata, Viewport } from 'next';
 import { Cairo, Inter, Oswald } from 'next/font/google';
 
+import LocaleProvider from '@/components/LocaleProvider';
+import ThemeScript from '@/components/ThemeScript';
+import { getI18n } from '@/lib/i18n/server';
+
 import './globals.css';
 
 const inter = Inter({
@@ -56,10 +60,24 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const { locale, dir } = await getI18n();
+
   return (
-    <html lang="en" className={`${inter.variable} ${oswald.variable} ${cairo.variable}`}>
-      <body>{children}</body>
+    <html
+      lang={locale}
+      dir={dir}
+      suppressHydrationWarning
+      className={`${inter.variable} ${oswald.variable} ${cairo.variable} ${
+        locale === 'ar' ? 'font-arabic' : ''
+      }`}
+    >
+      <head>
+        <ThemeScript />
+      </head>
+      <body>
+        <LocaleProvider locale={locale}>{children}</LocaleProvider>
+      </body>
     </html>
   );
 }

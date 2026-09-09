@@ -4,8 +4,10 @@ export type SiteSettings = {
   id: string;
   storeName: string;
   tagline: string;
+  taglineAr: string | null;
   whatsappNumber: string;
   whatsappMsg: string;
+  whatsappMsgAr: string | null;
   phone: string | null;
   email: string | null;
   address: string | null;
@@ -13,12 +15,17 @@ export type SiteSettings = {
   instagram: string | null;
   tiktok: string | null;
   heroTitle: string;
+  heroTitleAr: string | null;
   heroSubtitle: string;
+  heroSubtitleAr: string | null;
   heroImage: string | null;
   heroCtaText: string;
+  heroCtaTextAr: string | null;
   heroCtaLink: string;
   aboutTitle: string;
+  aboutTitleAr: string | null;
   aboutText: string;
+  aboutTextAr: string | null;
   currency: string;
 };
 
@@ -26,8 +33,10 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   id: 'settings',
   storeName: 'ATREES',
   tagline: "Men's Fashion & More",
+  taglineAr: 'أزياء رجالية وأكثر',
   whatsappNumber: '201000000000',
   whatsappMsg: 'Hello ATREES 👋 I would like to ask about a product.',
+  whatsappMsgAr: 'مرحباً ATREES 👋 حابب أسأل عن منتج.',
   phone: null,
   email: null,
   address: null,
@@ -35,13 +44,19 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   instagram: null,
   tiktok: null,
   heroTitle: 'Elevate Your Everyday Style',
+  heroTitleAr: 'ارتقِ بأناقتك اليومية',
   heroSubtitle: 'Premium menswear, curated for the modern gentleman.',
+  heroSubtitleAr: 'أزياء رجالية فاخرة مختارة بعناية للرجل العصري.',
   heroImage: null,
   heroCtaText: 'Shop the Collection',
+  heroCtaTextAr: 'تسوق المجموعة',
   heroCtaLink: '/products',
   aboutTitle: 'Crafted for the Modern Man',
+  aboutTitleAr: 'مصنوعة للرجل العصري',
   aboutText:
     'ATREES brings together timeless tailoring and contemporary streetwear — pieces built from honest fabrics, cut to fit, and made to last well beyond the season.',
+  aboutTextAr:
+    'ATREES بتجمع بين الأناقة الكلاسيكية وروح الستريت وير العصرية — قطع من خامات صادقة، بقصّات مضبوطة، ومصنوعة لتدوم أكثر من موسم.',
   currency: 'EGP',
 };
 

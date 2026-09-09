@@ -57,7 +57,7 @@ export default function PasswordForm() {
         </div>
       </div>
 
-      <p className="text-[11px] text-silver-700">At least 8 characters.</p>
+      <p className="text-[11px] text-silver-700 dark:text-silver-500">At least 8 characters.</p>
 
       <div className="flex justify-end">
         <SubmitButton variant="dark" pendingLabel="Updating…">

@@ -121,7 +121,7 @@ export default async function AnalyticsPage() {
           <h1 className="font-display text-2xl font-bold uppercase tracking-wide sm:text-3xl">
             Analytics
           </h1>
-          <p className="mt-2 text-sm text-gunmetal-600">
+          <p className="mt-2 text-sm text-gunmetal-600 dark:text-silver-400">
             Every product page visit is counted individually and ranked below.
           </p>
         </div>
@@ -139,11 +139,11 @@ export default async function AnalyticsPage() {
       {/* Summary */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((stat) => (
-          <div key={stat.label} className="border border-silver-300 bg-white p-5 shadow-card">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-silver-700">
+          <div key={stat.label} className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-silver-700 dark:text-silver-500">
               {stat.label}
             </p>
-            <p className="mt-3 font-display text-3xl font-bold text-gunmetal-900">
+            <p className="mt-3 font-display text-3xl font-bold text-gunmetal-900 dark:text-silver-50">
               {stat.value.toLocaleString('en-US')}
             </p>
           </div>
@@ -151,12 +151,12 @@ export default async function AnalyticsPage() {
       </div>
 
       {/* Trend */}
-      <section className="border border-silver-300 bg-white p-5 shadow-card sm:p-6">
+      <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card sm:p-6">
         <div className="mb-6 flex items-baseline justify-between">
           <h2 className="font-display text-sm uppercase tracking-[0.16em]">
             Views · last {RANGE_DAYS} days
           </h2>
-          <p className="text-xs text-silver-700">
+          <p className="text-xs text-silver-700 dark:text-silver-500">
             Average {average} views per viewed product
           </p>
         </div>
@@ -181,26 +181,26 @@ export default async function AnalyticsPage() {
           ))}
         </div>
         {data.totalViews === 0 ? (
-          <p className="mt-4 text-center text-xs text-silver-700">
+          <p className="mt-4 text-center text-xs text-silver-700 dark:text-silver-500">
             No views recorded yet — the chart fills in as visitors browse your products.
           </p>
         ) : null}
       </section>
 
       {/* Ranking table */}
-      <section className="border border-silver-300 bg-white shadow-card">
-        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-silver-300 px-5 py-4">
+      <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 shadow-card">
+        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-silver-300 dark:border-white/10 px-5 py-4">
           <h2 className="font-display text-sm uppercase tracking-[0.16em]">
             Product views · most to least
           </h2>
-          <p className="text-xs text-silver-700">
+          <p className="text-xs text-silver-700 dark:text-silver-500">
             {viewed.length} of {data.productCount} products viewed
           </p>
         </header>
 
         {data.rows.length === 0 ? (
           <div className="px-5 py-16 text-center">
-            <p className="text-sm text-gunmetal-600">No products to report on yet.</p>
+            <p className="text-sm text-gunmetal-600 dark:text-silver-400">No products to report on yet.</p>
             <Link href="/admin/products/new" className="btn-primary btn-sm mt-5">
               Add a product
             </Link>
@@ -208,8 +208,8 @@ export default async function AnalyticsPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="border-b border-silver-300 bg-silver-100">
-                <tr className="text-left text-[10px] uppercase tracking-[0.14em] text-gunmetal-600">
+              <thead className="border-b border-silver-300 dark:border-white/10 bg-silver-100 dark:bg-gunmetal-950">
+                <tr className="text-left text-[10px] uppercase tracking-[0.14em] text-gunmetal-600 dark:text-silver-400">
                   <th className="px-4 py-3 font-semibold">#</th>
                   <th className="px-4 py-3 font-semibold">Product</th>
                   <th className="hidden px-4 py-3 font-semibold sm:table-cell">Category</th>
@@ -219,7 +219,7 @@ export default async function AnalyticsPage() {
                   <th className="px-4 py-3 text-right font-semibold">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-silver-200">
+              <tbody className="divide-y divide-silver-200 dark:divide-white/10">
                 {data.rows.map((row, index) => (
                   <tr key={row.id} className="transition-colors hover:bg-silver-50">
                     <td className="px-4 py-3">
@@ -227,7 +227,7 @@ export default async function AnalyticsPage() {
                         className={
                           index < 3
                             ? 'flex h-7 w-7 items-center justify-center bg-forest-700 font-display text-xs font-bold text-silver-50'
-                            : 'flex h-7 w-7 items-center justify-center font-display text-xs font-bold text-silver-600'
+                            : 'flex h-7 w-7 items-center justify-center font-display text-xs font-bold text-silver-600 dark:text-silver-500'
                         }
                       >
                         {index + 1}
@@ -235,7 +235,7 @@ export default async function AnalyticsPage() {
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
-                        <div className="relative h-12 w-10 shrink-0 overflow-hidden bg-silver-200">
+                        <div className="relative h-12 w-10 shrink-0 overflow-hidden bg-silver-200 dark:bg-gunmetal-800">
                           <Image
                             src={productImage(row.images)}
                             alt=""
@@ -248,7 +248,7 @@ export default async function AnalyticsPage() {
                           <Link
                             href={`/product/${row.slug}`}
                             target="_blank"
-                            className="block max-w-56 truncate font-medium text-gunmetal-900 hover:text-forest-700"
+                            className="block max-w-56 truncate font-medium text-gunmetal-900 dark:text-silver-50 hover:text-forest-700"
                           >
                             {row.name}
                           </Link>
@@ -260,20 +260,20 @@ export default async function AnalyticsPage() {
                         </div>
                       </div>
                     </td>
-                    <td className="hidden px-4 py-3 text-gunmetal-700 sm:table-cell">
+                    <td className="hidden px-4 py-3 text-gunmetal-700 dark:text-silver-300 sm:table-cell">
                       {row.category?.name ?? '—'}
                     </td>
-                    <td className="hidden px-4 py-3 text-forest-700 md:table-cell">
+                    <td className="hidden px-4 py-3 text-forest-700 dark:text-forest-300 md:table-cell">
                       {formatPrice(String(row.price), row.currency)}
                     </td>
                     <td className="px-4 py-3 text-right">
-                      <span className="font-display text-lg font-bold text-gunmetal-900">
+                      <span className="font-display text-lg font-bold text-gunmetal-900 dark:text-silver-50">
                         {row.views}
                       </span>
                     </td>
                     <td className="hidden px-4 py-3 lg:table-cell">
                       <div className="flex items-center gap-2">
-                        <div className="h-1.5 w-28 bg-silver-200">
+                        <div className="h-1.5 w-28 bg-silver-200 dark:bg-gunmetal-800">
                           <div
                             className="h-1.5 bg-forest-600"
                             style={{
@@ -281,7 +281,7 @@ export default async function AnalyticsPage() {
                             }}
                           />
                         </div>
-                        <span className="text-[11px] text-silver-700">
+                        <span className="text-[11px] text-silver-700 dark:text-silver-500">
                           {data.totalViews > 0
                             ? `${Math.round((row.views / data.totalViews) * 100)}%`
                             : '0%'}
@@ -292,7 +292,7 @@ export default async function AnalyticsPage() {
                       <div className="flex items-center justify-end gap-2">
                         <Link
                           href={`/admin/products/${row.id}/edit`}
-                          className="text-[11px] uppercase tracking-[0.12em] text-forest-700 underline hover:text-forest-900"
+                          className="text-[11px] uppercase tracking-[0.12em] text-forest-700 dark:text-forest-300 underline hover:text-forest-900"
                         >
                           Edit
                         </Link>

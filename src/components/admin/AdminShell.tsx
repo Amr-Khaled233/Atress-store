@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 import { LogoMark } from '@/components/Logo';
+import ThemeToggle from '@/components/ThemeToggle';
 import { cn } from '@/lib/utils';
 
 type Props = {
@@ -128,7 +129,7 @@ export default function AdminShell({ admin, storeName, logout, children }: Props
   );
 
   return (
-    <div className="min-h-screen bg-silver-100">
+    <div className="min-h-screen bg-silver-100 dark:bg-gunmetal-950">
       {/* Desktop sidebar */}
       <aside className="fixed inset-y-0 left-0 hidden w-64 lg:block">{sidebar}</aside>
 
@@ -142,22 +143,23 @@ export default function AdminShell({ admin, storeName, logout, children }: Props
 
       <div className="lg:pl-64">
         {/* Topbar */}
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b border-silver-300 bg-silver-50/95 px-4 backdrop-blur sm:px-6">
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b border-silver-300 bg-silver-50/95 px-4 backdrop-blur dark:border-white/10 dark:bg-gunmetal-950/95 sm:px-6">
           <button
             type="button"
             onClick={() => setOpen(true)}
             aria-label="Open admin menu"
-            className="flex h-10 w-10 items-center justify-center border border-silver-400 lg:hidden"
+            className="flex h-10 w-10 items-center justify-center border border-silver-400 dark:border-white/15 lg:hidden"
           >
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M3 6h18M3 12h18M3 18h18" strokeLinecap="round" />
             </svg>
           </button>
 
-          <p className="flex-1 truncate font-display text-sm uppercase tracking-[0.18em] text-gunmetal-800">
+          <p className="flex-1 truncate font-display text-sm uppercase tracking-[0.18em] text-gunmetal-800 dark:text-silver-100">
             {NAV.find((item) => isActive(item.href, item.exact))?.label ?? 'Admin'}
           </p>
 
+          <ThemeToggle className="h-10 w-10" />
           <Link href="/" target="_blank" className="btn-outline btn-sm hidden sm:inline-flex">
             View store
           </Link>

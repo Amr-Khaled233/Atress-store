@@ -7,6 +7,7 @@ import type { Config } from 'tailwindcss';
  *  - silver: metallic silver (surfaces & backgrounds)
  */
 const config: Config = {
+  darkMode: "class",
   content: ['./src/**/*.{ts,tsx,mdx}'],
   theme: {
     extend: {

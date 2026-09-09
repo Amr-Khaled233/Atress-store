@@ -29,19 +29,19 @@ export default async function EditCategoryPage({ params }: { params: Promise<{ i
         <div>
           <Link
             href="/admin/categories"
-            className="text-[11px] uppercase tracking-[0.14em] text-gunmetal-500 hover:text-forest-700"
+            className="text-[11px] uppercase tracking-[0.14em] text-gunmetal-500 dark:text-silver-500 hover:text-forest-700"
           >
             ← Back to categories
           </Link>
           <h1 className="mt-3 font-display text-2xl font-bold uppercase tracking-wide sm:text-3xl">
             Edit category
           </h1>
-          <p className="mt-2 text-sm text-gunmetal-600">
+          <p className="mt-2 text-sm text-gunmetal-600 dark:text-silver-400">
             {category._count.products} {category._count.products === 1 ? 'product' : 'products'} ·{' '}
             <Link
               href={`/category/${category.slug}`}
               target="_blank"
-              className="text-forest-700 underline hover:text-forest-900"
+              className="text-forest-700 dark:text-forest-300 underline hover:text-forest-900"
             >
               view on store
             </Link>
@@ -67,6 +67,7 @@ export default async function EditCategoryPage({ params }: { params: Promise<{ i
           name: category.name,
           nameAr: category.nameAr,
           description: category.description,
+          descriptionAr: category.descriptionAr,
           image: category.image,
           featured: category.featured,
           sortOrder: category.sortOrder,

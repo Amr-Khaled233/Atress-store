@@ -4,7 +4,10 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
+import LanguageToggle from '@/components/LanguageToggle';
+import { useI18n } from '@/components/LocaleProvider';
 import Logo from '@/components/Logo';
+import ThemeToggle from '@/components/ThemeToggle';
 import { cn, whatsappLink } from '@/lib/utils';
 
 export type NavCategory = { name: string; slug: string };
@@ -17,14 +20,6 @@ type HeaderProps = {
   whatsappMsg: string;
 };
 
-const NAV = [
-  { href: '/', label: 'Home' },
-  { href: '/categories', label: 'Categories' },
-  { href: '/products', label: 'All Products' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
-];
-
 export default function Header({
   storeName,
   tagline,
@@ -32,9 +27,18 @@ export default function Header({
   whatsappNumber,
   whatsappMsg,
 }: HeaderProps) {
+  const { dict } = useI18n();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  const nav = [
+    { href: '/', label: dict.nav.home },
+    { href: '/categories', label: dict.nav.categories },
+    { href: '/products', label: dict.nav.products },
+    { href: '/about', label: dict.nav.about },
+    { href: '/contact', label: dict.nav.contact },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -60,14 +64,14 @@ export default function Header({
       {/* Announcement strip */}
       <div className="bg-gunmetal-950 text-silver-300">
         <div className="container-page flex h-9 items-center justify-between gap-4 text-[10px] font-medium uppercase tracking-[0.2em]">
-          <p className="truncate">Free style advice on WhatsApp · Nationwide delivery</p>
+          <p className="truncate">{dict.nav.announcement}</p>
           <a
             href={whatsappLink(whatsappNumber, whatsappMsg)}
             target="_blank"
             rel="noopener noreferrer"
             className="hidden shrink-0 text-forest-200 transition-colors hover:text-silver-50 sm:block"
           >
-            Order on WhatsApp
+            {dict.nav.orderOnWhatsapp}
           </a>
         </div>
       </div>
@@ -76,23 +80,23 @@ export default function Header({
         className={cn(
           'sticky top-0 z-40 border-b transition-all duration-300',
           scrolled
-            ? 'border-silver-300 bg-silver-50/95 shadow-card backdrop-blur-md'
-            : 'border-transparent bg-silver-50',
+            ? 'border-silver-300 bg-silver-50/95 shadow-card backdrop-blur-md dark:border-white/10 dark:bg-gunmetal-950/95'
+            : 'border-transparent bg-silver-50 dark:bg-gunmetal-950',
         )}
       >
         <div className="container-page flex h-16 items-center justify-between gap-6 sm:h-20">
           <Logo storeName={storeName} tagline={tagline} compact={scrolled} />
 
-          <nav className="hidden items-center gap-8 lg:flex" aria-label="Main">
-            {NAV.map((item) => (
+          <nav className="hidden items-center gap-8 lg:flex" aria-label={dict.nav.menu}>
+            {nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  'link-underline text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors',
+                  'link-sweep text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors',
                   isActive(item.href)
-                    ? 'text-forest-700 after:w-full'
-                    : 'text-gunmetal-600 hover:text-gunmetal-900',
+                    ? 'text-forest-700 after:w-full dark:text-forest-300'
+                    : 'text-gunmetal-600 hover:text-gunmetal-900 dark:text-silver-400 dark:hover:text-silver-50',
                 )}
               >
                 {item.label}
@@ -101,18 +105,20 @@ export default function Header({
           </nav>
 
           <div className="flex items-center gap-2">
+            <LanguageToggle />
+            <ThemeToggle />
             <Link href="/products" className="hidden btn-primary btn-sm lg:inline-flex">
-              Shop Now
+              {dict.nav.shopNow}
             </Link>
 
             <button
               type="button"
               onClick={() => setOpen((value) => !value)}
-              aria-label={open ? 'Close menu' : 'Open menu'}
+              aria-label={open ? dict.nav.closeMenu : dict.nav.openMenu}
               aria-expanded={open}
-              className="flex h-11 w-11 items-center justify-center border border-silver-400 text-gunmetal-900 transition-colors hover:border-forest-600 hover:text-forest-700 lg:hidden"
+              className="flex h-11 w-11 items-center justify-center border border-silver-400 text-gunmetal-900 transition-colors hover:border-forest-600 hover:text-forest-700 dark:border-white/15 dark:text-silver-100 lg:hidden"
             >
-              <span className="sr-only">Menu</span>
+              <span className="sr-only">{dict.nav.menu}</span>
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
                 {open ? (
                   <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
@@ -126,7 +132,7 @@ export default function Header({
 
         {/* Desktop category bar */}
         {categories.length > 0 ? (
-          <div className="hidden border-t border-silver-200 bg-white lg:block">
+          <div className="hidden border-t border-silver-200 bg-white dark:border-white/10 dark:bg-gunmetal-900 lg:block">
             <div className="container-page flex h-11 items-center gap-7 overflow-x-auto no-scrollbar">
               {categories.map((category) => (
                 <Link
@@ -135,8 +141,8 @@ export default function Header({
                   className={cn(
                     'whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.16em] transition-colors',
                     pathname === `/category/${category.slug}`
-                      ? 'text-forest-700'
-                      : 'text-gunmetal-500 hover:text-forest-700',
+                      ? 'text-forest-700 dark:text-forest-300'
+                      : 'text-gunmetal-500 hover:text-forest-700 dark:text-silver-400 dark:hover:text-forest-300',
                   )}
                 >
                   {category.name}
@@ -164,8 +170,8 @@ export default function Header({
         />
         <aside
           className={cn(
-            'absolute right-0 top-0 flex h-full w-[86%] max-w-sm flex-col bg-forest-deep transition-transform duration-300 ease-out',
-            open ? 'translate-x-0' : 'translate-x-full',
+            'absolute inset-y-0 end-0 flex h-full w-[86%] max-w-sm flex-col bg-forest-deep transition-transform duration-300 ease-out',
+            open ? 'translate-x-0' : 'translate-x-full rtl:-translate-x-full',
           )}
         >
           <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
@@ -173,7 +179,7 @@ export default function Header({
             <button
               type="button"
               onClick={() => setOpen(false)}
-              aria-label="Close menu"
+              aria-label={dict.nav.closeMenu}
               className="flex h-10 w-10 items-center justify-center text-silver-300 hover:text-white"
             >
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
@@ -183,13 +189,15 @@ export default function Header({
           </div>
 
           <div className="flex-1 overflow-y-auto px-5 py-6">
-            <nav className="flex flex-col gap-1" aria-label="Mobile">
-              {NAV.map((item) => (
+            <nav className="flex flex-col gap-1" aria-label={dict.nav.menu}>
+              {nav.map((item, index) => (
                 <Link
                   key={item.href}
                   href={item.href}
+                  style={open ? { animationDelay: `${60 + index * 55}ms` } : undefined}
                   className={cn(
                     'border-b border-white/5 py-3 font-display text-lg uppercase tracking-wide transition-colors',
+                    open && 'animate-fade-up',
                     isActive(item.href) ? 'text-forest-200' : 'text-silver-100 hover:text-forest-200',
                   )}
                 >
@@ -201,7 +209,7 @@ export default function Header({
             {categories.length > 0 ? (
               <div className="mt-8">
                 <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-silver-500">
-                  Shop by category
+                  {dict.nav.shopByCategory}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {categories.map((category) => (
@@ -218,15 +226,17 @@ export default function Header({
             ) : null}
           </div>
 
-          <div className="border-t border-white/10 p-5">
+          <div className="flex items-center gap-3 border-t border-white/10 p-5">
+            <LanguageToggle variant="light" className="shrink-0" />
+            <ThemeToggle variant="light" className="shrink-0" />
             <a
               href={whatsappLink(whatsappNumber, whatsappMsg)}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-whatsapp w-full"
+              className="btn-whatsapp flex-1"
             >
               <WhatsappGlyph className="h-4 w-4" />
-              Chat on WhatsApp
+              {dict.nav.chatOnWhatsapp}
             </a>
           </div>
         </aside>

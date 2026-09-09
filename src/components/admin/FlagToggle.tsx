@@ -51,8 +51,8 @@ export default function FlagToggle({ id, field, value, withLabel = false }: Prop
           'border px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em]',
         withLabel &&
           (optimistic
-            ? 'border-forest-300 bg-forest-50 text-forest-800'
-            : 'border-silver-400 bg-silver-100 text-gunmetal-500'),
+            ? 'border-forest-300 bg-forest-50 dark:bg-forest-900/40 text-forest-800 dark:text-forest-300'
+            : 'border-silver-400 dark:border-white/15 bg-silver-100 dark:bg-gunmetal-950 text-gunmetal-500 dark:text-silver-500'),
       )}
     >
       <span
@@ -63,7 +63,7 @@ export default function FlagToggle({ id, field, value, withLabel = false }: Prop
       >
         <span
           className={cn(
-            'absolute h-3.5 w-3.5 rounded-full bg-white transition-transform',
+            'absolute h-3.5 w-3.5 rounded-full bg-white dark:bg-gunmetal-900 transition-transform',
             optimistic ? 'translate-x-[1.15rem]' : 'translate-x-[0.2rem]',
           )}
         />

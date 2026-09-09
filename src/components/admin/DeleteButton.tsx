@@ -23,7 +23,7 @@ function Button({ label, iconOnly, className }: Pick<Props, 'label' | 'iconOnly'
       disabled={pending}
       title={label}
       className={cn(
-        'inline-flex items-center justify-center gap-2 border border-silver-400 text-[10px] font-semibold uppercase tracking-[0.14em] text-gunmetal-600 transition-colors hover:border-red-600 hover:bg-red-50 hover:text-red-700 disabled:opacity-50',
+        'inline-flex items-center justify-center gap-2 border border-silver-400 dark:border-white/15 text-[10px] font-semibold uppercase tracking-[0.14em] text-gunmetal-600 dark:text-silver-400 transition-colors hover:border-red-600 hover:bg-red-50 hover:text-red-700 disabled:opacity-50',
         iconOnly ? 'h-9 w-9' : 'px-3 py-2',
         className,
       )}

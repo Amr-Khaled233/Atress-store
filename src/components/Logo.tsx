@@ -26,13 +26,17 @@ export function LogoMark({
   className?: string;
   variant?: 'light' | 'dark';
 }) {
-  // Green reads well on both grounds; it lifts slightly on dark backgrounds.
-  const green = variant === 'light' ? '#2E8B5F' : '#14532D';
-  const shadow = variant === 'light' ? '#1B5E3C' : '#0A261B';
+  // Filled via Tailwind so the mark lifts automatically in dark mode instead of
+  // sinking into the background. `variant="light"` already sits on a dark
+  // surface, so it stays bright in both themes.
+  const green =
+    variant === 'light' ? 'fill-[#2E8B5F]' : 'fill-[#14532D] dark:fill-[#2E8B5F]';
+  const shadow =
+    variant === 'light' ? 'fill-[#1B5E3C]' : 'fill-[#0A261B] dark:fill-[#1B5E3C]';
 
-  // One "E": a spine plus three arms. `flip` mirrors it into the Ǝ.
-  const bar = (x: number, y: number, w: number, h: number, key: string, fill: string) => (
-    <rect key={key} x={x} y={y} width={w} height={h} fill={fill} />
+  // One "E": a spine plus three arms. The pair mirrors into the Ǝ E monogram.
+  const bar = (x: number, y: number, w: number, h: number, key: string, tone: string) => (
+    <rect key={key} x={x} y={y} width={w} height={h} className={tone} />
   );
 
   return (
@@ -65,8 +69,8 @@ function Wordmark({
   variant: 'light' | 'dark';
   compact: boolean;
 }) {
-  const base = variant === 'light' ? 'text-silver-50' : 'text-gunmetal-900';
-  const accent = variant === 'light' ? 'text-forest-300' : 'text-forest-700';
+  const base = variant === 'light' ? 'text-silver-50' : 'text-gunmetal-900 dark:text-silver-50';
+  const accent = variant === 'light' ? 'text-forest-300' : 'text-forest-700 dark:text-forest-300';
 
   // Highlight the "EE" the way the logo does; any other name renders plainly.
   if (storeName.toUpperCase() === 'ATREES') {
@@ -122,7 +126,7 @@ export default function Logo({
             <span
               className={cn(
                 'text-[8px] font-semibold uppercase tracking-[0.2em]',
-                variant === 'light' ? 'text-silver-400' : 'text-gunmetal-600',
+                variant === 'light' ? 'text-silver-400' : 'text-gunmetal-600 dark:text-silver-400',
               )}
             >
               {tagline}

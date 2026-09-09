@@ -31,19 +31,19 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
         <div>
           <Link
             href="/admin/products"
-            className="text-[11px] uppercase tracking-[0.14em] text-gunmetal-500 hover:text-forest-700"
+            className="text-[11px] uppercase tracking-[0.14em] text-gunmetal-500 dark:text-silver-500 hover:text-forest-700"
           >
             ← Back to products
           </Link>
           <h1 className="mt-3 font-display text-2xl font-bold uppercase tracking-wide sm:text-3xl">
             Edit product
           </h1>
-          <p className="mt-2 text-sm text-gunmetal-600">
+          <p className="mt-2 text-sm text-gunmetal-600 dark:text-silver-400">
             {product.views} views · added {formatDate(product.createdAt)} ·{' '}
             <Link
               href={`/product/${product.slug}`}
               target="_blank"
-              className="text-forest-700 underline hover:text-forest-900"
+              className="text-forest-700 dark:text-forest-300 underline hover:text-forest-900"
             >
               view on store
             </Link>
@@ -67,6 +67,7 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
           name: product.name,
           nameAr: product.nameAr,
           description: product.description,
+          descriptionAr: product.descriptionAr,
           price: String(product.price),
           oldPrice: product.oldPrice ? String(product.oldPrice) : null,
           currency: product.currency,

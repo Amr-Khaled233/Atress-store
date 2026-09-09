@@ -121,7 +121,7 @@ export default function ImageUploader({
           {items.map((item, index) => (
             <div
               key={item.url}
-              className="group relative aspect-square overflow-hidden border border-silver-300"
+              className="group relative aspect-square overflow-hidden border border-silver-300 dark:border-white/10"
             >
               <Image src={item.url} alt="" fill sizes="140px" className="object-cover" />
               {multiple && index === 0 ? (
@@ -158,10 +158,10 @@ export default function ImageUploader({
         className={cn(
           'flex cursor-pointer flex-col items-center justify-center border-2 border-dashed px-6 py-8 text-center transition-colors',
           disabled
-            ? 'cursor-not-allowed border-silver-300 bg-silver-100 opacity-70'
+            ? 'cursor-not-allowed border-silver-300 dark:border-white/10 bg-silver-100 dark:bg-gunmetal-950 opacity-70'
             : dragging
-              ? 'border-forest-600 bg-forest-50'
-              : 'border-silver-400 bg-white hover:border-forest-500 hover:bg-forest-50/40',
+              ? 'border-forest-600 bg-forest-50 dark:bg-forest-900/40'
+              : 'border-silver-400 dark:border-white/15 bg-white dark:bg-gunmetal-900 hover:border-forest-500 hover:bg-forest-50/40',
         )}
       >
         {uploading ? (
@@ -169,13 +169,13 @@ export default function ImageUploader({
             <path d="M12 3a9 9 0 1 0 9 9" strokeLinecap="round" />
           </svg>
         ) : (
-          <svg viewBox="0 0 24 24" className="h-7 w-7 text-silver-600" fill="none" stroke="currentColor" strokeWidth="1.5">
+          <svg viewBox="0 0 24 24" className="h-7 w-7 text-silver-600 dark:text-silver-500" fill="none" stroke="currentColor" strokeWidth="1.5">
             <path d="M12 16V4m0 0L8 8m4-4 4 4" strokeLinecap="round" strokeLinejoin="round" />
             <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" strokeLinecap="round" />
           </svg>
         )}
 
-        <span className="mt-3 text-xs font-semibold uppercase tracking-[0.14em] text-gunmetal-700">
+        <span className="mt-3 text-xs font-semibold uppercase tracking-[0.14em] text-gunmetal-700 dark:text-silver-300">
           {disabled
             ? 'Uploads unavailable'
             : uploading
@@ -184,7 +184,7 @@ export default function ImageUploader({
                 ? 'Click or drop images'
                 : 'Click or drop an image'}
         </span>
-        <span className="mt-1.5 text-[11px] text-silver-700">
+        <span className="mt-1.5 text-[11px] text-silver-700 dark:text-silver-500">
           {disabled ? disabledReason : (hint ?? 'JPG, PNG, WebP or AVIF · up to 12 MB each')}
         </span>
 
@@ -202,7 +202,7 @@ export default function ImageUploader({
       {uploading ? (
         <ul className="mt-3 space-y-1">
           {pending.map((name) => (
-            <li key={name} className="flex items-center gap-2 text-[11px] text-gunmetal-600">
+            <li key={name} className="flex items-center gap-2 text-[11px] text-gunmetal-600 dark:text-silver-400">
               <span className="h-1.5 w-1.5 animate-pulse bg-forest-600" />
               {name}
             </li>
@@ -221,7 +221,7 @@ export default function ImageUploader({
       ) : null}
 
       {multiple ? (
-        <p className="mt-3 text-[11px] text-silver-700">
+        <p className="mt-3 text-[11px] text-silver-700 dark:text-silver-500">
           {items.length}/{max} images · the first one is used as the cover.
         </p>
       ) : null}

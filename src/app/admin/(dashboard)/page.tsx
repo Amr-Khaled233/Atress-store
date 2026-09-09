@@ -138,26 +138,26 @@ export default async function AdminDashboardPage() {
         <h1 className="font-display text-2xl font-bold uppercase tracking-wide sm:text-3xl">
           Dashboard
         </h1>
-        <p className="mt-2 text-sm text-gunmetal-600">
+        <p className="mt-2 text-sm text-gunmetal-600 dark:text-silver-400">
           Overview of your catalogue and what visitors are looking at.
         </p>
       </div>
 
       {/* Setup warnings */}
       {(!hasDatabase || !blobConfigured) && (
-        <div className="border-l-2 border-gold-500 bg-gold-400/10 px-5 py-4 text-sm text-gunmetal-800">
+        <div className="border-l-2 border-gold-500 bg-gold-400/10 px-5 py-4 text-sm text-gunmetal-800 dark:text-silver-100">
           <p className="font-semibold uppercase tracking-[0.1em]">Setup incomplete</p>
-          <ul className="mt-2 list-inside list-disc space-y-1 text-xs text-gunmetal-700">
+          <ul className="mt-2 list-inside list-disc space-y-1 text-xs text-gunmetal-700 dark:text-silver-300">
             {!hasDatabase ? (
               <li>
-                <code className="bg-silver-200 px-1">DATABASE_URL</code> is not set — add your Vercel
+                <code className="bg-silver-200 dark:bg-gunmetal-800 px-1">DATABASE_URL</code> is not set — add your Vercel
                 Postgres / Neon connection string, then run{' '}
-                <code className="bg-silver-200 px-1">npm run db:push</code>.
+                <code className="bg-silver-200 dark:bg-gunmetal-800 px-1">npm run db:push</code>.
               </li>
             ) : null}
             {!blobConfigured ? (
               <li>
-                <code className="bg-silver-200 px-1">BLOB_READ_WRITE_TOKEN</code> is not set — image
+                <code className="bg-silver-200 dark:bg-gunmetal-800 px-1">BLOB_READ_WRITE_TOKEN</code> is not set — image
                 uploads are disabled until you connect a Vercel Blob store.
               </li>
             ) : null}
@@ -171,19 +171,19 @@ export default async function AdminDashboardPage() {
           <Link
             key={stat.label}
             href={stat.href}
-            className="group border border-silver-300 bg-white p-5 shadow-card transition-all hover:border-forest-500 hover:shadow-lift"
+            className="group border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card transition-all hover:border-forest-500 hover:shadow-lift"
           >
             <div className="flex items-start justify-between">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-silver-700">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-silver-700 dark:text-silver-500">
                 {stat.label}
               </p>
-              <span className="flex h-9 w-9 items-center justify-center border border-forest-200 bg-forest-50 text-forest-700 transition-colors group-hover:bg-forest-700 group-hover:text-silver-50">
+              <span className="flex h-9 w-9 items-center justify-center border border-forest-200 dark:border-forest-700 bg-forest-50 dark:bg-forest-900/40 text-forest-700 dark:text-forest-300 transition-colors group-hover:bg-forest-700 group-hover:text-silver-50">
                 <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.7">
                   <path d={stat.icon} strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </span>
             </div>
-            <p className="mt-4 font-display text-3xl font-bold text-gunmetal-900">
+            <p className="mt-4 font-display text-3xl font-bold text-gunmetal-900 dark:text-silver-50">
               {stat.value.toLocaleString('en-US')}
             </p>
           </Link>
@@ -192,30 +192,30 @@ export default async function AdminDashboardPage() {
 
       {/* Secondary stats */}
       <div className="grid gap-4 sm:grid-cols-3">
-        <div className="border border-silver-300 bg-white p-5 shadow-card">
+        <div className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card">
           <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-silver-700">
             Featured products
           </p>
-          <p className="mt-2 font-display text-2xl font-bold text-forest-700">{summary.featured}</p>
-          <p className="mt-1 text-xs text-gunmetal-500">Shown in the homepage showcase</p>
+          <p className="mt-2 font-display text-2xl font-bold text-forest-700 dark:text-forest-300">{summary.featured}</p>
+          <p className="mt-1 text-xs text-gunmetal-500 dark:text-silver-500">Shown in the homepage showcase</p>
         </div>
-        <div className="border border-silver-300 bg-white p-5 shadow-card">
+        <div className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card">
           <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-silver-700">
             Out of stock
           </p>
           <p className="mt-2 font-display text-2xl font-bold text-red-700">{summary.outOfStock}</p>
-          <p className="mt-1 text-xs text-gunmetal-500">Marked unavailable on the storefront</p>
+          <p className="mt-1 text-xs text-gunmetal-500 dark:text-silver-500">Marked unavailable on the storefront</p>
         </div>
-        <div className="border border-silver-300 bg-white p-5 shadow-card">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-silver-700">
+        <div className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-silver-700 dark:text-silver-500">
             WhatsApp number
           </p>
-          <p className="mt-2 font-display text-xl font-bold text-gunmetal-900">
+          <p className="mt-2 font-display text-xl font-bold text-gunmetal-900 dark:text-silver-50">
             +{settings.whatsappNumber}
           </p>
           <Link
             href="/admin/settings"
-            className="mt-1 inline-block text-xs text-forest-700 underline hover:text-forest-900"
+            className="mt-1 inline-block text-xs text-forest-700 dark:text-forest-300 underline hover:text-forest-900"
           >
             Change number
           </Link>
@@ -224,26 +224,26 @@ export default async function AdminDashboardPage() {
 
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Most viewed */}
-        <section className="border border-silver-300 bg-white shadow-card">
-          <header className="flex items-center justify-between border-b border-silver-300 px-5 py-4">
+        <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 shadow-card">
+          <header className="flex items-center justify-between border-b border-silver-300 dark:border-white/10 px-5 py-4">
             <h2 className="font-display text-sm uppercase tracking-[0.16em]">Most viewed</h2>
-            <Link href="/admin/analytics" className="text-[11px] uppercase tracking-[0.12em] text-forest-700 underline">
+            <Link href="/admin/analytics" className="text-[11px] uppercase tracking-[0.12em] text-forest-700 dark:text-forest-300 underline">
               Full report
             </Link>
           </header>
 
           {summary.topProducts.length === 0 ? (
-            <p className="px-5 py-10 text-center text-sm text-gunmetal-500">
+            <p className="px-5 py-10 text-center text-sm text-gunmetal-500 dark:text-silver-500">
               No product views recorded yet.
             </p>
           ) : (
-            <ol className="divide-y divide-silver-200">
+            <ol className="divide-y divide-silver-200 dark:divide-white/10">
               {summary.topProducts.map((product, index) => (
                 <li key={product.id} className="flex items-center gap-4 px-5 py-3.5">
-                  <span className="w-5 shrink-0 font-display text-sm font-bold text-silver-600">
+                  <span className="w-5 shrink-0 font-display text-sm font-bold text-silver-600 dark:text-silver-500">
                     {index + 1}
                   </span>
-                  <div className="relative h-12 w-10 shrink-0 overflow-hidden bg-silver-200">
+                  <div className="relative h-12 w-10 shrink-0 overflow-hidden bg-silver-200 dark:bg-gunmetal-800">
                     <Image
                       src={productImage(product.images)}
                       alt=""
@@ -256,19 +256,19 @@ export default async function AdminDashboardPage() {
                     <Link
                       href={`/product/${product.slug}`}
                       target="_blank"
-                      className="block truncate text-sm font-medium text-gunmetal-900 hover:text-forest-700"
+                      className="block truncate text-sm font-medium text-gunmetal-900 dark:text-silver-50 hover:text-forest-700"
                     >
                       {product.name}
                     </Link>
-                    <p className="text-xs text-silver-700">
+                    <p className="text-xs text-silver-700 dark:text-silver-500">
                       {formatPrice(String(product.price), product.currency)}
                     </p>
                   </div>
                   <div className="w-24 shrink-0">
-                    <p className="text-right font-display text-sm font-bold text-forest-700">
+                    <p className="text-right font-display text-sm font-bold text-forest-700 dark:text-forest-300">
                       {product.views}
                     </p>
-                    <div className="mt-1 h-1 w-full bg-silver-200">
+                    <div className="mt-1 h-1 w-full bg-silver-200 dark:bg-gunmetal-800">
                       <div
                         className="h-1 bg-forest-600"
                         style={{
@@ -284,26 +284,26 @@ export default async function AdminDashboardPage() {
         </section>
 
         {/* Recently added */}
-        <section className="border border-silver-300 bg-white shadow-card">
-          <header className="flex items-center justify-between border-b border-silver-300 px-5 py-4">
+        <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 shadow-card">
+          <header className="flex items-center justify-between border-b border-silver-300 dark:border-white/10 px-5 py-4">
             <h2 className="font-display text-sm uppercase tracking-[0.16em]">Recently added</h2>
-            <Link href="/admin/products" className="text-[11px] uppercase tracking-[0.12em] text-forest-700 underline">
+            <Link href="/admin/products" className="text-[11px] uppercase tracking-[0.12em] text-forest-700 dark:text-forest-300 underline">
               All products
             </Link>
           </header>
 
           {summary.recentProducts.length === 0 ? (
             <div className="px-5 py-10 text-center">
-              <p className="text-sm text-gunmetal-500">No products yet.</p>
+              <p className="text-sm text-gunmetal-500 dark:text-silver-500">No products yet.</p>
               <Link href="/admin/products/new" className="btn-primary btn-sm mt-4">
                 Add your first product
               </Link>
             </div>
           ) : (
-            <ul className="divide-y divide-silver-200">
+            <ul className="divide-y divide-silver-200 dark:divide-white/10">
               {summary.recentProducts.map((product) => (
                 <li key={product.id} className="flex items-center gap-4 px-5 py-3.5">
-                  <div className="relative h-12 w-10 shrink-0 overflow-hidden bg-silver-200">
+                  <div className="relative h-12 w-10 shrink-0 overflow-hidden bg-silver-200 dark:bg-gunmetal-800">
                     <Image
                       src={productImage(product.images)}
                       alt=""
@@ -315,15 +315,15 @@ export default async function AdminDashboardPage() {
                   <div className="min-w-0 flex-1">
                     <Link
                       href={`/admin/products/${product.id}/edit`}
-                      className="block truncate text-sm font-medium text-gunmetal-900 hover:text-forest-700"
+                      className="block truncate text-sm font-medium text-gunmetal-900 dark:text-silver-50 hover:text-forest-700"
                     >
                       {product.name}
                     </Link>
-                    <p className="truncate text-xs text-silver-700">
+                    <p className="truncate text-xs text-silver-700 dark:text-silver-500">
                       {product.category?.name ?? '—'} · {formatDate(product.createdAt)}
                     </p>
                   </div>
-                  <p className="shrink-0 font-display text-sm font-bold text-forest-700">
+                  <p className="shrink-0 font-display text-sm font-bold text-forest-700 dark:text-forest-300">
                     {formatPrice(String(product.price), product.currency)}
                   </p>
                 </li>
@@ -346,7 +346,7 @@ export default async function AdminDashboardPage() {
             <Link
               key={action.href}
               href={action.href}
-              className="border border-silver-300 bg-white px-5 py-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-gunmetal-700 shadow-card transition-all hover:border-forest-500 hover:text-forest-700"
+              className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 px-5 py-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-gunmetal-700 dark:text-silver-300 shadow-card transition-all hover:border-forest-500 hover:text-forest-700"
             >
               {action.label} →
             </Link>

@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useState } from 'react';
 
+import { useI18n } from '@/components/LocaleProvider';
 import { cn, PLACEHOLDER_IMAGE } from '@/lib/utils';
 
 type Props = {
@@ -11,6 +12,7 @@ type Props = {
 };
 
 export default function ProductGallery({ images, name }: Props) {
+  const { dict } = useI18n();
   const gallery = images.length > 0 ? images : [PLACEHOLDER_IMAGE];
   const [active, setActive] = useState(0);
   const [zoom, setZoom] = useState(false);
@@ -21,11 +23,11 @@ export default function ProductGallery({ images, name }: Props) {
   return (
     <div className="flex flex-col gap-4">
       <div
-        className="group relative aspect-portrait overflow-hidden border border-silver-300 bg-metal"
+        className="group relative aspect-portrait overflow-hidden border border-silver-300 dark:border-white/10 bg-metal dark:bg-gunmetal-800"
         onClick={() => setZoom((value) => !value)}
         role="button"
         tabIndex={0}
-        aria-label="Toggle zoom"
+        aria-label={dict.product.zoomToggle}
         onKeyDown={(event) => {
           if (event.key === 'Enter' || event.key === ' ') {
             event.preventDefault();
@@ -52,12 +54,12 @@ export default function ProductGallery({ images, name }: Props) {
           <>
             <button
               type="button"
-              aria-label="Previous image"
+              aria-label={dict.product.previousImage}
               onClick={(event) => {
                 event.stopPropagation();
                 step(-1);
               }}
-              className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center bg-silver-50/90 text-gunmetal-900 opacity-0 transition-all hover:bg-forest-700 hover:text-silver-50 group-hover:opacity-100"
+              className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center bg-silver-50/90 text-gunmetal-900 dark:text-silver-50 opacity-0 transition-all hover:bg-forest-700 hover:text-silver-50 group-hover:opacity-100"
             >
               <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M15 6l-6 6 6 6" strokeLinecap="round" strokeLinejoin="round" />
@@ -65,12 +67,12 @@ export default function ProductGallery({ images, name }: Props) {
             </button>
             <button
               type="button"
-              aria-label="Next image"
+              aria-label={dict.product.nextImage}
               onClick={(event) => {
                 event.stopPropagation();
                 step(1);
               }}
-              className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center bg-silver-50/90 text-gunmetal-900 opacity-0 transition-all hover:bg-forest-700 hover:text-silver-50 group-hover:opacity-100"
+              className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center bg-silver-50/90 text-gunmetal-900 dark:text-silver-50 opacity-0 transition-all hover:bg-forest-700 hover:text-silver-50 group-hover:opacity-100"
             >
               <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M9 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
@@ -99,13 +101,13 @@ export default function ProductGallery({ images, name }: Props) {
               key={image}
               type="button"
               onClick={() => setActive(index)}
-              aria-label={`Show image ${index + 1}`}
+              aria-label={`${index + 1}`}
               aria-current={index === active}
               className={cn(
                 'relative aspect-square overflow-hidden border transition-all',
                 index === active
                   ? 'border-forest-700 ring-1 ring-forest-700'
-                  : 'border-silver-300 opacity-70 hover:opacity-100',
+                  : 'border-silver-300 dark:border-white/10 opacity-70 hover:opacity-100',
               )}
             >
               <Image src={image} alt="" fill sizes="120px" className="object-cover" />

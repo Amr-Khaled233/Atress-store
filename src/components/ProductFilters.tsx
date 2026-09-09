@@ -3,6 +3,7 @@
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState, useTransition } from 'react';
 
+import { useI18n } from '@/components/LocaleProvider';
 import { cn } from '@/lib/utils';
 
 export type FilterCategory = { name: string; slug: string; count?: number };
@@ -15,15 +16,16 @@ type Props = {
   total: number;
 };
 
-const SORTS = [
-  { value: 'newest', label: 'Newest' },
-  { value: 'price-asc', label: 'Price: Low to High' },
-  { value: 'price-desc', label: 'Price: High to Low' },
-  { value: 'popular', label: 'Most Viewed' },
-];
-
 export default function ProductFilters({ categories, priceRange, lockedCategory, total }: Props) {
+  const { dict } = useI18n();
   const router = useRouter();
+
+  const sorts = [
+    { value: 'newest', label: dict.filters.sorts.newest },
+    { value: 'price-asc', label: dict.filters.sorts.priceAsc },
+    { value: 'price-desc', label: dict.filters.sorts.priceDesc },
+    { value: 'popular', label: dict.filters.sorts.popular },
+  ];
   const params = useSearchParams();
   const [isPending, startTransition] = useTransition();
   const [openMobile, setOpenMobile] = useState(false);
@@ -66,7 +68,7 @@ export default function ProductFilters({ categories, priceRange, lockedCategory,
       {/* Search */}
       <div>
         <label htmlFor="filter-search" className="label">
-          Search
+          {dict.filters.search}
         </label>
         <form
           onSubmit={(event) => {
@@ -79,10 +81,10 @@ export default function ProductFilters({ categories, priceRange, lockedCategory,
             id="filter-search"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder="Search products…"
+            placeholder={dict.filters.searchPlaceholder}
             className="input"
           />
-          <button type="submit" className="btn-dark btn-sm shrink-0 px-4" aria-label="Search">
+          <button type="submit" className="btn-dark btn-sm shrink-0 px-4" aria-label={dict.filters.search}>
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
               <circle cx="11" cy="11" r="7" />
               <path d="m20 20-3.5-3.5" strokeLinecap="round" />
@@ -94,7 +96,7 @@ export default function ProductFilters({ categories, priceRange, lockedCategory,
       {/* Categories */}
       {!lockedCategory ? (
         <div>
-          <p className="label">Category</p>
+          <p className="label">{dict.filters.category}</p>
           <ul className="space-y-1">
             <li>
               <button
@@ -104,10 +106,10 @@ export default function ProductFilters({ categories, priceRange, lockedCategory,
                   'flex w-full items-center justify-between px-3 py-2 text-left text-sm transition-colors',
                   !activeCategory
                     ? 'bg-forest-700 text-silver-50'
-                    : 'text-gunmetal-700 hover:bg-silver-200',
+                    : 'text-gunmetal-700 dark:text-silver-300 hover:bg-silver-200',
                 )}
               >
-                All categories
+                {dict.filters.allCategories}
               </button>
             </li>
             {categories.map((category) => (
@@ -119,7 +121,7 @@ export default function ProductFilters({ categories, priceRange, lockedCategory,
                     'flex w-full items-center justify-between px-3 py-2 text-left text-sm transition-colors',
                     activeCategory === category.slug
                       ? 'bg-forest-700 text-silver-50'
-                      : 'text-gunmetal-700 hover:bg-silver-200',
+                      : 'text-gunmetal-700 dark:text-silver-300 hover:bg-silver-200',
                   )}
                 >
                   <span>{category.name}</span>
@@ -127,7 +129,7 @@ export default function ProductFilters({ categories, priceRange, lockedCategory,
                     <span
                       className={cn(
                         'text-[10px]',
-                        activeCategory === category.slug ? 'text-silver-200' : 'text-silver-600',
+                        activeCategory === category.slug ? 'text-silver-200' : 'text-silver-600 dark:text-silver-500',
                       )}
                     >
                       {category.count}
@@ -143,7 +145,7 @@ export default function ProductFilters({ categories, priceRange, lockedCategory,
       {/* Price */}
       <div>
         <p className="label">
-          Price ({priceRange.min} – {priceRange.max})
+          {dict.filters.price} ({priceRange.min} – {priceRange.max})
         </p>
         <form
           onSubmit={(event) => {
@@ -160,10 +162,10 @@ export default function ProductFilters({ categories, priceRange, lockedCategory,
               value={minPrice}
               onChange={(event) => setMinPrice(event.target.value)}
               placeholder={String(priceRange.min)}
-              aria-label="Minimum price"
+              aria-label={dict.filters.minPrice}
               className="input"
             />
-            <span className="text-silver-600">—</span>
+            <span className="text-silver-600 dark:text-silver-500">—</span>
             <input
               type="number"
               inputMode="numeric"
@@ -171,27 +173,27 @@ export default function ProductFilters({ categories, priceRange, lockedCategory,
               value={maxPrice}
               onChange={(event) => setMaxPrice(event.target.value)}
               placeholder={String(priceRange.max)}
-              aria-label="Maximum price"
+              aria-label={dict.filters.maxPrice}
               className="input"
             />
           </div>
           <button type="submit" className="btn-outline btn-sm w-full">
-            Apply price
+            {dict.filters.applyPrice}
           </button>
         </form>
       </div>
 
       {/* Availability */}
       <div>
-        <p className="label">Availability</p>
-        <label className="flex cursor-pointer items-center gap-2.5 text-sm text-gunmetal-700">
+        <p className="label">{dict.filters.availability}</p>
+        <label className="flex cursor-pointer items-center gap-2.5 text-sm text-gunmetal-700 dark:text-silver-300">
           <input
             type="checkbox"
             checked={inStockOnly}
             onChange={(event) => push({ stock: event.target.checked ? '1' : null })}
             className="checkbox"
           />
-          In stock only
+          {dict.filters.inStockOnly}
         </label>
       </div>
 
@@ -201,9 +203,9 @@ export default function ProductFilters({ categories, priceRange, lockedCategory,
           onClick={() =>
             push({ category: null, min: null, max: null, q: null, stock: null, sort: null })
           }
-          className="w-full border border-silver-400 px-3 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-gunmetal-600 transition-colors hover:border-red-600 hover:text-red-700"
+          className="w-full border border-silver-400 dark:border-white/15 px-3 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-gunmetal-600 dark:text-silver-400 transition-colors hover:border-red-600 hover:text-red-700"
         >
-          Clear all filters ({activeCount})
+          {dict.filters.clearAll} ({activeCount})
         </button>
       ) : null}
     </div>
@@ -218,15 +220,16 @@ export default function ProductFilters({ categories, priceRange, lockedCategory,
           onClick={() => setOpenMobile(true)}
           className="btn-outline btn-sm flex-1"
         >
-          Filters{activeCount > 0 ? ` (${activeCount})` : ''}
+          {dict.filters.title}
+          {activeCount > 0 ? ` (${activeCount})` : ''}
         </button>
         <select
           value={activeSort}
           onChange={(event) => push({ sort: event.target.value })}
-          aria-label="Sort products"
+          aria-label={dict.filters.sortProducts}
           className="select flex-1 py-2 text-xs"
         >
-          {SORTS.map((sort) => (
+          {sorts.map((sort) => (
             <option key={sort.value} value={sort.value}>
               {sort.label}
             </option>
@@ -242,20 +245,20 @@ export default function ProductFilters({ categories, priceRange, lockedCategory,
         )}
       >
         <div className="sticky top-32">
-          <div className="mb-6 flex items-baseline justify-between border-b border-silver-300 pb-3">
-            <h2 className="font-display text-sm uppercase tracking-[0.18em]">Filters</h2>
-            <span className="text-[11px] text-silver-700">{total} items</span>
+          <div className="mb-6 flex items-baseline justify-between border-b border-silver-300 dark:border-white/10 pb-3">
+            <h2 className="font-display text-sm uppercase tracking-[0.18em]">{dict.filters.title}</h2>
+            <span className="text-[11px] text-silver-700 dark:text-silver-500">{total} items</span>
           </div>
           {body}
           <div className="mt-8">
-            <p className="label">Sort by</p>
+            <p className="label">{dict.filters.sortBy}</p>
             <select
               value={activeSort}
               onChange={(event) => push({ sort: event.target.value })}
-              aria-label="Sort products"
+              aria-label={dict.filters.sortProducts}
               className="select"
             >
-              {SORTS.map((sort) => (
+              {sorts.map((sort) => (
                 <option key={sort.value} value={sort.value}>
                   {sort.label}
                 </option>
@@ -272,14 +275,14 @@ export default function ProductFilters({ categories, priceRange, lockedCategory,
             className="absolute inset-0 bg-gunmetal-950/70"
             onClick={() => setOpenMobile(false)}
           />
-          <div className="absolute bottom-0 left-0 right-0 max-h-[85vh] overflow-y-auto bg-silver-50 p-5">
+          <div className="absolute bottom-0 left-0 right-0 max-h-[85vh] overflow-y-auto bg-silver-50 p-5 dark:bg-gunmetal-900">
             <div className="mb-6 flex items-center justify-between">
-              <h2 className="font-display text-lg uppercase tracking-wide">Filters</h2>
+              <h2 className="font-display text-lg uppercase tracking-wide">{dict.filters.title}</h2>
               <button
                 type="button"
                 onClick={() => setOpenMobile(false)}
-                aria-label="Close filters"
-                className="flex h-9 w-9 items-center justify-center border border-silver-400"
+                aria-label={dict.filters.closeFilters}
+                className="flex h-9 w-9 items-center justify-center border border-silver-400 dark:border-white/15"
               >
                 <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
@@ -292,7 +295,7 @@ export default function ProductFilters({ categories, priceRange, lockedCategory,
               onClick={() => setOpenMobile(false)}
               className="btn-primary mt-8 w-full"
             >
-              Show {total} results
+              {dict.filters.showResults} ({total})
             </button>
           </div>
         </div>

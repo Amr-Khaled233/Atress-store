@@ -13,6 +13,7 @@ export type ProductFormValues = {
   name?: string;
   nameAr?: string | null;
   description?: string | null;
+  descriptionAr?: string | null;
   price?: string;
   oldPrice?: string | null;
   currency?: string;
@@ -54,7 +55,7 @@ export default function ProductForm({
       <div className="grid gap-6 lg:grid-cols-3">
         {/* Main details */}
         <div className="space-y-6 lg:col-span-2">
-          <section className="border border-silver-300 bg-white p-5 shadow-card sm:p-6">
+          <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card sm:p-6">
             <h2 className="mb-5 font-display text-sm uppercase tracking-[0.16em]">Product details</h2>
 
             <div className="space-y-5">
@@ -98,14 +99,33 @@ export default function ProductForm({
                   placeholder="Fabric, fit, care instructions…"
                   className="textarea"
                 />
-                <p className="mt-1.5 text-[11px] text-silver-700">
+                <p className="mt-1.5 text-[11px] text-silver-700 dark:text-silver-500">
                   Line breaks are preserved on the product page.
+                </p>
+              </div>
+
+              <div>
+                <label htmlFor="descriptionAr" className="label">
+                  Arabic description (optional)
+                </label>
+                <textarea
+                  id="descriptionAr"
+                  name="descriptionAr"
+                  rows={6}
+                  dir="rtl"
+                  defaultValue={values.descriptionAr ?? ''}
+                  placeholder="الخامة، المقاس، طريقة العناية…"
+                  className="textarea font-arabic"
+                />
+                <p className="mt-1.5 text-[11px] text-silver-700 dark:text-silver-500">
+                  Shown to visitors browsing the site in Arabic. Left empty, they see the English
+                  description.
                 </p>
               </div>
             </div>
           </section>
 
-          <section className="border border-silver-300 bg-white p-5 shadow-card sm:p-6">
+          <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card sm:p-6">
             <h2 className="mb-5 font-display text-sm uppercase tracking-[0.16em]">Images</h2>
             <ImageUploader
               field="images"
@@ -119,7 +139,7 @@ export default function ProductForm({
             />
           </section>
 
-          <section className="border border-silver-300 bg-white p-5 shadow-card sm:p-6">
+          <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card sm:p-6">
             <h2 className="mb-5 font-display text-sm uppercase tracking-[0.16em]">
               Sizes &amp; colours
             </h2>
@@ -136,7 +156,7 @@ export default function ProductForm({
                   placeholder="S, M, L, XL"
                   className="input"
                 />
-                <p className="mt-1.5 text-[11px] text-silver-700">
+                <p className="mt-1.5 text-[11px] text-silver-700 dark:text-silver-500">
                   Comma separated. Common: {SIZE_PRESETS.join(', ')}
                 </p>
               </div>
@@ -151,7 +171,7 @@ export default function ProductForm({
                   placeholder="Black, Olive, Sand"
                   className="input"
                 />
-                <p className="mt-1.5 text-[11px] text-silver-700">Comma separated.</p>
+                <p className="mt-1.5 text-[11px] text-silver-700 dark:text-silver-500">Comma separated.</p>
               </div>
             </div>
           </section>
@@ -159,7 +179,7 @@ export default function ProductForm({
 
         {/* Sidebar */}
         <div className="space-y-6">
-          <section className="border border-silver-300 bg-white p-5 shadow-card">
+          <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card">
             <h2 className="mb-5 font-display text-sm uppercase tracking-[0.16em]">Organisation</h2>
 
             <div className="space-y-5">
@@ -168,7 +188,7 @@ export default function ProductForm({
                   Category *
                 </label>
                 {categories.length === 0 ? (
-                  <div className="border border-gold-500/40 bg-gold-400/10 px-3 py-3 text-xs text-gunmetal-700">
+                  <div className="border border-gold-500/40 bg-gold-400/10 px-3 py-3 text-xs text-gunmetal-700 dark:text-silver-300">
                     No categories yet.{' '}
                     <Link href="/admin/categories/new" className="underline">
                       Create one first
@@ -206,14 +226,14 @@ export default function ProductForm({
                   defaultValue={values.sortOrder ?? 0}
                   className="input"
                 />
-                <p className="mt-1.5 text-[11px] text-silver-700">
+                <p className="mt-1.5 text-[11px] text-silver-700 dark:text-silver-500">
                   Lower numbers appear first in the featured showcase.
                 </p>
               </div>
             </div>
           </section>
 
-          <section className="border border-silver-300 bg-white p-5 shadow-card">
+          <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card">
             <h2 className="mb-5 font-display text-sm uppercase tracking-[0.16em]">Pricing</h2>
 
             <div className="space-y-5">
@@ -247,7 +267,7 @@ export default function ProductForm({
                   placeholder="1500"
                   className="input"
                 />
-                <p className="mt-1.5 text-[11px] text-silver-700">
+                <p className="mt-1.5 text-[11px] text-silver-700 dark:text-silver-500">
                   Shown struck through, with a discount badge.
                 </p>
               </div>
@@ -265,7 +285,7 @@ export default function ProductForm({
             </div>
           </section>
 
-          <section className="border border-silver-300 bg-white p-5 shadow-card">
+          <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card">
             <h2 className="mb-5 font-display text-sm uppercase tracking-[0.16em]">Visibility</h2>
 
             <div className="space-y-3.5">
@@ -297,10 +317,10 @@ export default function ProductForm({
                     className="checkbox mt-0.5"
                   />
                   <span>
-                    <span className="block text-sm font-medium text-gunmetal-900">
+                    <span className="block text-sm font-medium text-gunmetal-900 dark:text-silver-50">
                       {toggle.label}
                     </span>
-                    <span className="block text-[11px] text-silver-700">{toggle.hint}</span>
+                    <span className="block text-[11px] text-silver-700 dark:text-silver-500">{toggle.hint}</span>
                   </span>
                 </label>
               ))}
@@ -309,7 +329,7 @@ export default function ProductForm({
         </div>
       </div>
 
-      <div className="sticky bottom-0 flex flex-wrap items-center justify-end gap-3 border-t border-silver-300 bg-silver-50/95 py-4 backdrop-blur">
+      <div className="sticky bottom-0 flex flex-wrap items-center justify-end gap-3 border-t border-silver-300 bg-silver-50/95 py-4 backdrop-blur dark:border-white/10 dark:bg-gunmetal-950/95">
         <Link href="/admin/products" className="btn-outline">
           Cancel
         </Link>

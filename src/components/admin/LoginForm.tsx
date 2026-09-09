@@ -50,7 +50,7 @@ export default function LoginForm({ next }: { next?: string }) {
             type="button"
             onClick={() => setShowPassword((value) => !value)}
             aria-label={showPassword ? 'Hide password' : 'Show password'}
-            className="absolute right-0 top-0 flex h-full w-11 items-center justify-center text-silver-600 transition-colors hover:text-forest-700"
+            className="absolute right-0 top-0 flex h-full w-11 items-center justify-center text-silver-600 dark:text-silver-500 transition-colors hover:text-forest-700"
           >
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
               {showPassword ? (

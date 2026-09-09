@@ -7,6 +7,8 @@ import Pagination from '@/components/Pagination';
 import ProductCard from '@/components/ProductCard';
 import ProductFilters from '@/components/ProductFilters';
 import { parseFilters, type SearchParams } from '@/lib/filters';
+import { localized, plural } from '@/lib/i18n/content';
+import { getI18n } from '@/lib/i18n/server';
 import { getCategories, getPriceRange, getProducts } from '@/lib/queries';
 
 export const dynamic = 'force-dynamic';
@@ -25,25 +27,26 @@ export default async function ProductsPage({
   const params = await searchParams;
   const filters = parseFilters(params);
 
-  const [{ products, total, page, totalPages }, categories, priceRange] = await Promise.all([
-    getProducts(filters),
-    getCategories(),
-    getPriceRange(),
-  ]);
+  const [{ products, total, page, totalPages }, categories, priceRange, { dict, locale }] =
+    await Promise.all([getProducts(filters), getCategories(), getPriceRange(), getI18n()]);
 
   const activeCategory = categories.find((category) => category.slug === filters.category);
 
   return (
     <>
       <PageHeader
-        eyebrow="Catalogue"
-        title={activeCategory ? activeCategory.name : 'All Products'}
-        description={
-          activeCategory?.description ??
-          'Filter by collection, price and availability. Tap any piece for full details.'
+        eyebrow={dict.products.eyebrow}
+        title={
+          activeCategory
+            ? localized(activeCategory.name, activeCategory.nameAr, locale)
+            : dict.products.title
         }
-        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'All Products' }]}
-        meta={`${total} ${total === 1 ? 'product' : 'products'} available`}
+        description={
+          localized(activeCategory?.description, activeCategory?.descriptionAr, locale) ||
+          dict.products.description
+        }
+        breadcrumbs={[{ label: dict.breadcrumb.home, href: '/' }, { label: dict.products.title }]}
+        meta={`${plural(total, dict.common.product, dict.common.products, locale)} ${dict.products.available}`}
       />
 
       <section className="container-page py-12">
@@ -51,7 +54,7 @@ export default async function ProductsPage({
           <Suspense fallback={<div className="hidden w-64 shrink-0 lg:block" />}>
             <ProductFilters
               categories={categories.map((category) => ({
-                name: category.name,
+                name: localized(category.name, category.nameAr, locale),
                 slug: category.slug,
                 count: category._count.products,
               }))}
@@ -63,10 +66,10 @@ export default async function ProductsPage({
           <div className="min-w-0 flex-1">
             {products.length === 0 ? (
               <EmptyState
-                title="No products match these filters"
-                description="Try widening your price range, clearing the search term, or picking another category."
+                title={dict.products.noneTitle}
+                description={dict.products.noneText}
                 actionHref="/products"
-                actionLabel="Reset filters"
+                actionLabel={dict.products.reset}
               />
             ) : (
               <>

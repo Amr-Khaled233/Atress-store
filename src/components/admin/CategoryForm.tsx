@@ -13,6 +13,7 @@ export type CategoryFormValues = {
   name?: string;
   nameAr?: string | null;
   description?: string | null;
+  descriptionAr?: string | null;
   image?: string | null;
   featured?: boolean;
   sortOrder?: number;
@@ -36,7 +37,7 @@ export default function CategoryForm({ values = {}, uploadsEnabled }: Props) {
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
-          <section className="border border-silver-300 bg-white p-5 shadow-card sm:p-6">
+          <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card sm:p-6">
             <h2 className="mb-5 font-display text-sm uppercase tracking-[0.16em]">
               Category details
             </h2>
@@ -54,7 +55,7 @@ export default function CategoryForm({ values = {}, uploadsEnabled }: Props) {
                   placeholder="Shirts"
                   className="input"
                 />
-                <p className="mt-1.5 text-[11px] text-silver-700">
+                <p className="mt-1.5 text-[11px] text-silver-700 dark:text-silver-500">
                   The storefront URL is generated from this name.
                 </p>
               </div>
@@ -86,10 +87,25 @@ export default function CategoryForm({ values = {}, uploadsEnabled }: Props) {
                   className="textarea"
                 />
               </div>
+
+              <div>
+                <label htmlFor="descriptionAr" className="label">
+                  Arabic description (optional)
+                </label>
+                <textarea
+                  id="descriptionAr"
+                  name="descriptionAr"
+                  rows={4}
+                  dir="rtl"
+                  defaultValue={values.descriptionAr ?? ''}
+                  placeholder="أقطان ناعمة وياقات مضبوطة لكل المناسبات."
+                  className="textarea font-arabic"
+                />
+              </div>
             </div>
           </section>
 
-          <section className="border border-silver-300 bg-white p-5 shadow-card sm:p-6">
+          <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card sm:p-6">
             <h2 className="mb-5 font-display text-sm uppercase tracking-[0.16em]">Cover image</h2>
             <ImageUploader
               field="image"
@@ -104,7 +120,7 @@ export default function CategoryForm({ values = {}, uploadsEnabled }: Props) {
         </div>
 
         <div className="space-y-6">
-          <section className="border border-silver-300 bg-white p-5 shadow-card">
+          <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card">
             <h2 className="mb-5 font-display text-sm uppercase tracking-[0.16em]">Display</h2>
 
             <div className="space-y-5">
@@ -116,10 +132,10 @@ export default function CategoryForm({ values = {}, uploadsEnabled }: Props) {
                   className="checkbox mt-0.5"
                 />
                 <span>
-                  <span className="block text-sm font-medium text-gunmetal-900">
+                  <span className="block text-sm font-medium text-gunmetal-900 dark:text-silver-50">
                     Show on homepage
                   </span>
-                  <span className="block text-[11px] text-silver-700">
+                  <span className="block text-[11px] text-silver-700 dark:text-silver-500">
                     Featured categories appear in “The Collections”.
                   </span>
                 </span>
@@ -136,7 +152,7 @@ export default function CategoryForm({ values = {}, uploadsEnabled }: Props) {
                   defaultValue={values.sortOrder ?? 0}
                   className="input"
                 />
-                <p className="mt-1.5 text-[11px] text-silver-700">
+                <p className="mt-1.5 text-[11px] text-silver-700 dark:text-silver-500">
                   Lower numbers come first everywhere the categories are listed.
                 </p>
               </div>
@@ -145,7 +161,7 @@ export default function CategoryForm({ values = {}, uploadsEnabled }: Props) {
         </div>
       </div>
 
-      <div className="sticky bottom-0 flex flex-wrap items-center justify-end gap-3 border-t border-silver-300 bg-silver-50/95 py-4 backdrop-blur">
+      <div className="sticky bottom-0 flex flex-wrap items-center justify-end gap-3 border-t border-silver-300 bg-silver-50/95 py-4 backdrop-blur dark:border-white/10 dark:bg-gunmetal-950/95">
         <Link href="/admin/categories" className="btn-outline">
           Cancel
         </Link>

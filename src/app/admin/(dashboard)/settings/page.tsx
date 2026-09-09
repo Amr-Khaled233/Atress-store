@@ -16,22 +16,22 @@ export default async function AdminSettingsPage() {
         <h1 className="font-display text-2xl font-bold uppercase tracking-wide sm:text-3xl">
           Settings
         </h1>
-        <p className="mt-2 text-sm text-gunmetal-600">
+        <p className="mt-2 text-sm text-gunmetal-600 dark:text-silver-400">
           WhatsApp number, store identity, contact details and your admin password.
         </p>
       </div>
 
       <SettingsForm settings={settings} />
 
-      <section className="border border-silver-300 bg-white p-5 shadow-card sm:p-6">
+      <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card sm:p-6">
         <h2 className="mb-1 font-display text-sm uppercase tracking-[0.16em]">Admin password</h2>
-        <p className="mb-6 text-xs text-gunmetal-600">
+        <p className="mb-6 text-xs text-gunmetal-600 dark:text-silver-400">
           Signed in as <strong>{session?.email}</strong>.
         </p>
         <PasswordForm />
       </section>
 
-      <section className="border border-silver-300 bg-white p-5 shadow-card sm:p-6">
+      <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card sm:p-6">
         <h2 className="mb-5 font-display text-sm uppercase tracking-[0.16em]">System status</h2>
 
         <dl className="grid gap-4 sm:grid-cols-2">
@@ -61,17 +61,17 @@ export default async function AdminSettingsPage() {
               badText: '',
             },
           ].map((item) => (
-            <div key={item.label} className="flex items-start gap-3 border border-silver-300 p-4">
+            <div key={item.label} className="flex items-start gap-3 border border-silver-300 dark:border-white/10 p-4">
               <span
                 className={`mt-1 h-2.5 w-2.5 shrink-0 rounded-full ${
                   item.ok ? 'bg-forest-600' : 'bg-red-600'
                 }`}
               />
               <div>
-                <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-silver-700">
+                <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-silver-700 dark:text-silver-500">
                   {item.label}
                 </dt>
-                <dd className="mt-1 text-sm text-gunmetal-800">
+                <dd className="mt-1 text-sm text-gunmetal-800 dark:text-silver-100">
                   {item.ok ? item.okText : item.badText}
                 </dd>
               </div>

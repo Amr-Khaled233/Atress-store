@@ -73,7 +73,7 @@ export default function BannerForm({ uploadsEnabled }: { uploadsEnabled: boolean
 
       <label className="flex cursor-pointer items-center gap-3">
         <input type="checkbox" name="active" defaultChecked className="checkbox" />
-        <span className="text-sm text-gunmetal-800">Show this banner on the homepage</span>
+        <span className="text-sm text-gunmetal-800 dark:text-silver-100">Show this banner on the homepage</span>
       </label>
 
       <div className="flex justify-end">

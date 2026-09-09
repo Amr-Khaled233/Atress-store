@@ -1,6 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
+import { plural } from '@/lib/i18n/content';
+import { getI18n } from '@/lib/i18n/server';
 import { cn, PLACEHOLDER_IMAGE } from '@/lib/utils';
 
 type Props = {
@@ -15,7 +17,7 @@ type Props = {
   priority?: boolean;
 };
 
-export default function CategoryCard({
+export default async function CategoryCard({
   name,
   slug,
   image,
@@ -25,11 +27,13 @@ export default function CategoryCard({
   className,
   priority = false,
 }: Props) {
+  const { dict, locale } = await getI18n();
+
   return (
     <Link
       href={`/category/${slug}`}
       className={cn(
-        'group relative block overflow-hidden bg-gunmetal-900',
+        'group relative block overflow-hidden bg-gunmetal-900 hover-lift',
         size === 'tall' ? 'aspect-[3/4]' : 'aspect-[16/9]',
         className,
       )}
@@ -55,7 +59,9 @@ export default function CategoryCard({
           </p>
         ) : null}
         <p className="mt-3 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-forest-200">
-          {typeof count === 'number' ? `${count} ${count === 1 ? 'item' : 'items'}` : 'Explore'}
+          {typeof count === 'number'
+            ? plural(count, dict.common.item, dict.common.items, locale)
+            : dict.common.explore}
           <svg
             viewBox="0 0 24 24"
             fill="none"

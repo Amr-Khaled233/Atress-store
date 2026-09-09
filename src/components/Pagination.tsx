@@ -49,7 +49,7 @@ export default function Pagination({ page, totalPages, searchParams, basePath }:
       {pages.map((value, index) => (
         <span key={value} className="flex items-center gap-1.5">
           {index > 0 && value - pages[index - 1] > 1 ? (
-            <span className="px-1 text-silver-600">…</span>
+            <span className="px-1 text-silver-600 dark:text-silver-500">…</span>
           ) : null}
           <Link
             href={buildHref(basePath, searchParams, value)}
@@ -58,7 +58,7 @@ export default function Pagination({ page, totalPages, searchParams, basePath }:
               'flex h-10 min-w-10 items-center justify-center px-3 text-xs font-semibold transition-colors',
               value === page
                 ? 'bg-forest-700 text-silver-50'
-                : 'border border-silver-400 text-gunmetal-700 hover:border-forest-600 hover:text-forest-700',
+                : 'border border-silver-400 dark:border-white/15 text-gunmetal-700 dark:text-silver-300 hover:border-forest-600 hover:text-forest-700',
             )}
           >
             {value}
@@ -92,7 +92,7 @@ function PageLink({
     return (
       <span
         aria-disabled="true"
-        className="flex h-10 w-10 items-center justify-center border border-silver-300 text-silver-500"
+        className="flex h-10 w-10 items-center justify-center border border-silver-300 dark:border-white/10 text-silver-500"
       >
         {children}
       </span>
@@ -102,7 +102,7 @@ function PageLink({
     <Link
       href={href}
       aria-label={label}
-      className="flex h-10 w-10 items-center justify-center border border-silver-400 text-gunmetal-700 transition-colors hover:border-forest-600 hover:bg-forest-700 hover:text-silver-50"
+      className="flex h-10 w-10 items-center justify-center border border-silver-400 dark:border-white/15 text-gunmetal-700 dark:text-silver-300 transition-colors hover:border-forest-600 hover:bg-forest-700 hover:text-silver-50"
     >
       {children}
     </Link>

@@ -5,6 +5,7 @@ import CategoryCard from '@/components/CategoryCard';
 import EmptyState from '@/components/EmptyState';
 import Hero from '@/components/Hero';
 import ProductCard from '@/components/ProductCard';
+import Reveal from '@/components/Reveal';
 import SectionHeading from '@/components/SectionHeading';
 import { prisma, safeQuery } from '@/lib/db';
 import {
@@ -13,36 +14,22 @@ import {
   getFeaturedProducts,
   getNewArrivals,
 } from '@/lib/queries';
+import { localized } from '@/lib/i18n/content';
+import { getI18n } from '@/lib/i18n/server';
 import { getSettings } from '@/lib/settings';
 import { whatsappLink } from '@/lib/utils';
 
 export const dynamic = 'force-dynamic';
 
-const VALUE_PROPS = [
-  {
-    title: 'Curated Selection',
-    text: 'Every piece is hand-picked for fit, fabric and finish — no filler.',
-    icon: 'M12 3l2.4 5.6L20 10l-4.4 3.8L16.8 20 12 17l-4.8 3 1.2-6.2L4 10l5.6-1.4L12 3Z',
-  },
-  {
-    title: 'Premium Fabrics',
-    text: 'Breathable cottons, structured wools and finishes that hold their shape.',
-    icon: 'M4 7l8-4 8 4v10l-8 4-8-4V7Z',
-  },
-  {
-    title: 'Order on WhatsApp',
-    text: 'No checkout, no account. Send us a message and we handle the rest.',
-    icon: 'M21 15a4 4 0 0 1-4 4H8l-5 3V6a3 3 0 0 1 3-3h11a4 4 0 0 1 4 4v8Z',
-  },
-  {
-    title: 'Nationwide Delivery',
-    text: 'Fast, tracked shipping straight to your door, wherever you are.',
-    icon: 'M3 7h11v8H3V7Zm11 3h4l3 3v2h-7v-5Z',
-  },
+const VALUE_ICONS = [
+  'M12 3l2.4 5.6L20 10l-4.4 3.8L16.8 20 12 17l-4.8 3 1.2-6.2L4 10l5.6-1.4L12 3Z',
+  'M4 7l8-4 8 4v10l-8 4-8-4V7Z',
+  'M21 15a4 4 0 0 1-4 4H8l-5 3V6a3 3 0 0 1 3-3h11a4 4 0 0 1 4 4v8Z',
+  'M3 7h11v8H3V7Zm11 3h4l3 3v2h-7v-5Z',
 ];
 
 export default async function HomePage() {
-  const [settings, featuredCategories, featuredProducts, newArrivals, banners, counts] =
+  const [settings, featuredCategories, featuredProducts, newArrivals, banners, counts, i18n] =
     await Promise.all([
       getSettings(),
       getFeaturedCategories(6),
@@ -56,7 +43,17 @@ export default async function HomePage() {
         }),
         { products: 0, categories: 0 },
       ),
+      getI18n(),
     ]);
+
+  const { dict, locale } = i18n;
+
+  const valueProps = [
+    { title: dict.home.valueProps.curatedTitle, text: dict.home.valueProps.curatedText },
+    { title: dict.home.valueProps.fabricsTitle, text: dict.home.valueProps.fabricsText },
+    { title: dict.home.valueProps.whatsappTitle, text: dict.home.valueProps.whatsappText },
+    { title: dict.home.valueProps.deliveryTitle, text: dict.home.valueProps.deliveryText },
+  ];
 
   // Fall back to the newest arrivals when nothing has been marked as featured.
   const showcase = featuredProducts.length > 0 ? featuredProducts : newArrivals;
@@ -68,20 +65,20 @@ export default async function HomePage() {
       <Hero settings={settings} stats={counts} />
 
       {/* Value props */}
-      <section className="border-b border-silver-300 bg-white">
+      <section className="border-b border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900">
         <div className="container-page grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4">
-          {VALUE_PROPS.map((prop) => (
-            <div key={prop.title} className="flex gap-4">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-forest-200 bg-forest-50 text-forest-700">
+          {valueProps.map((prop, index) => (
+            <Reveal key={prop.title} delay={index * 90} className="flex gap-4">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-forest-200 dark:border-forest-700 bg-forest-50 dark:bg-forest-900/40 text-forest-700 dark:text-forest-300">
                 <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6">
-                  <path d={prop.icon} strokeLinecap="round" strokeLinejoin="round" />
+                  <path d={VALUE_ICONS[index]} strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </div>
               <div>
                 <h3 className="font-display text-sm uppercase tracking-[0.14em]">{prop.title}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-gunmetal-600">{prop.text}</p>
+                <p className="mt-1.5 text-xs leading-relaxed text-gunmetal-600 dark:text-silver-400">{prop.text}</p>
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -89,10 +86,10 @@ export default async function HomePage() {
       {isEmpty ? (
         <section className="container-page py-20">
           <EmptyState
-            title="Your catalogue is empty"
-            description="Sign in to the admin dashboard to add your first categories and products — they will appear here instantly."
+            title={dict.home.emptyTitle}
+            description={dict.home.emptyText}
             actionHref="/admin"
-            actionLabel="Open admin dashboard"
+            actionLabel={dict.home.emptyAction}
           />
         </section>
       ) : null}
@@ -101,23 +98,24 @@ export default async function HomePage() {
       {featuredCategories.length > 0 ? (
         <section className="container-page py-20">
           <SectionHeading
-            eyebrow="Shop by category"
-            title="The Collections"
-            description="From sharp tailoring to relaxed everyday essentials — find your lane."
+            eyebrow={dict.home.categoriesEyebrow}
+            title={dict.home.categoriesTitle}
+            description={dict.home.categoriesText}
             href="/categories"
-            linkLabel="All categories"
+            linkLabel={dict.home.allCategories}
           />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {featuredCategories.map((category, index) => (
-              <CategoryCard
-                key={category.id}
-                name={category.name}
-                slug={category.slug}
-                image={category.image}
-                description={category.description}
-                count={category._count.products}
-                priority={index < 3}
-              />
+              <Reveal key={category.id} delay={index * 90}>
+                <CategoryCard
+                  name={localized(category.name, category.nameAr, locale)}
+                  slug={category.slug}
+                  image={category.image}
+                  description={localized(category.description, category.descriptionAr, locale)}
+                  count={category._count.products}
+                  priority={index < 3}
+                />
+              </Reveal>
             ))}
           </div>
         </section>
@@ -125,17 +123,21 @@ export default async function HomePage() {
 
       {/* Featured products */}
       {showcase.length > 0 ? (
-        <section className="border-y border-silver-300 bg-white">
+        <section className="border-y border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900">
           <div className="container-page py-20">
             <SectionHeading
-              eyebrow={featuredProducts.length > 0 ? 'Handpicked' : 'Just landed'}
-              title={featuredProducts.length > 0 ? 'Featured Pieces' : 'New Arrivals'}
-              description="Ask about any piece on WhatsApp — sizes, colours and availability."
+              eyebrow={
+                featuredProducts.length > 0 ? dict.home.featuredEyebrow : dict.home.newEyebrow
+              }
+              title={featuredProducts.length > 0 ? dict.home.featuredTitle : dict.home.newTitle}
+              description={dict.home.featuredText}
               href="/products"
             />
             <div className="grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
               {showcase.slice(0, 8).map((product, index) => (
-                <ProductCard key={product.id} product={product} priority={index < 4} />
+                <Reveal key={product.id} delay={(index % 4) * 80}>
+                  <ProductCard product={product} priority={index < 4} />
+                </Reveal>
               ))}
             </div>
           </div>
@@ -168,7 +170,7 @@ export default async function HomePage() {
                     <p className="mt-3 text-sm text-silver-300">{banner.subtitle}</p>
                   ) : null}
                   <span className="mt-6 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-forest-200">
-                    Discover
+                    {dict.common.discover}
                     <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2">
                       <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
@@ -184,14 +186,16 @@ export default async function HomePage() {
       {mostViewed.length > 0 && mostViewed[0].views > 0 ? (
         <section className="container-page pb-20">
           <SectionHeading
-            eyebrow="What everyone is looking at"
-            title="Trending Now"
+            eyebrow={dict.home.trendingEyebrow}
+            title={dict.home.trendingTitle}
             href="/products?sort=popular"
-            linkLabel="See ranking"
+            linkLabel={dict.home.trendingLink}
           />
           <div className="grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
-            {mostViewed.map((product) => (
-              <ProductCard key={product.id} product={product} />
+            {mostViewed.map((product, index) => (
+              <Reveal key={product.id} delay={index * 80}>
+                <ProductCard product={product} />
+              </Reveal>
             ))}
           </div>
         </section>
@@ -202,40 +206,40 @@ export default async function HomePage() {
         <div className="container-page grid gap-12 py-20 lg:grid-cols-2 lg:items-center">
           <div>
             <SectionHeading
-              eyebrow="About ATREES"
-              title={settings.aboutTitle}
+              eyebrow={dict.home.aboutEyebrow}
+              title={localized(settings.aboutTitle, settings.aboutTitleAr, locale)}
               invert
               className="mb-6"
             />
             <p className="max-w-xl text-sm leading-relaxed text-silver-400 sm:text-base">
-              {settings.aboutText}
+              {localized(settings.aboutText, settings.aboutTextAr, locale)}
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link href="/products" className="btn-primary">
-                Browse the catalogue
+                {dict.common.browseCatalogue}
               </Link>
               <Link href="/about" className="btn-ghost-light">
-                Our story
+                {dict.home.ourStory}
               </Link>
             </div>
           </div>
 
           <div className="border border-white/12 bg-white/[0.04] p-8 backdrop-blur sm:p-10">
-            <p className="eyebrow text-forest-200">Need help choosing?</p>
+            <p className="eyebrow text-forest-200">{dict.home.helpEyebrow}</p>
             <h3 className="mt-3 font-display text-2xl font-bold uppercase text-silver-50 sm:text-3xl">
-              Talk to us on WhatsApp
+              {dict.home.helpTitle}
             </h3>
-            <p className="mt-4 text-sm leading-relaxed text-silver-400">
-              Send us the piece you like and we will confirm your size, colour and delivery — no
-              account, no checkout, just a quick chat.
-            </p>
+            <p className="mt-4 text-sm leading-relaxed text-silver-400">{dict.home.helpText}</p>
             <a
-              href={whatsappLink(settings.whatsappNumber, settings.whatsappMsg)}
+              href={whatsappLink(
+                settings.whatsappNumber,
+                localized(settings.whatsappMsg, settings.whatsappMsgAr, locale),
+              )}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-whatsapp mt-8 w-full sm:w-auto"
             >
-              Start a chat · +{settings.whatsappNumber}
+              {dict.home.startChat} · +{settings.whatsappNumber}
             </a>
           </div>
         </div>

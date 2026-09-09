@@ -3,6 +3,7 @@ import { prisma, safeQuery } from './db';
 export type ProductCard = {
   id: string;
   name: string;
+  nameAr: string | null;
   slug: string;
   price: string;
   oldPrice: string | null;
@@ -12,12 +13,13 @@ export type ProductCard = {
   isNew: boolean;
   featured: boolean;
   views: number;
-  category: { name: string; slug: string } | null;
+  category: { name: string; nameAr: string | null; slug: string } | null;
 };
 
 const cardSelect = {
   id: true,
   name: true,
+  nameAr: true,
   slug: true,
   price: true,
   oldPrice: true,
@@ -27,12 +29,13 @@ const cardSelect = {
   isNew: true,
   featured: true,
   views: true,
-  category: { select: { name: true, slug: true } },
+  category: { select: { name: true, nameAr: true, slug: true } },
 } as const;
 
 type RawCard = {
   id: string;
   name: string;
+  nameAr: string | null;
   slug: string;
   price: unknown;
   oldPrice: unknown;
@@ -42,7 +45,7 @@ type RawCard = {
   isNew: boolean;
   featured: boolean;
   views: number;
-  category: { name: string; slug: string } | null;
+  category: { name: string; nameAr: string | null; slug: string } | null;
 };
 
 /** Prisma Decimal values are not serialisable across the RSC boundary. */
@@ -140,6 +143,7 @@ export async function getProducts(filters: ProductFilters = {}) {
       { name: { contains: filters.q, mode: 'insensitive' } },
       { nameAr: { contains: filters.q, mode: 'insensitive' } },
       { description: { contains: filters.q, mode: 'insensitive' } },
+      { descriptionAr: { contains: filters.q, mode: 'insensitive' } },
     ];
   }
   if (filters.minPrice != null || filters.maxPrice != null) {
@@ -192,7 +196,7 @@ export async function getProductBySlug(slug: string) {
     () =>
       prisma.product.findUnique({
         where: { slug },
-        include: { category: { select: { id: true, name: true, slug: true } } },
+        include: { category: { select: { id: true, name: true, nameAr: true, slug: true } } },
       }),
     null,
   );

@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 import { WhatsappGlyph } from '@/components/Header';
+import { useI18n } from '@/components/LocaleProvider';
 import { cn, whatsappLink } from '@/lib/utils';
 
 type Props = {
@@ -16,6 +17,7 @@ type Props = {
  * /admin). Opens a direct chat with the number configured in the dashboard.
  */
 export default function WhatsAppFloat({ number, message }: Props) {
+  const { dict } = useI18n();
   const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
   const [showLabel, setShowLabel] = useState(false);
@@ -40,7 +42,7 @@ export default function WhatsAppFloat({ number, message }: Props) {
   return (
     <div
       className={cn(
-        'fixed bottom-5 right-4 z-40 transition-all duration-500 sm:bottom-7 sm:right-7',
+        'fixed bottom-5 end-4 z-40 transition-all duration-500 sm:bottom-7 sm:end-7',
         mounted ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0',
       )}
     >
@@ -48,21 +50,21 @@ export default function WhatsAppFloat({ number, message }: Props) {
         href={whatsappLink(number, message)}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat with us on WhatsApp"
+        aria-label={dict.common.whatsappAria}
         onMouseEnter={() => setShowLabel(true)}
         onMouseLeave={() => setShowLabel(false)}
         className="group relative flex items-center"
       >
         {/* Pulsing halo */}
-        <span className="absolute right-0 h-14 w-14 rounded-full bg-[#1FA855]/40 animate-pulse-ring" />
+        <span className="absolute end-0 h-14 w-14 rounded-full bg-[#1FA855]/40 animate-pulse-ring" />
 
         <span
           className={cn(
-            'mr-[-28px] hidden items-center whitespace-nowrap rounded-full bg-gunmetal-900 py-2.5 pl-4 pr-9 text-[11px] font-semibold uppercase tracking-[0.14em] text-silver-50 shadow-lift transition-all duration-300 sm:flex',
-            showLabel ? 'translate-x-0 opacity-100' : 'pointer-events-none translate-x-4 opacity-0',
+            'me-[-28px] hidden items-center whitespace-nowrap rounded-full bg-gunmetal-900 py-2.5 ps-4 pe-9 text-[11px] font-semibold uppercase tracking-[0.14em] text-silver-50 shadow-lift transition-all duration-300 sm:flex',
+            showLabel ? 'translate-x-0 opacity-100' : 'pointer-events-none translate-x-4 opacity-0 rtl:-translate-x-4',
           )}
         >
-          Chat with us
+          {dict.common.chatWithUs}
         </span>
 
         <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#1FA855] text-white shadow-lift ring-4 ring-white/70 transition-transform duration-200 group-hover:scale-105 group-active:scale-95">

@@ -8,6 +8,8 @@ import Pagination from '@/components/Pagination';
 import ProductCard from '@/components/ProductCard';
 import ProductFilters from '@/components/ProductFilters';
 import { parseFilters, type SearchParams } from '@/lib/filters';
+import { localized, plural } from '@/lib/i18n/content';
+import { getI18n } from '@/lib/i18n/server';
 import { getCategories, getCategoryBySlug, getPriceRange, getProducts } from '@/lib/queries';
 
 export const dynamic = 'force-dynamic';
@@ -37,24 +39,21 @@ export default async function CategoryPage({ params, searchParams }: Props) {
 
   const filters = { ...parseFilters(query), category: slug };
 
-  const [{ products, total, page, totalPages }, categories, priceRange] = await Promise.all([
-    getProducts(filters),
-    getCategories(),
-    getPriceRange(),
-  ]);
+  const [{ products, total, page, totalPages }, categories, priceRange, { dict, locale }] =
+    await Promise.all([getProducts(filters), getCategories(), getPriceRange(), getI18n()]);
 
   return (
     <>
       <PageHeader
-        eyebrow="Collection"
-        title={category.name}
-        description={category.description}
+        eyebrow={dict.categories.collection}
+        title={localized(category.name, category.nameAr, locale)}
+        description={localized(category.description, category.descriptionAr, locale)}
         breadcrumbs={[
-          { label: 'Home', href: '/' },
-          { label: 'Categories', href: '/categories' },
-          { label: category.name },
+          { label: dict.breadcrumb.home, href: '/' },
+          { label: dict.breadcrumb.categories, href: '/categories' },
+          { label: localized(category.name, category.nameAr, locale) },
         ]}
-        meta={`${total} ${total === 1 ? 'product' : 'products'} in this collection`}
+        meta={`${plural(total, dict.common.product, dict.common.products, locale)} ${dict.categories.inCollection}`}
       />
 
       <section className="container-page py-12">
@@ -62,7 +61,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
           <Suspense fallback={<div className="hidden w-64 shrink-0 lg:block" />}>
             <ProductFilters
               categories={categories.map((item) => ({
-                name: item.name,
+                name: localized(item.name, item.nameAr, locale),
                 slug: item.slug,
                 count: item._count.products,
               }))}
@@ -75,10 +74,10 @@ export default async function CategoryPage({ params, searchParams }: Props) {
           <div className="min-w-0 flex-1">
             {products.length === 0 ? (
               <EmptyState
-                title="Nothing here yet"
-                description="This collection has no products matching your filters. Try clearing them or explore the full catalogue."
+                title={dict.categories.nothingTitle}
+                description={dict.categories.nothingText}
                 actionHref="/products"
-                actionLabel="Browse all products"
+                actionLabel={dict.categories.emptyAction}
               />
             ) : (
               <>

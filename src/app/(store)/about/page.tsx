@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import PageHeader from '@/components/PageHeader';
+import { localized } from '@/lib/i18n/content';
+import { getI18n } from '@/lib/i18n/server';
 import { getSettings } from '@/lib/settings';
 import { whatsappLink } from '@/lib/utils';
 
@@ -12,74 +14,56 @@ export const metadata: Metadata = {
   description: "The story behind ATREES — Men's Fashion & More.",
 };
 
-const PILLARS = [
-  {
-    title: 'Fit First',
-    text: 'Cuts developed on real bodies, not mannequins. Sharp shoulders, clean drape, no guesswork.',
-  },
-  {
-    title: 'Honest Fabrics',
-    text: 'Long-staple cottons, structured wool blends and denim that softens instead of wearing out.',
-  },
-  {
-    title: 'Considered Detail',
-    text: 'Reinforced seams, matched buttons, finished edges — the parts you only notice after a year.',
-  },
-  {
-    title: 'Direct Service',
-    text: 'One conversation on WhatsApp replaces carts, accounts and forms. Ask, confirm, done.',
-  },
-];
 
 export default async function AboutPage() {
-  const settings = await getSettings();
+  const [settings, { dict, locale }] = await Promise.all([getSettings(), getI18n()]);
 
   return (
     <>
       <PageHeader
-        eyebrow="Our story"
-        title={settings.aboutTitle}
-        description={settings.tagline}
-        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'About' }]}
+        eyebrow={dict.about.eyebrow}
+        title={localized(settings.aboutTitle, settings.aboutTitleAr, locale)}
+        description={localized(settings.tagline, settings.taglineAr, locale)}
+        breadcrumbs={[{ label: dict.breadcrumb.home, href: '/' }, { label: dict.nav.about }]}
       />
 
       <section className="container-page py-16">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
           <div>
-            <p className="text-base leading-relaxed text-gunmetal-700">{settings.aboutText}</p>
-            <p className="mt-6 text-sm leading-relaxed text-gunmetal-600">
-              {settings.storeName} started with a simple frustration: menswear that either looked
-              good and fell apart, or lasted forever and looked like nothing at all. We build the
-              middle ground — pieces you reach for on a Monday morning and still trust on a Friday
-              night. Everything in this catalogue is selected by hand, checked in person, and priced
-              without the retail theatre.
+            <p className="text-base leading-relaxed text-gunmetal-700 dark:text-silver-300">
+              {localized(settings.aboutText, settings.aboutTextAr, locale)}
             </p>
-            <p className="mt-6 text-sm leading-relaxed text-gunmetal-600">
-              We keep the shopping part deliberately human. Browse the collection here, then message
-              us on WhatsApp and talk to an actual person about sizing, colours and delivery.
+            <p className="mt-6 text-sm leading-relaxed text-gunmetal-600 dark:text-silver-400">
+              {dict.about.intro}
+            </p>
+            <p className="mt-6 text-sm leading-relaxed text-gunmetal-600 dark:text-silver-400">
+              {dict.about.intro2}
             </p>
 
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <Link href="/products" className="btn-primary">
-                Browse the catalogue
+                {dict.common.browseCatalogue}
               </Link>
               <a
-                href={whatsappLink(settings.whatsappNumber, settings.whatsappMsg)}
+                href={whatsappLink(
+                settings.whatsappNumber,
+                localized(settings.whatsappMsg, settings.whatsappMsgAr, locale),
+              )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-outline"
               >
-                Talk to us
+                {dict.about.talkToUs}
               </a>
             </div>
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2">
-            {PILLARS.map((pillar) => (
-              <div key={pillar.title} className="border border-silver-300 bg-white p-6 shadow-card">
+            {dict.about.pillars.map((pillar) => (
+              <div key={pillar.title} className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-6 shadow-card">
                 <div className="mb-4 h-px w-8 bg-gold-500" />
                 <h3 className="font-display text-sm uppercase tracking-[0.14em]">{pillar.title}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-gunmetal-600">{pillar.text}</p>
+                <p className="mt-2 text-xs leading-relaxed text-gunmetal-600 dark:text-silver-400">{pillar.text}</p>
               </div>
             ))}
           </div>
@@ -88,11 +72,7 @@ export default async function AboutPage() {
 
       <section className="bg-forest-deep">
         <div className="container-page grid gap-8 py-14 sm:grid-cols-3">
-          {[
-            { value: 'Curated', label: 'Every piece hand-picked' },
-            { value: 'Premium', label: 'Fabrics built to last' },
-            { value: 'Direct', label: 'Ordering over WhatsApp' },
-          ].map((item) => (
+          {dict.about.stats.map((item) => (
             <div key={item.value} className="text-center">
               <p className="font-display text-2xl font-bold uppercase tracking-wide text-silver-50 sm:text-3xl">
                 {item.value}

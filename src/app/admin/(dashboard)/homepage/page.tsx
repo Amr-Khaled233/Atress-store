@@ -52,7 +52,7 @@ export default async function AdminHomepagePage() {
         <h1 className="font-display text-2xl font-bold uppercase tracking-wide sm:text-3xl">
           Homepage content
         </h1>
-        <p className="mt-2 text-sm text-gunmetal-600">
+        <p className="mt-2 text-sm text-gunmetal-600 dark:text-silver-400">
           Hero section, promo banners, and what gets featured on the storefront home.
         </p>
       </div>
@@ -60,17 +60,17 @@ export default async function AdminHomepagePage() {
       <HomepageForm settings={settings} uploadsEnabled={blobConfigured} />
 
       {/* Banners */}
-      <section className="border border-silver-300 bg-white p-5 shadow-card sm:p-6">
+      <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card sm:p-6">
         <h2 className="mb-1 font-display text-sm uppercase tracking-[0.16em]">Promo banners</h2>
-        <p className="mb-6 text-xs text-gunmetal-600">
+        <p className="mb-6 text-xs text-gunmetal-600 dark:text-silver-400">
           The first two active banners are shown side by side on the homepage.
         </p>
 
         {banners.length > 0 ? (
           <ul className="mb-8 grid gap-4 sm:grid-cols-2">
             {banners.map((banner) => (
-              <li key={banner.id} className="border border-silver-300">
-                <div className="relative aspect-[16/9] bg-silver-200">
+              <li key={banner.id} className="border border-silver-300 dark:border-white/10">
+                <div className="relative aspect-[16/9] bg-silver-200 dark:bg-gunmetal-800">
                   <Image
                     src={banner.image}
                     alt={banner.title}
@@ -86,12 +86,12 @@ export default async function AdminHomepagePage() {
                 </div>
                 <div className="flex items-start justify-between gap-3 p-4">
                   <div className="min-w-0">
-                    <p className="truncate font-medium text-gunmetal-900">{banner.title}</p>
+                    <p className="truncate font-medium text-gunmetal-900 dark:text-silver-50">{banner.title}</p>
                     {banner.subtitle ? (
-                      <p className="truncate text-xs text-gunmetal-600">{banner.subtitle}</p>
+                      <p className="truncate text-xs text-gunmetal-600 dark:text-silver-400">{banner.subtitle}</p>
                     ) : null}
                     {banner.link ? (
-                      <p className="mt-1 truncate text-[11px] text-silver-700">→ {banner.link}</p>
+                      <p className="mt-1 truncate text-[11px] text-silver-700 dark:text-silver-500">→ {banner.link}</p>
                     ) : null}
                   </div>
                   <DeleteButton
@@ -107,8 +107,8 @@ export default async function AdminHomepagePage() {
           </ul>
         ) : null}
 
-        <div className="border-t border-silver-300 pt-6">
-          <h3 className="mb-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-gunmetal-600">
+        <div className="border-t border-silver-300 dark:border-white/10 pt-6">
+          <h3 className="mb-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-gunmetal-600 dark:text-silver-400">
             Add a banner
           </h3>
           <BannerForm uploadsEnabled={blobConfigured} />
@@ -116,11 +116,11 @@ export default async function AdminHomepagePage() {
       </section>
 
       {/* Featured products */}
-      <section className="border border-silver-300 bg-white p-5 shadow-card sm:p-6">
+      <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card sm:p-6">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="font-display text-sm uppercase tracking-[0.16em]">Featured products</h2>
-            <p className="mt-1 text-xs text-gunmetal-600">
+            <p className="mt-1 text-xs text-gunmetal-600 dark:text-silver-400">
               {featured.length === 0
                 ? 'Nothing featured — the homepage falls back to your newest arrivals.'
                 : `${featured.length} product${featured.length === 1 ? '' : 's'} in the homepage showcase.`}
@@ -134,8 +134,8 @@ export default async function AdminHomepagePage() {
         {featured.length > 0 ? (
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {featured.map((product) => (
-              <li key={product.id} className="border border-silver-300">
-                <div className="relative aspect-portrait bg-silver-200">
+              <li key={product.id} className="border border-silver-300 dark:border-white/10">
+                <div className="relative aspect-portrait bg-silver-200 dark:bg-gunmetal-800">
                   <Image
                     src={productImage(product.images)}
                     alt=""
@@ -145,15 +145,15 @@ export default async function AdminHomepagePage() {
                   />
                 </div>
                 <div className="p-3">
-                  <p className="truncate text-sm font-medium text-gunmetal-900">{product.name}</p>
-                  <p className="truncate text-[11px] text-silver-700">
+                  <p className="truncate text-sm font-medium text-gunmetal-900 dark:text-silver-50">{product.name}</p>
+                  <p className="truncate text-[11px] text-silver-700 dark:text-silver-500">
                     {product.category?.name ?? '—'}
                   </p>
                   <div className="mt-2.5 flex items-center justify-between gap-2">
                     <FlagToggle id={product.id} field="featured" value={product.featured} withLabel />
                     <Link
                       href={`/admin/products/${product.id}/edit`}
-                      className="text-[11px] uppercase tracking-[0.12em] text-forest-700 underline"
+                      className="text-[11px] uppercase tracking-[0.12em] text-forest-700 dark:text-forest-300 underline"
                     >
                       Edit
                     </Link>
@@ -163,20 +163,20 @@ export default async function AdminHomepagePage() {
             ))}
           </ul>
         ) : (
-          <p className="border border-dashed border-silver-400 px-4 py-8 text-center text-sm text-gunmetal-600">
+          <p className="border border-dashed border-silver-400 dark:border-white/15 px-4 py-8 text-center text-sm text-gunmetal-600 dark:text-silver-400">
             Open any product and tick <strong>Featured on homepage</strong> to add it here.
           </p>
         )}
       </section>
 
       {/* Featured categories */}
-      <section className="border border-silver-300 bg-white p-5 shadow-card sm:p-6">
+      <section className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-5 shadow-card sm:p-6">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="font-display text-sm uppercase tracking-[0.16em]">
               Categories on the homepage
             </h2>
-            <p className="mt-1 text-xs text-gunmetal-600">
+            <p className="mt-1 text-xs text-gunmetal-600 dark:text-silver-400">
               {featuredCategories.length} shown in “The Collections”.
             </p>
           </div>
@@ -190,9 +190,9 @@ export default async function AdminHomepagePage() {
             {featuredCategories.map((category) => (
               <li
                 key={category.id}
-                className="flex items-center gap-3 border border-silver-300 p-3"
+                className="flex items-center gap-3 border border-silver-300 dark:border-white/10 p-3"
               >
-                <div className="relative h-12 w-16 shrink-0 overflow-hidden bg-silver-200">
+                <div className="relative h-12 w-16 shrink-0 overflow-hidden bg-silver-200 dark:bg-gunmetal-800">
                   <Image
                     src={category.image || productImage([])}
                     alt=""
@@ -202,14 +202,14 @@ export default async function AdminHomepagePage() {
                   />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium text-gunmetal-900">{category.name}</p>
-                  <p className="text-[11px] text-silver-700">
+                  <p className="truncate text-sm font-medium text-gunmetal-900 dark:text-silver-50">{category.name}</p>
+                  <p className="text-[11px] text-silver-700 dark:text-silver-500">
                     {category._count.products} products
                   </p>
                 </div>
                 <Link
                   href={`/admin/categories/${category.id}/edit`}
-                  className="shrink-0 text-[11px] uppercase tracking-[0.12em] text-forest-700 underline"
+                  className="shrink-0 text-[11px] uppercase tracking-[0.12em] text-forest-700 dark:text-forest-300 underline"
                 >
                   Edit
                 </Link>
@@ -217,7 +217,7 @@ export default async function AdminHomepagePage() {
             ))}
           </ul>
         ) : (
-          <p className="border border-dashed border-silver-400 px-4 py-8 text-center text-sm text-gunmetal-600">
+          <p className="border border-dashed border-silver-400 dark:border-white/15 px-4 py-8 text-center text-sm text-gunmetal-600 dark:text-silver-400">
             Tick <strong>Show on homepage</strong> on a category to feature it here.
           </p>
         )}

@@ -1,6 +1,8 @@
 import Link from 'next/link';
 
 import Logo from '@/components/Logo';
+import { localized } from '@/lib/i18n/content';
+import { getI18n } from '@/lib/i18n/server';
 import type { SiteSettings } from '@/lib/settings';
 import { whatsappLink } from '@/lib/utils';
 
@@ -27,7 +29,8 @@ const SOCIALS = [
   },
 ];
 
-export default function Footer({ settings, categories }: FooterProps) {
+export default async function Footer({ settings, categories }: FooterProps) {
+  const { dict, locale } = await getI18n();
   const year = new Date().getFullYear();
   const socials = SOCIALS.filter((social) => settings[social.key]);
 
@@ -35,9 +38,13 @@ export default function Footer({ settings, categories }: FooterProps) {
     <footer className="mt-24 bg-forest-deep text-silver-300">
       <div className="container-page grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-4">
         <div className="sm:col-span-2 lg:col-span-1">
-          <Logo storeName={settings.storeName} tagline={settings.tagline} variant="light" />
+          <Logo
+            storeName={settings.storeName}
+            tagline={localized(settings.tagline, settings.taglineAr, locale)}
+            variant="light"
+          />
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-silver-400">
-            {settings.aboutText}
+            {localized(settings.aboutText, settings.aboutTextAr, locale)}
           </p>
           {socials.length > 0 ? (
             <div className="mt-6 flex gap-3">
@@ -60,14 +67,14 @@ export default function Footer({ settings, categories }: FooterProps) {
         </div>
 
         <nav aria-label="Explore">
-          <h3 className="mb-5 text-sm tracking-[0.2em] text-silver-50">Explore</h3>
+          <h3 className="mb-5 text-sm tracking-[0.2em] text-silver-50">{dict.footer.explore}</h3>
           <ul className="space-y-3 text-sm">
             {[
-              { href: '/', label: 'Home' },
-              { href: '/categories', label: 'Categories' },
-              { href: '/products', label: 'All Products' },
-              { href: '/about', label: 'About Us' },
-              { href: '/contact', label: 'Contact' },
+              { href: '/', label: dict.nav.home },
+              { href: '/categories', label: dict.nav.categories },
+              { href: '/products', label: dict.nav.products },
+              { href: '/about', label: dict.nav.about },
+              { href: '/contact', label: dict.nav.contact },
             ].map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="text-silver-400 transition-colors hover:text-forest-200">
@@ -79,7 +86,7 @@ export default function Footer({ settings, categories }: FooterProps) {
         </nav>
 
         <nav aria-label="Collections">
-          <h3 className="mb-5 text-sm tracking-[0.2em] text-silver-50">Collections</h3>
+          <h3 className="mb-5 text-sm tracking-[0.2em] text-silver-50">{dict.footer.collections}</h3>
           {categories.length > 0 ? (
             <ul className="space-y-3 text-sm">
               {categories.slice(0, 6).map((category) => (
@@ -94,12 +101,12 @@ export default function Footer({ settings, categories }: FooterProps) {
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-silver-500">Collections coming soon.</p>
+            <p className="text-sm text-silver-500">{dict.footer.comingSoon}</p>
           )}
         </nav>
 
         <div>
-          <h3 className="mb-5 text-sm tracking-[0.2em] text-silver-50">Get in touch</h3>
+          <h3 className="mb-5 text-sm tracking-[0.2em] text-silver-50">{dict.footer.getInTouch}</h3>
           <ul className="space-y-3 text-sm text-silver-400">
             <li>
               <a
@@ -108,7 +115,7 @@ export default function Footer({ settings, categories }: FooterProps) {
                 rel="noopener noreferrer"
                 className="transition-colors hover:text-forest-200"
               >
-                WhatsApp: +{settings.whatsappNumber}
+                {dict.contact.whatsapp}: +{settings.whatsappNumber}
               </a>
             </li>
             {settings.phone ? (
@@ -134,7 +141,7 @@ export default function Footer({ settings, categories }: FooterProps) {
             rel="noopener noreferrer"
             className="btn-whatsapp mt-6 w-full"
           >
-            Order on WhatsApp
+            {dict.nav.orderOnWhatsapp}
           </a>
         </div>
       </div>
@@ -142,11 +149,9 @@ export default function Footer({ settings, categories }: FooterProps) {
       <div className="border-t border-white/10">
         <div className="container-page flex flex-col items-center justify-between gap-3 py-6 text-[11px] uppercase tracking-[0.18em] text-silver-500 sm:flex-row">
           <p>
-            © {year} {settings.storeName}. All rights reserved.
+            © {year} {settings.storeName}. {dict.footer.rights}
           </p>
-          <p className="text-silver-600">
-            Catalogue only — orders are completed over WhatsApp.
-          </p>
+          <p className="text-silver-600">{dict.footer.catalogueOnly}</p>
         </div>
       </div>
     </footer>
