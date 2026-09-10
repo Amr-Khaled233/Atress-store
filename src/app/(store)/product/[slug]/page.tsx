@@ -126,11 +126,6 @@ export default async function ProductPage({ params }: Props) {
             <h1 className="mt-3 font-display text-3xl font-bold uppercase leading-tight tracking-tight text-gunmetal-900 dark:text-silver-50 sm:text-4xl">
               {productName}
             </h1>
-            {locale === 'en' && product.nameAr ? (
-              <p className="mt-2 font-arabic text-lg text-gunmetal-600 dark:text-silver-400" dir="rtl">
-                {product.nameAr}
-              </p>
-            ) : null}
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <span className="font-display text-3xl font-bold text-forest-700 dark:text-forest-300">

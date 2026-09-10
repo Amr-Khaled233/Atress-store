@@ -1,16 +1,22 @@
 import type { Locale } from './dictionaries';
 
 /**
- * Picks the Arabic version of a catalogue field when the visitor is browsing in
- * Arabic and the shop has provided one; otherwise falls back to the default.
+ * Picks the catalogue field in the visitor's language.
+ *
+ * The fallback runs both ways on purpose. A shop often fills only one language
+ * for a given product, and showing the other language beats showing an empty
+ * description or a blank name.
  */
 export function localized(
   value: string | null | undefined,
   arabic: string | null | undefined,
   locale: Locale,
 ) {
-  if (locale === 'ar' && arabic && arabic.trim() !== '') return arabic;
-  return value ?? '';
+  const english = value?.trim() ?? '';
+  const arabicText = arabic?.trim() ?? '';
+
+  if (locale === 'ar') return arabicText || english;
+  return english || arabicText;
 }
 
 /**
