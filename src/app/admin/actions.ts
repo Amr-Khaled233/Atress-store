@@ -11,6 +11,8 @@ import {
   requireSession,
 } from '@/lib/auth';
 import { deleteImages, readImageUrl, readImageUrls } from '@/lib/blob';
+import { Prisma } from '@prisma/client';
+
 import { prisma } from '@/lib/db';
 import { isValidWhatsapp, makeSlug, parseList, toInternationalNumber } from '@/lib/utils';
 
@@ -577,4 +579,73 @@ export async function deleteAdminAction(form: FormData): Promise<void> {
   }
 
   redirect('/admin/team');
+}
+
+/* ------------------------------------------------------------ page copy */
+
+/**
+ * Repeatable blocks arrive as one JSON string per list, produced by the
+ * repeater in the form. Anything malformed is stored as null so the page falls
+ * back to its built-in wording instead of rendering empty cards.
+ */
+function readBlocks(form: FormData, key: string, fields: string[]) {
+  const raw = text(form, key);
+  if (!raw) return null;
+
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return null;
+
+    const rows = parsed
+      .filter((row): row is Record<string, unknown> => typeof row === 'object' && row !== null)
+      .map((row) => Object.fromEntries(fields.map((f) => [f, String(row[f] ?? '').trim()])))
+      .filter((row) => fields.some((f) => row[f] !== ''));
+
+    return rows.length > 0 ? rows : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Saves the editable copy of the About, Contact and Home pages. */
+export async function savePagesAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  try {
+    await requireAdmin();
+
+    await prisma.settings.upsert({
+      where: { id: 'settings' },
+      create: { id: 'settings' },
+      update: {
+        aboutTitle: text(form, 'aboutTitle') || 'Crafted for the Modern Man',
+        aboutTitleAr: optional(form, 'aboutTitleAr'),
+        aboutText: text(form, 'aboutText'),
+        aboutTextAr: optional(form, 'aboutTextAr'),
+        aboutIntro: optional(form, 'aboutIntro'),
+        aboutIntroAr: optional(form, 'aboutIntroAr'),
+        aboutIntro2: optional(form, 'aboutIntro2'),
+        aboutIntro2Ar: optional(form, 'aboutIntro2Ar'),
+        aboutPillars:
+          readBlocks(form, 'aboutPillars', ['title', 'titleAr', 'text', 'textAr']) ?? Prisma.DbNull,
+        aboutStats:
+          readBlocks(form, 'aboutStats', ['value', 'valueAr', 'label', 'labelAr']) ?? Prisma.DbNull,
+
+        contactTitle: optional(form, 'contactTitle'),
+        contactTitleAr: optional(form, 'contactTitleAr'),
+        contactText: optional(form, 'contactText'),
+        contactTextAr: optional(form, 'contactTextAr'),
+        contactCardTitle: optional(form, 'contactCardTitle'),
+        contactCardTitleAr: optional(form, 'contactCardTitleAr'),
+        contactCardText: optional(form, 'contactCardText'),
+        contactCardTextAr: optional(form, 'contactCardTextAr'),
+
+        homeFeatures:
+          readBlocks(form, 'homeFeatures', ['title', 'titleAr', 'text', 'textAr']) ?? Prisma.DbNull,
+      },
+    });
+
+    revalidateStore();
+    return { success: 'msg.pagesSaved' };
+  } catch (error) {
+    return fail(error, 'msg.pagesFailed');
+  }
 }

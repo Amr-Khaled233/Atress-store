@@ -56,8 +56,10 @@ export default async function ContactPage() {
     <>
       <PageHeader
         eyebrow={dict.contact.eyebrow}
-        title={dict.contact.title}
-        description={dict.contact.description}
+        title={localized(settings.contactTitle, settings.contactTitleAr, locale) || dict.contact.title}
+        description={
+          localized(settings.contactText, settings.contactTextAr, locale) || dict.contact.description
+        }
         breadcrumbs={[{ label: dict.breadcrumb.home, href: '/' }, { label: dict.nav.contact }]}
       />
 
@@ -68,10 +70,12 @@ export default async function ContactPage() {
               <WhatsappGlyph className="h-6 w-6" />
             </span>
             <h2 className="mt-6 font-display text-2xl font-bold uppercase tracking-wide">
-              {dict.contact.orderTitle}
+              {localized(settings.contactCardTitle, settings.contactCardTitleAr, locale) ||
+                dict.contact.orderTitle}
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-gunmetal-600 dark:text-silver-400">
-              {dict.contact.orderText}
+              {localized(settings.contactCardText, settings.contactCardTextAr, locale) ||
+                dict.contact.orderText}
             </p>
             <a
               href={whatsappLink(settings.whatsappNumber, whatsappMessage)}

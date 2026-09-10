@@ -18,6 +18,19 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function AboutPage() {
   const [settings, { dict, locale }] = await Promise.all([getSettings(), getI18n()]);
 
+  // Blocks edited in the dashboard win; the built-in wording is the fallback.
+  const pillars =
+    settings.aboutPillars?.map((pillar) => ({
+      title: localized(pillar.title, pillar.titleAr, locale),
+      text: localized(pillar.text, pillar.textAr, locale),
+    })) ?? dict.about.pillars;
+
+  const stats =
+    settings.aboutStats?.map((stat) => ({
+      value: localized(stat.value, stat.valueAr, locale),
+      label: localized(stat.label, stat.labelAr, locale),
+    })) ?? dict.about.stats;
+
   return (
     <>
       <PageHeader
@@ -34,10 +47,10 @@ export default async function AboutPage() {
               {localized(settings.aboutText, settings.aboutTextAr, locale)}
             </p>
             <p className="mt-6 text-sm leading-relaxed text-gunmetal-600 dark:text-silver-400">
-              {dict.about.intro}
+              {localized(settings.aboutIntro, settings.aboutIntroAr, locale) || dict.about.intro}
             </p>
             <p className="mt-6 text-sm leading-relaxed text-gunmetal-600 dark:text-silver-400">
-              {dict.about.intro2}
+              {localized(settings.aboutIntro2, settings.aboutIntro2Ar, locale) || dict.about.intro2}
             </p>
 
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
@@ -59,7 +72,7 @@ export default async function AboutPage() {
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2">
-            {dict.about.pillars.map((pillar) => (
+            {pillars.map((pillar) => (
               <div key={pillar.title} className="border border-silver-300 dark:border-white/10 bg-white dark:bg-gunmetal-900 p-6 shadow-card">
                 <div className="mb-4 h-px w-8 bg-gold-500" />
                 <h3 className="font-display text-sm uppercase tracking-[0.14em]">{pillar.title}</h3>
@@ -72,7 +85,7 @@ export default async function AboutPage() {
 
       <section className="bg-forest-deep">
         <div className="container-page grid gap-8 py-14 sm:grid-cols-3">
-          {dict.about.stats.map((item) => (
+          {stats.map((item) => (
             <div key={item.value} className="text-center">
               <p className="font-display text-2xl font-bold uppercase tracking-wide text-silver-50 sm:text-3xl">
                 {item.value}

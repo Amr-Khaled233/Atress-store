@@ -45,6 +45,11 @@ const NAV = [
     icon: 'M4 10 12 3l8 7v10H4V10Zm5 10v-6h6v6',
   },
   {
+    href: '/admin/pages',
+    key: 'pages' as const,
+    icon: 'M6 3h9l5 5v13H6V3Zm9 0v5h5M9 12h7M9 16h7',
+  },
+  {
     href: '/admin/team',
     key: 'admins' as const,
     icon: 'M16 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm11 9v-1a4 4 0 0 0-3-3.9M16 4.1a4 4 0 0 1 0 7.8',

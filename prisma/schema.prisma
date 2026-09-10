@@ -87,13 +87,13 @@ model ProductView {
 
 /// Singleton row (id = "settings") holding site-wide configuration.
 model Settings {
-  id              String   @id @default("settings")
-  storeName       String   @default("ATREES")
-  tagline         String   @default("Men's Fashion & More")
+  id              String  @id @default("settings")
+  storeName       String  @default("ATREES")
+  tagline         String  @default("Men's Fashion & More")
   taglineAr       String?
-  whatsappNumber  String   @default("201000000000")
-  whatsappCountry String   @default("20")
-  whatsappMsg     String   @default("Hello ATREES 👋 I would like to ask about a product.")
+  whatsappNumber  String  @default("201000000000")
+  whatsappCountry String  @default("20")
+  whatsappMsg     String  @default("Hello ATREES 👋 I would like to ask about a product.")
   whatsappMsgAr   String?
   phone           String?
   email           String?
@@ -102,20 +102,41 @@ model Settings {
   facebook        String?
   instagram       String?
   tiktok          String?
-  heroTitle       String   @default("Elevate Your Everyday Style")
+  heroTitle       String  @default("Elevate Your Everyday Style")
   heroTitleAr     String?
-  heroSubtitle    String   @default("Premium menswear, curated for the modern gentleman.")
+  heroSubtitle    String  @default("Premium menswear, curated for the modern gentleman.")
   heroSubtitleAr  String?
   heroImage       String?
-  heroCtaText     String   @default("Shop the Collection")
+  heroCtaText     String  @default("Shop the Collection")
   heroCtaTextAr   String?
-  heroCtaLink     String   @default("/products")
-  aboutTitle      String   @default("Crafted for the Modern Man")
+  heroCtaLink     String  @default("/products")
+  aboutTitle      String  @default("Crafted for the Modern Man")
   aboutTitleAr    String?
-  aboutText       String   @default("ATREES brings together timeless tailoring and contemporary streetwear.")
+  aboutText       String  @default("ATREES brings together timeless tailoring and contemporary streetwear.")
   aboutTextAr     String?
-  currency        String   @default("EGP")
-  updatedAt       DateTime @updatedAt
+
+  // Editable page copy. The repeatable blocks are stored as JSON arrays so the
+  // shop can add or remove entries without a schema change.
+  aboutIntro    String?
+  aboutIntroAr  String?
+  aboutIntro2   String?
+  aboutIntro2Ar String?
+  aboutPillars  Json?
+  aboutStats    Json?
+
+  contactTitle       String?
+  contactTitleAr     String?
+  contactText        String?
+  contactTextAr      String?
+  contactCardTitle   String?
+  contactCardTitleAr String?
+  contactCardText    String?
+  contactCardTextAr  String?
+
+  homeFeatures Json?
+
+  currency  String   @default("EGP")
+  updatedAt DateTime @updatedAt
 
   @@map("settings")
 }

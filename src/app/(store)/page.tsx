@@ -48,12 +48,18 @@ export default async function HomePage() {
 
   const { dict, locale } = i18n;
 
-  const valueProps = [
-    { title: dict.home.valueProps.curatedTitle, text: dict.home.valueProps.curatedText },
-    { title: dict.home.valueProps.fabricsTitle, text: dict.home.valueProps.fabricsText },
-    { title: dict.home.valueProps.whatsappTitle, text: dict.home.valueProps.whatsappText },
-    { title: dict.home.valueProps.deliveryTitle, text: dict.home.valueProps.deliveryText },
-  ];
+  // The dashboard can replace these four points entirely.
+  const valueProps = settings.homeFeatures
+    ? settings.homeFeatures.map((feature) => ({
+        title: localized(feature.title, feature.titleAr, locale),
+        text: localized(feature.text, feature.textAr, locale),
+      }))
+    : [
+        { title: dict.home.valueProps.curatedTitle, text: dict.home.valueProps.curatedText },
+        { title: dict.home.valueProps.fabricsTitle, text: dict.home.valueProps.fabricsText },
+        { title: dict.home.valueProps.whatsappTitle, text: dict.home.valueProps.whatsappText },
+        { title: dict.home.valueProps.deliveryTitle, text: dict.home.valueProps.deliveryText },
+      ];
 
   // Fall back to the newest arrivals when nothing has been marked as featured.
   const showcase = featuredProducts.length > 0 ? featuredProducts : newArrivals;
@@ -71,7 +77,7 @@ export default async function HomePage() {
             <Reveal key={prop.title} delay={index * 90} className="flex gap-4">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-forest-200 dark:border-forest-700 bg-forest-50 dark:bg-forest-900/40 text-forest-700 dark:text-forest-300">
                 <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6">
-                  <path d={VALUE_ICONS[index]} strokeLinecap="round" strokeLinejoin="round" />
+                  <path d={VALUE_ICONS[index % VALUE_ICONS.length]} strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </div>
               <div>
