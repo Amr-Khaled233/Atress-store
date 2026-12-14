@@ -1,5 +1,9 @@
 # ATREES — Men's Fashion & More
 
+![atress-store cover](docs/cover.jpg)
+
+**Live:** https://atress-store.vercel.app · Bilingual men's fashion catalogue with WhatsApp ordering.
+
 A premium **catalogue showcase** for a men's fashion store. Visitors browse products and order
 through WhatsApp — there is no cart, no checkout and no customer accounts, by design.
 
